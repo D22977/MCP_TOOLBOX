@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "created": "2025-08-06T21:16:00.000000",
+  "description": "Template configuration for dynamic field mapping and path management",
+  
+  "paths": {
+    "database_path": "excel_report_converter/excel_reports.db",
+    "input_directory": "excel_report_converter/file_convert",
+    "output_directory": "excel_report_converter/output",
+    "test_data_directory": "excel_report_converter/test_data"
+  },
+  
+  "field_mappings": {
+    "營造日報_to_監造日報": {
+      "project_name": {
+        "source_logical_name": "project_name",
+        "target_logical_name": "project_name",
+        "description": "工程名稱"
+      },
+      "contractor_name": {
+        "source_logical_name": "contractor_name", 
+        "target_logical_name": "supervision_unit",
+        "description": "承攬廠商名稱 -> 監造單位"
+      },
+      "report_date": {
+        "source_logical_name": "report_date",
+        "target_logical_name": "report_date", 
+        "description": "填報日期"
+      },
+      "weather": {
+        "source_logical_name": "weather",
+        "target_logical_name": "weather",
+        "description": "天氣狀況"
+      },
+      "contract_amount": {
+        "source_logical_name": "contract_amount",
+        "target_logical_name": "contract_amount",
+        "description": "契約金額"
+      },
+      "construction_content": {
+        "source_logical_name": "construction_content",
+        "target_logical_name": "supervision_content",
+        "description": "施工內容 -> 監造內容"
+      }
+    }
+  },
+  
+  "template_definitions": {
+    "監造日報": {
+      "logical_fields": {
+        "report_title": {
+          "default_value": "公共工程監造日報表",
+          "cell_priority": ["A1", "B1", "A2"],
+          "keywords": ["公共工程監造日報表", "監造日報"]
+        },
+        "project_name": {
+          "cell_priority": ["B3", "C3", "B2"],
+          "keywords": ["工程名稱", "專案名稱"]
+        },
+        "supervision_unit": {
+          "cell_priority": ["B4", "C4", "B5"],
+          "keywords": ["監造單位", "監造廠商"]
+        },
+        "report_date": {
+          "cell_priority": ["H2", "I2", "G2"],
+          "keywords": ["填報日期", "日期"]
+        },
+        "weather": {
+          "cell_priority": ["D4", "E4", "D3"],
+          "keywords": ["天氣", "本日天氣"]
+        },
+        "contract_amount": {
+          "cell_priority": ["C5", "D5", "C6"],
+          "keywords": ["契約金額", "合約金額"]
+        }
+      }
+    },
+    "營造日報": {
+      "logical_fields": {
+        "report_title": {
+          "default_value": "建築物施工日誌",
+          "cell_priority": ["A1", "B1", "A2"],
+          "keywords": ["建築物施工日誌", "施工日誌"]
+        },
+        "project_name": {
+          "cell_priority": ["B3", "C3", "B2"],
+          "keywords": ["工程名稱", "專案名稱"]
+        },
+        "contractor_name": {
+          "cell_priority": ["B4", "C4", "B5"],
+          "keywords": ["承攬廠商名稱", "營造廠"]
+        },
+        "report_date": {
+          "cell_priority": ["H2", "I2", "G2"],
+          "keywords": ["填報日期", "日期"]
+        },
+        "weather": {
+          "cell_priority": ["D4", "E4", "D3"],
+          "keywords": ["天氣", "本日天氣"]
+        },
+        "contract_amount": {
+          "cell_priority": ["C5", "D5", "C6"],
+          "keywords": ["契約金額", "合約金額"]
+        }
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "required_fields": ["project_name", "report_date"],
+    "date_format": "YYYY-MM-DD",
+    "numeric_fields": ["contract_amount"],
+    "text_length_limits": {
+      "project_name": 100,
+      "weather": 50
+    }
+  }
+}

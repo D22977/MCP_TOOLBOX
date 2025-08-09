@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Excel files (temporary)
+*.xlsx
+*.xls
+~$*.xlsx
+~$*.xls
+
+# Output files
+excel_report_converter/output/
+output/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# MCP specific
+mcp_servers/
+.kiro/settings/
+
+# Test files that were created during debugging
+check_*.py
+analyze_*.py
+create_*.py
+fix_*.py
+reload_*.py
+achieve_*.py
