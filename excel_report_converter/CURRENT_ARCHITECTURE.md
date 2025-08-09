@@ -445,3 +445,44 @@ Excel檔案 → Enhanced Excel Parser → Database Manager → MCP Memory System
 - ❌ **之前的假設錯誤**: 假設資料庫資料100%準確，但實際上載入就有問題
 - 🎯 **新目標**: 先修復資料載入，再修復格式復原，最後實現真正的100%比對
 - 📋 **優先級調整**: 資料載入修復 > 格式復原修復 > 100%比對測試
+## 🧹 清理記錄 (2025-08-09)
+
+### 清理操作摘要
+1. **第一次清理**: 刪除65個過時檔案和4個臨時目錄
+2. **根目錄整理**: 移動42個檔案到tools分類目錄
+3. **核心工具恢復**: 恢復14個核心工具到根目錄
+
+### 清理後的目錄結構
+```
+excel_report_converter/
+├── src/                    # 核心源碼 (完整保留)
+│   ├── input_layer/       # Enhanced Excel Parser
+│   ├── database/          # Database Manager
+│   ├── validation/        # 四層驗證系統
+│   ├── template_converter/# Template-Based Converter
+│   ├── analysis/          # Enhanced Template Analyzer
+│   └── mcp_integration/   # MCP整合層
+├── tools/                  # 分類工具
+│   ├── mcp/               # MCP配置和分析工具
+│   ├── checks/            # 檢查腳本
+│   ├── utilities/         # 通用工具
+│   ├── data/              # 資料處理工具
+│   └── memory/            # 記憶管理工具
+├── tests/                  # 測試腳本
+├── handover/              # 交接文檔
+├── config/                # 配置檔案
+└── [根目錄核心工具]       # 14個核心工具
+```
+
+### 驗證結果
+- ✅ 所有核心源碼檔案完整保留
+- ✅ 所有必要工具可用
+- ✅ 重要配置檔案完整
+- ✅ 文檔系統完整
+- ✅ 工具分類合理
+
+### 清理效果
+- 根目錄從60+個檔案減少到31個核心檔案
+- 工具按功能分類，易於維護
+- 核心功能保持在根目錄，易於使用
+- 系統結構更加清晰和專業
