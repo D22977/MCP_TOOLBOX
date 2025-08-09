@@ -301,5 +301,15 @@
       "provider": "local"
     }
   ],
-  "metadata": {}
+  "metadata": {},
+  "cleanup_history": [
+    {
+      "timestamp": "2025-08-09",
+      "action": "outdated_files_cleanup",
+      "reason": "發現系統根本問題 - Enhanced Excel Parser只有91%準確率",
+      "cleaned_files_count": 65,
+      "cleaned_dirs_count": 4,
+      "status": "completed"
+    }
+  ]
 }
