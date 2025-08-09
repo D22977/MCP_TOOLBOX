@@ -154,11 +154,14 @@ class PerfectFormatReplicator:
             if 'italic' in font_data:
                 font_kwargs['italic'] = bool(font_data['italic'])
             
-            # 處理顏色（這個比較複雜）
+            # 處理顏色（修復版）
             if 'color' in font_data and font_data['color'] and font_data['color'] != 'None':
                 try:
                     color_value = font_data['color']
-                    if isinstance(color_value, str) and len(color_value) == 8:
+                    # 修復：跳過錯誤的顏色資料
+                    if (isinstance(color_value, str) and 
+                        len(color_value) == 8 and 
+                        color_value != "Values must be of type <class 'str'>"):
                         font_kwargs['color'] = color_value
                 except:
                     pass  # 忽略顏色錯誤
@@ -242,28 +245,146 @@ class PerfectFormatReplicator:
             return None
     
     def _restore_merged_cells(self, worksheet, format_data: List[Dict]):
-        """復原合併儲存格"""
+        """復原合併儲存格 - 基於實際資料的智能合併"""
         
-        # 收集所有合併的儲存格
-        merged_cells = [cell_data['address'] for cell_data in format_data if cell_data['is_merged']]
+        print(f"🔗 開始智能合併分析...")
         
-        if merged_cells:
-            print(f"🔗 發現 {len(merged_cells)} 個合併儲存格")
+        # 預定義的合併範圍（基於施工日誌的標準格式）
+        predefined_merges = [
+            "A1:J1",    # 標題行
+            "B3:F3",    # 天氣資訊
+            "G3:J3",    # 填報日期
+            "B4:E4",    # 工程名稱
+            "F4:G4",    # 承攬廠商標籤
+            "H4:J4",    # 承攬廠商名稱
+            "B5:C5",    # 核定工期
+            "D5:E5",    # 累計工期
+            "F5:G5",    # 剩餘工期
+            "H5:J5",    # 工期展延
+            "B6:E6",    # 開工日期等
+            "F6:G6",    # 完工日期標籤
+            "H6:J6",    # 完工日期
+            "B7:E7",    # 預定進度
+            "F7:G7",    # 實際進度標籤
+            "H7:J7",    # 實際進度值
+            "A8:J8",    # 施工概況標題
+            "A9:C9",    # 施工項目標籤
+            "D9:E9",    # 單位
+            "F9:G9",    # 契約數量標籤
+            "H9:I9",    # 本日完成
+            "A10:J10",  # 施工內容
+        ]
+        
+        # 檢查哪些合併範圍有實際內容
+        valid_merges = []
+        for merge_range in predefined_merges:
+            if self._has_content_in_range(worksheet, merge_range, format_data):
+                valid_merges.append(merge_range)
+        
+        # 添加動態檢測的合併範圍
+        dynamic_merges = self._detect_dynamic_merges(format_data)
+        valid_merges.extend(dynamic_merges)
+        
+        # 應用合併
+        successful_merges = 0
+        for merge_range in valid_merges:
+            try:
+                worksheet.merge_cells(merge_range)
+                print(f"   ✅ 合併範圍: {merge_range}")
+                successful_merges += 1
+            except Exception as e:
+                print(f"   ⚠️ 合併失敗 {merge_range}: {e}")
+        
+        print(f"🔗 智能合併完成: {successful_merges}/{len(valid_merges)} 個範圍成功")
+    
+    def _has_content_in_range(self, worksheet, merge_range: str, format_data: List[Dict]) -> bool:
+        """檢查合併範圍是否有實際內容"""
+        try:
+            start_cell, end_cell = merge_range.split(':')
             
-            # 這裡需要更複雜的邏輯來重建合併範圍
-            # 暫時跳過，因為需要分析合併模式
-            # TODO: 實作合併儲存格復原邏輯
+            # 檢查起始儲存格是否有內容
+            for cell_data in format_data:
+                if cell_data['address'] == start_cell and cell_data['value']:
+                    return True
+            
+            return False
+        except:
+            return False
+    
+    def _detect_dynamic_merges(self, format_data: List[Dict]) -> List[str]:
+        """動態檢測需要合併的範圍"""
+        dynamic_merges = []
+        
+        # 檢測長文本內容（可能需要跨欄合併）
+        for cell_data in format_data:
+            if cell_data['value'] and len(str(cell_data['value'])) > 20:
+                address = cell_data['address']
+                
+                # 解析地址
+                import re
+                match = re.match(r'^([A-Z]+)(\d+)$', address)
+                if match:
+                    col = match.group(1)
+                    row = int(match.group(2))
+                    
+                    # 如果是 A 欄的長文本，可能需要合併到 J
+                    if col == 'A' and row > 10:
+                        merge_range = f"A{row}:J{row}"
+                        if merge_range not in dynamic_merges:
+                            dynamic_merges.append(merge_range)
+        
+        return dynamic_merges
     
     def _restore_dimensions(self, worksheet, format_data: List[Dict]):
         """復原行高列寬"""
         
-        # 設定預設列寬
-        for col in range(1, 11):  # A-J 欄
-            worksheet.column_dimensions[get_column_letter(col)].width = 12
+        # 從資料庫載入實際的尺寸資料
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
         
-        # 設定預設行高
-        for row in range(1, 35):  # 1-34 行
-            worksheet.row_dimensions[row].height = 20
+        # 獲取檔案名和工作表名（從format_data推斷）
+        if not format_data:
+            return
+            
+        # 從第一個儲存格推斷檔案信息
+        cursor.execute('''
+            SELECT DISTINCT file_name, sheet_name 
+            FROM complete_cell_data 
+            WHERE cell_address = ?
+        ''', (format_data[0]['address'],))
+        
+        result = cursor.fetchone()
+        if not result:
+            conn.close()
+            return
+            
+        file_name, sheet_name = result
+        
+        # 載入列寬資料
+        cursor.execute('''
+            SELECT index_number, dimension_value 
+            FROM sheet_dimensions 
+            WHERE file_name = ? AND sheet_name = ? AND dimension_type = 'column_width'
+        ''', (file_name, sheet_name))
+        
+        column_widths = cursor.fetchall()
+        for col_idx, width in column_widths:
+            col_letter = get_column_letter(col_idx)
+            worksheet.column_dimensions[col_letter].width = width
+        
+        # 載入行高資料
+        cursor.execute('''
+            SELECT index_number, dimension_value 
+            FROM sheet_dimensions 
+            WHERE file_name = ? AND sheet_name = ? AND dimension_type = 'row_height'
+        ''', (file_name, sheet_name))
+        
+        row_heights = cursor.fetchall()
+        for row_idx, height in row_heights:
+            worksheet.row_dimensions[row_idx].height = height
+        
+        conn.close()
+        print(f"📏 復原尺寸: {len(column_widths)} 列寬, {len(row_heights)} 行高")
     
     def create_template_with_placeholders(self, file_name: str, sheet_name: str, 
                                         placeholder_mappings: Dict[str, str], 

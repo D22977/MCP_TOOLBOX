@@ -1,0 +1,495 @@
+{
+  "監造日報": {
+    "file_path": "file_convert/監造日周月報表/監造日報表/2023-11-01~2023-11-30(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+    "report_type": "監造日報",
+    "sheet_count": 30,
+    "sample_sheet": "2023-11-01(星期三)",
+    "dimensions": {
+      "rows": 34,
+      "columns": 10
+    },
+    "structure_signature": "1-3-2-7-7-5-1-6-5-1",
+    "key_identifiers": [
+      {
+        "type": "supervision_identifier",
+        "feature": "公共工程監造報表",
+        "weight": 10
+      },
+      {
+        "type": "supervision_identifier",
+        "feature": "監造報表",
+        "weight": 5
+      }
+    ],
+    "data_input_areas": [
+      {
+        "row": 4,
+        "column": 8,
+        "type": "numeric_data",
+        "sample_value": "259250000"
+      },
+      {
+        "row": 5,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "預定進度(%)"
+      },
+      {
+        "row": 5,
+        "column": 1,
+        "type": "numeric_data",
+        "sample_value": "0.3996"
+      },
+      {
+        "row": 5,
+        "column": 2,
+        "type": "text_data",
+        "sample_value": "實際進度(%)"
+      },
+      {
+        "row": 5,
+        "column": 3,
+        "type": "numeric_data",
+        "sample_value": "0.4435"
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "一、工程進行情況(含約定之重要施工項目及數量)："
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "type": "text_data",
+        "sample_value": "契約數量"
+      },
+      {
+        "row": 7,
+        "column": 7,
+        "type": "text_data",
+        "sample_value": "本日完成數量"
+      },
+      {
+        "row": 7,
+        "column": 8,
+        "type": "text_data",
+        "sample_value": "累計完成數量"
+      },
+      {
+        "row": 8,
+        "column": 5,
+        "type": "numeric_data",
+        "sample_value": "3764"
+      },
+      {
+        "row": 8,
+        "column": 7,
+        "type": "numeric_data",
+        "sample_value": "282"
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "type": "numeric_data",
+        "sample_value": "2880"
+      },
+      {
+        "row": 17,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "－－－－－－－－－－試驗記錄列表－－－－－－－－－－\n 1.結構用混凝土，預拌，280kgf/cm2，含澆置及搗實  - 取樣數量：3組"
+      },
+      {
+        "row": 21,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "(一)施工廠商施工前檢查事項辦理情形：□完成□未完成\n    \n(二)其他工地安全衛生督導事項："
+      },
+      {
+        "row": 32,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "4.契約工期如有修正，應填修正後之契約工期，含展延工期及不計工期天數；如有依契約變更設計，預定進度及實際進度應填變更設計後計算之進度。"
+      }
+    ],
+    "fixed_structure": [
+      {
+        "row": 0,
+        "column": 0,
+        "content": "表報編號：",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "content": "本日天氣：",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "content": "上午：晴天　　　下午：晴天",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "content": "填報日期： 112年11月01日(星期三)",
+        "type": "label"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "content": "工程名稱",
+        "type": "label"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "content": "契約工期",
+        "type": "label"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "content": "開工日期",
+        "type": "label"
+      },
+      {
+        "row": 4,
+        "column": 7,
+        "content": "原契約：",
+        "type": "label"
+      },
+      {
+        "row": 5,
+        "column": 7,
+        "content": "變更後契約：",
+        "type": "label"
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "content": "一、工程進行情況(含約定之重要施工項目及數量)：",
+        "type": "label"
+      }
+    ],
+    "variation_potential": {
+      "level": "high",
+      "reasons": [
+        "多工作表結構",
+        "每日數據變化",
+        "施工項目變動"
+      ],
+      "snapshot_required": true
+    }
+  },
+  "營造日報": {
+    "file_path": "file_convert/營造日周月報表/日報表/113.02/2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+    "report_type": "營造日報",
+    "sheet_count": 29,
+    "sample_sheet": "2024-02-01(星期四)",
+    "dimensions": {
+      "rows": 55,
+      "columns": 10
+    },
+    "structure_signature": "1-3-4-8-4-4-1-6-5-1",
+    "key_identifiers": [
+      {
+        "type": "construction_identifier",
+        "feature": "建築物施工日誌",
+        "weight": 10
+      },
+      {
+        "type": "construction_identifier",
+        "feature": "施工日誌",
+        "weight": 5
+      },
+      {
+        "type": "construction_identifier",
+        "feature": "承攬廠商名稱",
+        "weight": 5
+      },
+      {
+        "type": "construction_identifier",
+        "feature": "依施工計畫書執行",
+        "weight": 5
+      },
+      {
+        "type": "construction_identifier",
+        "feature": "施工計畫",
+        "weight": 5
+      }
+    ],
+    "data_input_areas": [
+      {
+        "row": 5,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "預定進度(%)"
+      },
+      {
+        "row": 5,
+        "column": 1,
+        "type": "numeric_data",
+        "sample_value": "0.4087"
+      },
+      {
+        "row": 5,
+        "column": 5,
+        "type": "text_data",
+        "sample_value": "實際進度(%)"
+      },
+      {
+        "row": 5,
+        "column": 7,
+        "type": "numeric_data",
+        "sample_value": "0.5222"
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "一、依施工計畫書執行按圖施工概況（含約定之重要施工項目及完成數量等）："
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "type": "text_data",
+        "sample_value": "契約數量"
+      },
+      {
+        "row": 7,
+        "column": 7,
+        "type": "text_data",
+        "sample_value": "本日完成數量"
+      },
+      {
+        "row": 7,
+        "column": 8,
+        "type": "text_data",
+        "sample_value": "累計完成數量"
+      },
+      {
+        "row": 8,
+        "column": 5,
+        "type": "numeric_data",
+        "sample_value": "19715"
+      },
+      {
+        "row": 8,
+        "column": 7,
+        "type": "numeric_data",
+        "sample_value": "500"
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "type": "numeric_data",
+        "sample_value": "14718.04"
+      },
+      {
+        "row": 12,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "二、工地材料管理概況(含約定之重要材料使用狀況及數量等)："
+      },
+      {
+        "row": 13,
+        "column": 5,
+        "type": "text_data",
+        "sample_value": "設計數量"
+      },
+      {
+        "row": 13,
+        "column": 7,
+        "type": "text_data",
+        "sample_value": "本日進場數量"
+      },
+      {
+        "row": 13,
+        "column": 8,
+        "type": "text_data",
+        "sample_value": "累計進場數量"
+      },
+      {
+        "row": 15,
+        "column": 0,
+        "type": "text_data",
+        "sample_value": "三、工地人員及機具管理(含約定之出工人數及機具使用情形及數量)："
+      },
+      {
+        "row": 16,
+        "column": 8,
+        "type": "text_data",
+        "sample_value": "本日使用數量"
+      },
+      {
+        "row": 16,
+        "column": 9,
+        "type": "text_data",
+        "sample_value": "累計使用數量"
+      },
+      {
+        "row": 17,
+        "column": 2,
+        "type": "numeric_data",
+        "sample_value": "1"
+      },
+      {
+        "row": 17,
+        "column": 3,
+        "type": "numeric_data",
+        "sample_value": "832"
+      }
+    ],
+    "fixed_structure": [
+      {
+        "row": 0,
+        "column": 0,
+        "content": "表報編號：",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "content": "本日天氣：",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "content": "上午：晴天　　　下午：晴天",
+        "type": "label"
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "content": "填報日期： 113年02月01日(星期四)",
+        "type": "label"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "content": "工程名稱",
+        "type": "label"
+      },
+      {
+        "row": 4,
+        "column": 0,
+        "content": "開工日期",
+        "type": "label"
+      },
+      {
+        "row": 4,
+        "column": 5,
+        "content": "完工日期",
+        "type": "label"
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "content": "一、依施工計畫書執行按圖施工概況（含約定之重要施工項目及完成數量等）：",
+        "type": "label"
+      }
+    ],
+    "variation_potential": {
+      "level": "high",
+      "reasons": [
+        "多工作表結構",
+        "每日數據變化",
+        "施工項目變動"
+      ],
+      "snapshot_required": true
+    }
+  },
+  "監造週報": {
+    "file_path": "file_convert\\監造日周月報表\\監造週報表\\2023-10-16~2023-10-22(i)_海軍馬祖基地指揮部住辦大樓新建工程_週報表.xlsx",
+    "report_type": "監造週報",
+    "sheet_count": 4,
+    "sample_sheet": "封面",
+    "dimensions": {
+      "rows": 27,
+      "columns": 2
+    },
+    "structure_signature": "1-0-0-0-0-0-1-0-0-1",
+    "key_identifiers": [],
+    "data_input_areas": [],
+    "fixed_structure": [],
+    "variation_potential": {
+      "level": "medium",
+      "reasons": [
+        "週期性匯總",
+        "結構相對穩定"
+      ],
+      "snapshot_required": false
+    }
+  },
+  "營造週報": {
+    "file_path": "file_convert\\營造日周月報表\\週報\\2022-02-14_2022-02-20(c)_海軍馬祖基地指揮部住辦大樓新建工程_週報表.xlsx",
+    "report_type": "營造週報",
+    "sheet_count": 4,
+    "sample_sheet": "封面",
+    "dimensions": {
+      "rows": 27,
+      "columns": 2
+    },
+    "structure_signature": "1-0-0-0-0-0-1-0-0-1",
+    "key_identifiers": [],
+    "data_input_areas": [],
+    "fixed_structure": [],
+    "variation_potential": {
+      "level": "medium",
+      "reasons": [
+        "週期性匯總",
+        "結構相對穩定"
+      ],
+      "snapshot_required": false
+    }
+  },
+  "監造月報": {
+    "file_path": "file_convert\\監造日周月報表\\監造月報表\\2023-10-01~2023-10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_月報表.xlsx",
+    "report_type": "監造月報",
+    "sheet_count": 4,
+    "sample_sheet": "封面",
+    "dimensions": {
+      "rows": 27,
+      "columns": 2
+    },
+    "structure_signature": "1-0-0-0-0-0-1-0-0-1",
+    "key_identifiers": [],
+    "data_input_areas": [],
+    "fixed_structure": [],
+    "variation_potential": {
+      "level": "low",
+      "reasons": [
+        "月度匯總",
+        "結構最穩定"
+      ],
+      "snapshot_required": false
+    }
+  },
+  "營造月報": {
+    "file_path": "file_convert\\營造日周月報表\\月報\\2024-01-01~2024-01-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_月報表.xlsx",
+    "report_type": "營造月報",
+    "sheet_count": 4,
+    "sample_sheet": "封面",
+    "dimensions": {
+      "rows": 27,
+      "columns": 2
+    },
+    "structure_signature": "1-0-0-0-0-0-1-0-0-1",
+    "key_identifiers": [],
+    "data_input_areas": [],
+    "fixed_structure": [],
+    "variation_potential": {
+      "level": "low",
+      "reasons": [
+        "月度匯總",
+        "結構最穩定"
+      ],
+      "snapshot_required": false
+    }
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-github@latest"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_repository",
+        "get_file_contents",
+        "list_repository_contents",
+        "search_repositories",
+        "create_repository",
+        "create_issue",
+        "create_pull_request"
+      ]
+    },
+    "filesystem": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-filesystem@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "read_file",
+        "write_file",
+        "list_directory",
+        "create_directory",
+        "delete_file",
+        "move_file",
+        "copy_file"
+      ]
+    },
+    "sqlite": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "execute_query",
+        "create_table",
+        "insert_data",
+        "update_data",
+        "delete_data",
+        "get_schema"
+      ]
+    },
+    "postgres": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-postgres@latest"
+      ],
+      "env": {
+        "POSTGRES_CONNECTION_STRING": "postgresql://localhost:5432/mydb",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "execute_query",
+        "get_tables",
+        "get_schema",
+        "create_table",
+        "insert_data"
+      ]
+    },
+    "mysql": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-mysql@latest"
+      ],
+      "env": {
+        "MYSQL_CONNECTION_STRING": "mysql://localhost:3306/mydb",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "execute_query",
+        "get_tables",
+        "get_schema",
+        "create_table"
+      ]
+    },
+    "web-search": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-web-search@latest"
+      ],
+      "env": {
+        "SEARCH_API_KEY": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "web_search",
+        "get_page_content",
+        "extract_links"
+      ]
+    },
+    "http": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-http@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_request",
+        "post_request",
+        "put_request",
+        "delete_request",
+        "patch_request"
+      ]
+    },
+    "docker": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-docker@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_containers",
+        "create_container",
+        "start_container",
+        "stop_container",
+        "remove_container",
+        "get_logs"
+      ]
+    },
+    "kubernetes": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-kubernetes@latest"
+      ],
+      "env": {
+        "KUBECONFIG": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_pods",
+        "get_services",
+        "get_deployments",
+        "create_deployment",
+        "scale_deployment"
+      ]
+    },
+    "aws": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-aws@latest"
+      ],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "",
+        "AWS_SECRET_ACCESS_KEY": "",
+        "AWS_REGION": "us-east-1",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_s3_buckets",
+        "upload_to_s3",
+        "download_from_s3",
+        "list_ec2_instances",
+        "create_ec2_instance"
+      ]
+    },
+    "gcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-gcp@latest"
+      ],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_compute_instances",
+        "create_compute_instance",
+        "list_storage_buckets",
+        "upload_to_storage"
+      ]
+    },
+    "azure": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-azure@latest"
+      ],
+      "env": {
+        "AZURE_CLIENT_ID": "",
+        "AZURE_CLIENT_SECRET": "",
+        "AZURE_TENANT_ID": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_resource_groups",
+        "create_resource_group",
+        "list_virtual_machines",
+        "create_virtual_machine"
+      ]
+    },
+    "redis": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-redis@latest"
+      ],
+      "env": {
+        "REDIS_URL": "redis://localhost:6379",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_key",
+        "set_key",
+        "delete_key",
+        "list_keys",
+        "get_hash",
+        "set_hash"
+      ]
+    },
+    "mongodb": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-mongodb@latest"
+      ],
+      "env": {
+        "MONGODB_URI": "mongodb://localhost:27017",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find_documents",
+        "insert_document",
+        "update_document",
+        "delete_document",
+        "create_collection"
+      ]
+    },
+    "elasticsearch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-elasticsearch@latest"
+      ],
+      "env": {
+        "ELASTICSEARCH_URL": "http://localhost:9200",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "search_documents",
+        "index_document",
+        "delete_document",
+        "create_index",
+        "get_mapping"
+      ]
+    },
+    "slack": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-slack@latest"
+      ],
+      "env": {
+        "SLACK_BOT_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "send_message",
+        "get_channels",
+        "get_users",
+        "create_channel",
+        "upload_file"
+      ]
+    },
+    "discord": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-discord@latest"
+      ],
+      "env": {
+        "DISCORD_BOT_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "send_message",
+        "get_guilds",
+        "get_channels",
+        "create_channel"
+      ]
+    },
+    "email": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-email@latest"
+      ],
+      "env": {
+        "SMTP_SERVER": "",
+        "SMTP_PORT": "587",
+        "EMAIL_USERNAME": "",
+        "EMAIL_PASSWORD": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "send_email",
+        "get_emails",
+        "delete_email",
+        "mark_as_read"
+      ]
+    },
+    "jira": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-jira@latest"
+      ],
+      "env": {
+        "JIRA_URL": "",
+        "JIRA_USERNAME": "",
+        "JIRA_API_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_issue",
+        "get_issue",
+        "update_issue",
+        "search_issues",
+        "add_comment"
+      ]
+    },
+    "confluence": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-confluence@latest"
+      ],
+      "env": {
+        "CONFLUENCE_URL": "",
+        "CONFLUENCE_USERNAME": "",
+        "CONFLUENCE_API_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_page",
+        "get_page",
+        "update_page",
+        "search_pages",
+        "get_spaces"
+      ]
+    },
+    "notion": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-notion@latest"
+      ],
+      "env": {
+        "NOTION_API_KEY": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_page",
+        "get_page",
+        "update_page",
+        "search_pages",
+        "create_database"
+      ]
+    },
+    "trello": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-trello@latest"
+      ],
+      "env": {
+        "TRELLO_API_KEY": "",
+        "TRELLO_TOKEN": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_card",
+        "get_card",
+        "update_card",
+        "get_boards",
+        "create_list"
+      ]
+    },
+    "calendar": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-calendar@latest"
+      ],
+      "env": {
+        "CALENDAR_API_KEY": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_event",
+        "get_events",
+        "update_event",
+        "delete_event",
+        "get_calendars"
+      ]
+    },
+    "weather": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-weather@latest"
+      ],
+      "env": {
+        "WEATHER_API_KEY": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_current_weather",
+        "get_forecast",
+        "get_weather_alerts",
+        "get_historical_weather"
+      ]
+    },
+    "translation": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-translation@latest"
+      ],
+      "env": {
+        "TRANSLATION_API_KEY": "",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "translate_text",
+        "detect_language",
+        "get_supported_languages"
+      ]
+    },
+    "image-processing": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-image@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "resize_image",
+        "crop_image",
+        "convert_format",
+        "apply_filter",
+        "extract_text"
+      ]
+    },
+    "pdf": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-pdf@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "extract_text",
+        "merge_pdfs",
+        "split_pdf",
+        "convert_to_pdf",
+        "add_watermark"
+      ]
+    },
+    "csv": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-csv@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "read_csv",
+        "write_csv",
+        "filter_csv",
+        "merge_csv",
+        "convert_csv"
+      ]
+    },
+    "json": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-json@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "parse_json",
+        "validate_json",
+        "transform_json",
+        "merge_json",
+        "extract_values"
+      ]
+    },
+    "xml": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-xml@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "parse_xml",
+        "validate_xml",
+        "transform_xml",
+        "extract_elements",
+        "convert_to_json"
+      ]
+    },
+    "yaml": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-yaml@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "parse_yaml",
+        "validate_yaml",
+        "convert_to_json",
+        "merge_yaml",
+        "extract_values"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "git_status",
+        "git_add",
+        "git_commit",
+        "git_push",
+        "git_pull",
+        "git_branch",
+        "git_merge"
+      ]
+    },
+    "ssh": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-ssh@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "execute_command",
+        "upload_file",
+        "download_file",
+        "create_tunnel"
+      ]
+    },
+    "ftp": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-ftp@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "upload_file",
+        "download_file",
+        "list_files",
+        "delete_file",
+        "create_directory"
+      ]
+    },
+    "excel-report-converter": {
+      "command": "python",
+      "args": [
+        "excel_report_converter_mcp.py"
+      ],
+      "env": {
+        "PYTHONPATH": ".",
+        "EXCEL_DB_PATH": "excel_reports.db",
+        "TEMPLATES_DIR": "templates",
+        "DATA_DIR": "data"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "process_excel_file",
+        "query_reports",
+        "get_database_stats",
+        "get_templates",
+        "register_template"
+      ]
+    },
+    "working-excel-mcp": {
+      "command": "python",
+      "args": [
+        "working_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "."
+      },
+      "disabled": false,
+      "autoApprove": [
+        "test_mcp_connection",
+        "get_system_info"
+      ]
+    },
+    "context7": {
+      "command": "uvx",
+      "args": [
+        "upstash/context7@latest"
+      ],
+      "env": {
+        "CONTEXT7_PROJECT_PATH": "./excel_report_converter",
+        "CONTEXT7_LOG_LEVEL": "INFO",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_documentation",
+        "analyze_code",
+        "suggest_improvements",
+        "get_project_overview",
+        "search_code",
+        "explain_function"
+      ]
+    },
+    "sqlite-server": {
+      "command": "uvx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "query",
+        "execute",
+        "analyze"
+      ],
+      "description": "SQLite資料庫操作工具"
+    },
+    "sql-analyzer": {
+      "command": "uvx",
+      "args": [
+        "j4c0bs/mcp-server-sql-analyzer"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "analyze_schema",
+        "suggest_improvements"
+      ],
+      "description": "SQL結構分析工具"
+    },
+    "database-server": {
+      "command": "uvx",
+      "args": [
+        "executeautomation/mcp-database-server"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "connect",
+        "query",
+        "schema"
+      ],
+      "description": "多資料庫連接工具 (SQLite, SQL Server, PostgreSQL)"
+    },
+    "memory-server": {
+      "command": "uvx",
+      "args": [
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "store",
+        "retrieve",
+        "search"
+      ],
+      "description": "記憶體管理工具"
+    },
+    "data-analyzer": {
+      "command": "uvx",
+      "args": [
+        "zcaceres/mcp-server-data"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "analyze",
+        "transform",
+        "validate"
+      ],
+      "description": "資料分析工具"
+    }
+  }
+}

@@ -1,0 +1,694 @@
+{
+  "監造日報": {
+    "file_path": "file_convert/監造日周月報表/監造日報表/2023-11-01~2023-11-30(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+    "report_type": "監造日報",
+    "sheet_count": 30,
+    "sample_sheet": "2023-11-01(星期三)",
+    "dimensions": {
+      "rows": 34,
+      "columns": 10
+    },
+    "column_names": [
+      "公共工程監造報表",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "Unnamed: 3",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9"
+    ],
+    "header_structure": {
+      "row_0": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "表報編號："
+        }
+      ],
+      "row_1": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "本日天氣："
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "上午：晴天　　　下午：晴天"
+        },
+        {
+          "column": 6,
+          "column_name": "Unnamed: 6",
+          "content": "填報日期： 112年11月01日(星期三)"
+        }
+      ],
+      "row_2": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "工程名稱"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "海軍馬祖基地指揮部住辦大樓新建工程"
+        }
+      ],
+      "row_3": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "契約工期"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "941.5 天"
+        },
+        {
+          "column": 2,
+          "column_name": "Unnamed: 2",
+          "content": "開工日期"
+        },
+        {
+          "column": 3,
+          "column_name": "Unnamed: 3",
+          "content": "110年12月14日"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "預定完工日期"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "113年07月12日\n中午12點"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "實際完工日期"
+        }
+      ],
+      "row_4": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "契約變更次數"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "0 次"
+        },
+        {
+          "column": 2,
+          "column_name": "Unnamed: 2",
+          "content": "工期展延天數"
+        },
+        {
+          "column": 3,
+          "column_name": "Unnamed: 3",
+          "content": "221.5 天"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "契約金額"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "原契約："
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "259250000"
+        }
+      ],
+      "row_5": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "預定進度(%)"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "0.3996"
+        },
+        {
+          "column": 2,
+          "column_name": "Unnamed: 2",
+          "content": "實際進度(%)"
+        },
+        {
+          "column": 3,
+          "column_name": "Unnamed: 3",
+          "content": "0.4435"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "變更後契約："
+        }
+      ],
+      "row_6": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "一、工程進行情況(含約定之重要施工項目及數量)："
+        }
+      ],
+      "row_7": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "施工項目"
+        },
+        {
+          "column": 4,
+          "column_name": "Unnamed: 4",
+          "content": "單位"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "契約數量"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "本日完成數量"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "累計完成數量"
+        },
+        {
+          "column": 9,
+          "column_name": "Unnamed: 9",
+          "content": "備註"
+        }
+      ],
+      "row_8": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "甲.壹.三.(十四) 結構用混凝土，預拌，280kgf/ cm2，含澆置及搗實"
+        },
+        {
+          "column": 4,
+          "column_name": "Unnamed: 4",
+          "content": "M3"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "3764"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "282"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "2880"
+        }
+      ],
+      "row_9": [
+        {
+          "column": 0,
+          "column_name": "公共工程監造報表",
+          "content": "1.A棟RF樑、版、柱混凝土澆置。\n2.C棟RF模板拆除。"
+        }
+      ]
+    },
+    "key_fields": {
+      "supervision_keywords": [
+        "監造",
+        "督導",
+        "檢查",
+        "監造報表"
+      ],
+      "construction_keywords": [
+        "施工",
+        "實際進度",
+        "預定進度",
+        "施工日誌"
+      ],
+      "common_keywords": [
+        "工程名稱",
+        "契約工期",
+        "天氣",
+        "施工項目",
+        "完工日期",
+        "開工日期",
+        "契約金額"
+      ]
+    },
+    "content_patterns": [
+      {
+        "row_index": 0,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 1,
+        "non_empty_cells": 3,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 2,
+        "non_empty_cells": 2,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 3,
+        "non_empty_cells": 7,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 4,
+        "non_empty_cells": 7,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 5,
+        "non_empty_cells": 5,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 6,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 7,
+        "non_empty_cells": 6,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 8,
+        "non_empty_cells": 5,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 9,
+        "non_empty_cells": 1,
+        "pattern_type": "title_or_header"
+      },
+      {
+        "row_index": 10,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 11,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 12,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 13,
+        "non_empty_cells": 1,
+        "pattern_type": "title_or_header"
+      },
+      {
+        "row_index": 14,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      }
+    ],
+    "unique_identifiers": [
+      {
+        "type": "supervision_specific",
+        "feature": "公共工程監造報表",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "營造日報": {
+    "file_path": "file_convert/營造日周月報表/日報表/113.02/2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+    "report_type": "營造日報",
+    "sheet_count": 29,
+    "sample_sheet": "2024-02-01(星期四)",
+    "dimensions": {
+      "rows": 55,
+      "columns": 10
+    },
+    "column_names": [
+      "建築物施工日誌",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "Unnamed: 3",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9"
+    ],
+    "header_structure": {
+      "row_0": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "表報編號："
+        }
+      ],
+      "row_1": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "本日天氣："
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "上午：晴天　　　下午：晴天"
+        },
+        {
+          "column": 6,
+          "column_name": "Unnamed: 6",
+          "content": "填報日期： 113年02月01日(星期四)"
+        }
+      ],
+      "row_2": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "工程名稱"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "海軍馬祖基地指揮部住辦大樓新建工程"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "承攬廠商名稱"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "億巨營造工程股份有限公司"
+        }
+      ],
+      "row_3": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "核定工期"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "947 天"
+        },
+        {
+          "column": 2,
+          "column_name": "Unnamed: 2",
+          "content": "累計工期"
+        },
+        {
+          "column": 3,
+          "column_name": "Unnamed: 3",
+          "content": "780 天"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "剩餘工期"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "167 天"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "工期展延天數"
+        },
+        {
+          "column": 9,
+          "column_name": "Unnamed: 9",
+          "content": "227 天"
+        }
+      ],
+      "row_4": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "開工日期"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "110年12月14日"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "完工日期"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "113年07月17日"
+        }
+      ],
+      "row_5": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "預定進度(%)"
+        },
+        {
+          "column": 1,
+          "column_name": "Unnamed: 1",
+          "content": "0.4087"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "實際進度(%)"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "0.5222"
+        }
+      ],
+      "row_6": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "一、依施工計畫書執行按圖施工概況（含約定之重要施工項目及完成數量等）："
+        }
+      ],
+      "row_7": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "施工項目"
+        },
+        {
+          "column": 4,
+          "column_name": "Unnamed: 4",
+          "content": "單位"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "契約數量"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "本日完成數量"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "累計完成數量"
+        },
+        {
+          "column": 9,
+          "column_name": "Unnamed: 9",
+          "content": "備註"
+        }
+      ],
+      "row_8": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "甲.壹.三.(九) 場鑄結構混凝土用模板，普通模 板，(建築，建築物)"
+        },
+        {
+          "column": 4,
+          "column_name": "Unnamed: 4",
+          "content": "M2"
+        },
+        {
+          "column": 5,
+          "column_name": "Unnamed: 5",
+          "content": "19715"
+        },
+        {
+          "column": 7,
+          "column_name": "Unnamed: 7",
+          "content": "500"
+        },
+        {
+          "column": 8,
+          "column_name": "Unnamed: 8",
+          "content": "14718.04"
+        }
+      ],
+      "row_9": [
+        {
+          "column": 0,
+          "column_name": "建築物施工日誌",
+          "content": "1.A棟模板拆除。\n2.集用場混凝土養護。"
+        }
+      ]
+    },
+    "key_fields": {
+      "supervision_keywords": [
+        "監造",
+        "督導",
+        "檢查"
+      ],
+      "construction_keywords": [
+        "營造",
+        "施工",
+        "實際進度",
+        "預定進度",
+        "施工日誌",
+        "施工計畫"
+      ],
+      "common_keywords": [
+        "工程名稱",
+        "契約工期",
+        "天氣",
+        "施工項目",
+        "完工日期",
+        "開工日期"
+      ]
+    },
+    "content_patterns": [
+      {
+        "row_index": 0,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 1,
+        "non_empty_cells": 3,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 2,
+        "non_empty_cells": 4,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 3,
+        "non_empty_cells": 8,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 4,
+        "non_empty_cells": 4,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 5,
+        "non_empty_cells": 4,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 6,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 7,
+        "non_empty_cells": 6,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 8,
+        "non_empty_cells": 5,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 9,
+        "non_empty_cells": 1,
+        "pattern_type": "title_or_header"
+      },
+      {
+        "row_index": 10,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 11,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      },
+      {
+        "row_index": 12,
+        "non_empty_cells": 1,
+        "pattern_type": "label_value"
+      },
+      {
+        "row_index": 13,
+        "non_empty_cells": 6,
+        "pattern_type": "data_row"
+      },
+      {
+        "row_index": 14,
+        "non_empty_cells": 0,
+        "pattern_type": "unknown"
+      }
+    ],
+    "unique_identifiers": [
+      {
+        "type": "construction_specific",
+        "feature": "施工日誌",
+        "confidence": 0.9
+      },
+      {
+        "type": "construction_specific",
+        "feature": "實際進度",
+        "confidence": 0.9
+      },
+      {
+        "type": "construction_specific",
+        "feature": "預定進度",
+        "confidence": 0.9
+      },
+      {
+        "type": "construction_specific",
+        "feature": "施工計畫",
+        "confidence": 0.9
+      }
+    ]
+  }
+}

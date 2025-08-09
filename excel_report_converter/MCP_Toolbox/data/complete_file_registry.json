@@ -1,0 +1,134 @@
+{
+  "version": "2.0.0",
+  "created_at": "2025-08-05T19:17:22.353183",
+  "updated_at": "2025-08-05T19:17:22.527404",
+  "files": {
+    "memory_3ecc4865_1754392642": {
+      "file_id": "memory_3ecc4865_1754392642",
+      "file_name": "HANDOVER_MEMORY_UPDATE.md",
+      "file_path": "C:\\dev\\excel_report_converter\\HANDOVER_MEMORY_UPDATE.md",
+      "file_type": "memory",
+      "project_id": "mcp_integration",
+      "file_size": 3774,
+      "file_hash": "3ecc48659c924a4e8df1389242e52c94",
+      "version": "1.0.0",
+      "created_at": "2025-08-05T19:17:22.354907",
+      "updated_at": "2025-08-05T19:17:22.354911",
+      "last_accessed": "",
+      "access_count": 0,
+      "status": "active",
+      "importance": "critical",
+      "metadata": {
+        "category": "memory",
+        "auto_loaded": true
+      }
+    },
+    "tool_e16848b2_1754392642": {
+      "file_id": "tool_e16848b2_1754392642",
+      "file_name": "load_memory.py",
+      "file_path": "C:\\dev\\excel_report_converter\\load_memory.py",
+      "file_type": "tool",
+      "project_id": "mcp_integration",
+      "file_size": 13996,
+      "file_hash": "e16848b207dafa6b629bcd9d4efceae6",
+      "version": "1.0.0",
+      "created_at": "2025-08-05T19:17:22.419747",
+      "updated_at": "2025-08-05T19:17:22.419751",
+      "last_accessed": "",
+      "access_count": 0,
+      "status": "active",
+      "importance": "high",
+      "metadata": {
+        "category": "memory",
+        "auto_loaded": true
+      }
+    },
+    "config_f8f7b47e_1754392642": {
+      "file_id": "config_f8f7b47e_1754392642",
+      "file_name": "AI_HANDOVER_CONSTITUTION.md",
+      "file_path": "C:\\dev\\excel_report_converter\\AI_HANDOVER_CONSTITUTION.md",
+      "file_type": "config",
+      "project_id": "mcp_integration",
+      "file_size": 7253,
+      "file_hash": "f8f7b47e23b95c383905cdcbd6474db3",
+      "version": "1.0.0",
+      "created_at": "2025-08-05T19:17:22.466201",
+      "updated_at": "2025-08-05T19:17:22.466207",
+      "last_accessed": "",
+      "access_count": 0,
+      "status": "active",
+      "importance": "critical",
+      "metadata": {
+        "category": "memory",
+        "auto_loaded": true
+      }
+    },
+    "memory_0d6722c6_1754392642": {
+      "file_id": "memory_0d6722c6_1754392642",
+      "file_name": "PROJECT_PROGRESS_LOG.md",
+      "file_path": "C:\\dev\\excel_report_converter\\PROJECT_PROGRESS_LOG.md",
+      "file_type": "memory",
+      "project_id": "mcp_integration",
+      "file_size": 4366,
+      "file_hash": "0d6722c6b62cfb394bdd9914a9d3f77f",
+      "version": "1.0.0",
+      "created_at": "2025-08-05T19:17:22.515549",
+      "updated_at": "2025-08-05T19:17:22.515554",
+      "last_accessed": "",
+      "access_count": 0,
+      "status": "active",
+      "importance": "high",
+      "metadata": {
+        "category": "memory",
+        "auto_loaded": true
+      }
+    }
+  },
+  "projects": {
+    "excel_report_converter": {
+      "name": "Excel報表轉換系統",
+      "description": "監造與營造報表處理和分析系統",
+      "files": [],
+      "critical_files": []
+    },
+    "template_based_converter": {
+      "name": "Template-Based Converter",
+      "description": "基於範本的高效轉換系統",
+      "files": [],
+      "critical_files": []
+    },
+    "mcp_integration": {
+      "name": "MCP工具箱整合",
+      "description": "Model Context Protocol工具整合和管理",
+      "files": [
+        "memory_3ecc4865_1754392642",
+        "tool_e16848b2_1754392642",
+        "config_f8f7b47e_1754392642",
+        "memory_0d6722c6_1754392642"
+      ],
+      "critical_files": [
+        "memory_3ecc4865_1754392642",
+        "tool_e16848b2_1754392642",
+        "config_f8f7b47e_1754392642",
+        "memory_0d6722c6_1754392642"
+      ]
+    }
+  },
+  "file_types": {
+    "tool": "MCP工具檔案",
+    "config": "配置檔案",
+    "data": "資料檔案",
+    "log": "日誌檔案",
+    "backup": "備份檔案",
+    "template": "範本檔案",
+    "output": "輸出檔案",
+    "memory": "記憶檔案",
+    "spec": "規格檔案"
+  },
+  "statistics": {
+    "total_files": 4,
+    "total_size": 29389,
+    "last_cleanup": null,
+    "last_backup": "2025-08-05T19:17:22.559295"
+  }
+}

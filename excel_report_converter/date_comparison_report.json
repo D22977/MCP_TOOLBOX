@@ -1,0 +1,921 @@
+{
+  "success": true,
+  "analysis_date": "2025-08-05T18:24:10.846660",
+  "total_dates_analyzed": 20,
+  "summary": {
+    "total_dates": 20,
+    "coverage_distribution": {
+      "完整覆蓋": 20,
+      "僅監造": 0,
+      "僅營造": 0,
+      "無資料": 0
+    },
+    "total_supervision_reports": 20,
+    "total_construction_reports": 20,
+    "total_potential_matches": 20,
+    "coverage_rate": 1.0,
+    "average_matches_per_date": 1.0
+  },
+  "detailed_analysis": [
+    {
+      "date": "2023-10-01",
+      "supervision_reports": [
+        {
+          "id": 31,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-01"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 1,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-01"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 31,
+            "construction_id": 1,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-02",
+      "supervision_reports": [
+        {
+          "id": 32,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-02"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 2,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-02"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 32,
+            "construction_id": 2,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-03",
+      "supervision_reports": [
+        {
+          "id": 33,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-03"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 3,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-03"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 33,
+            "construction_id": 3,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-04",
+      "supervision_reports": [
+        {
+          "id": 34,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-04"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 4,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-04"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 34,
+            "construction_id": 4,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-05",
+      "supervision_reports": [
+        {
+          "id": 35,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-05"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 5,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-05"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 35,
+            "construction_id": 5,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-06",
+      "supervision_reports": [
+        {
+          "id": 36,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-06"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 6,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-06"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 36,
+            "construction_id": 6,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-07",
+      "supervision_reports": [
+        {
+          "id": 37,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-07"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 7,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-07"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 37,
+            "construction_id": 7,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-08",
+      "supervision_reports": [
+        {
+          "id": 38,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-08"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 8,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-08"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 38,
+            "construction_id": 8,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-09",
+      "supervision_reports": [
+        {
+          "id": 39,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-09"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 9,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-09"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 39,
+            "construction_id": 9,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-10",
+      "supervision_reports": [
+        {
+          "id": 40,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-10"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 10,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-10"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 40,
+            "construction_id": 10,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-11",
+      "supervision_reports": [
+        {
+          "id": 41,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-11"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 11,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-11"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 41,
+            "construction_id": 11,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-12",
+      "supervision_reports": [
+        {
+          "id": 42,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-12"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 12,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-12"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 42,
+            "construction_id": 12,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-13",
+      "supervision_reports": [
+        {
+          "id": 43,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-13"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 13,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-13"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 43,
+            "construction_id": 13,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-14",
+      "supervision_reports": [
+        {
+          "id": 44,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-14"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 14,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-14"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 44,
+            "construction_id": 14,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-15",
+      "supervision_reports": [
+        {
+          "id": 45,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-15"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 15,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-15"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 45,
+            "construction_id": 15,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-16",
+      "supervision_reports": [
+        {
+          "id": 46,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-16"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 16,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-16"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 46,
+            "construction_id": 16,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-17",
+      "supervision_reports": [
+        {
+          "id": 47,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-17"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 17,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-17"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 47,
+            "construction_id": 17,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-18",
+      "supervision_reports": [
+        {
+          "id": 48,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-18"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 18,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-18"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 48,
+            "construction_id": 18,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-19",
+      "supervision_reports": [
+        {
+          "id": 49,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-19"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 19,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-19"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 49,
+            "construction_id": 19,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2023-10-20",
+      "supervision_reports": [
+        {
+          "id": 50,
+          "filename": "2023-10-01~2023-10-27~10-31(i)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "supervision_type": "監造日報",
+          "report_date": "2023-10-20"
+        }
+      ],
+      "construction_reports": [
+        {
+          "id": 20,
+          "filename": "2023-10-01~2023-10-31(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+          "report_type": "營造日報",
+          "report_date": "2023-10-20"
+        }
+      ],
+      "analysis": {
+        "supervision_types": {
+          "監造日報": 1
+        },
+        "construction_types": {
+          "營造日報": 1
+        },
+        "coverage_analysis": {
+          "has_supervision": true,
+          "has_construction": true,
+          "has_both": true,
+          "supervision_only": false,
+          "construction_only": false,
+          "coverage_status": "完整覆蓋"
+        },
+        "potential_matches": [
+          {
+            "supervision_id": 50,
+            "construction_id": 20,
+            "supervision_type": "監造日報",
+            "construction_type": "營造日報",
+            "match_score": 1.0,
+            "match_reason": "相同日期"
+          }
+        ]
+      }
+    }
+  ]
+}

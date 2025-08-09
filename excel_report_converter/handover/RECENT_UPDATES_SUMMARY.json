@@ -1,0 +1,108 @@
+{
+  "check_time": "2025-08-09T10:46:41.109120",
+  "total_recent_files": 123,
+  "critical_updates": 3,
+  "most_recent_update": "2025-08-09T10:37:40.903464",
+  "files_summary": [
+    {
+      "path": "output\\~$fixed_supervision_template.xlsx",
+      "modified": "2025-08-09T10:37:40.903464",
+      "is_critical": false
+    },
+    {
+      "path": "excel_reports.db",
+      "modified": "2025-08-09T10:33:39.484858",
+      "is_critical": true
+    },
+    {
+      "path": "MCP_Toolbox\\data\\local_memory.json",
+      "modified": "2025-08-09T10:33:38.224735",
+      "is_critical": false
+    },
+    {
+      "path": "check_database_tables.py",
+      "modified": "2025-08-09T10:33:30.959947",
+      "is_critical": false
+    },
+    {
+      "path": "perfect_format_replicator.py",
+      "modified": "2025-08-09T10:22:07.167766",
+      "is_critical": false
+    },
+    {
+      "path": "src\\input_layer\\enhanced_excel_parser.py",
+      "modified": "2025-08-09T10:21:08.183933",
+      "is_critical": false
+    },
+    {
+      "path": "template_100_percent_comparison_test.py",
+      "modified": "2025-08-09T09:34:21.003276",
+      "is_critical": false
+    },
+    {
+      "path": "output\\correct_template_analysis_report.txt",
+      "modified": "2025-08-09T09:31:27.109770",
+      "is_critical": false
+    },
+    {
+      "path": "database_template_comparison.py",
+      "modified": "2025-08-09T09:31:22.049285",
+      "is_critical": false
+    },
+    {
+      "path": "output\\template_comparison_analysis.json",
+      "modified": "2025-08-08T13:47:24.967048",
+      "is_critical": false
+    },
+    {
+      "path": "improved_template_generator.py",
+      "modified": "2025-08-08T13:46:46.350168",
+      "is_critical": false
+    },
+    {
+      "path": "output\\database_template_comparison_report.txt",
+      "modified": "2025-08-08T13:44:42.992823",
+      "is_critical": false
+    },
+    {
+      "path": "output\\fixed_supervision_template.xlsx",
+      "modified": "2025-08-08T13:29:45.539282",
+      "is_critical": false
+    },
+    {
+      "path": "IMPROVED_TEMPLATE_REPORT_20250808_132515.md",
+      "modified": "2025-08-08T13:25:15.778032",
+      "is_critical": false
+    },
+    {
+      "path": "TEMPLATE_FILL_TEST_REPORT_20250808_131022.md",
+      "modified": "2025-08-08T13:10:22.400839",
+      "is_critical": false
+    },
+    {
+      "path": "template_fill_test.py",
+      "modified": "2025-08-08T13:10:15.662441",
+      "is_critical": false
+    },
+    {
+      "path": "TEMPLATE_GENERATION_REPORT_20250808_130907.md",
+      "modified": "2025-08-08T13:09:07.311450",
+      "is_critical": false
+    },
+    {
+      "path": "advanced_template_generator.py",
+      "modified": "2025-08-08T13:08:41.143519",
+      "is_critical": false
+    },
+    {
+      "path": "TEMPLATE_GENERATION_REPORT_20250808_130704.md",
+      "modified": "2025-08-08T13:07:04.640593",
+      "is_critical": false
+    },
+    {
+      "path": "handover\\HANDOVER_MEMORY.md",
+      "modified": "2025-08-08T12:38:08.539041",
+      "is_critical": false
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "memories": [
+    {
+      "id": "local_0",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-06T23:20:11.404730"
+      },
+      "timestamp": "2025-08-06T23:20:11.404742",
+      "provider": "local"
+    },
+    {
+      "id": "local_1",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-06T23:20:11.762913"
+      },
+      "timestamp": "2025-08-06T23:20:11.762926",
+      "provider": "local"
+    },
+    {
+      "id": "local_2",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-06T23:23:01.900050"
+      },
+      "timestamp": "2025-08-06T23:23:01.900063",
+      "provider": "local"
+    },
+    {
+      "id": "local_3",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-06T23:23:02.250755"
+      },
+      "timestamp": "2025-08-06T23:23:02.250768",
+      "provider": "local"
+    },
+    {
+      "id": "local_4",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-06T23:39:43.454631"
+      },
+      "timestamp": "2025-08-06T23:39:43.454644",
+      "provider": "local"
+    },
+    {
+      "id": "local_5",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:14:25.106554"
+      },
+      "timestamp": "2025-08-07T00:14:25.106567",
+      "provider": "local"
+    },
+    {
+      "id": "local_6",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:23:28.100438"
+      },
+      "timestamp": "2025-08-07T00:23:28.100456",
+      "provider": "local"
+    },
+    {
+      "id": "local_7",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:24:58.317073"
+      },
+      "timestamp": "2025-08-07T00:24:58.317087",
+      "provider": "local"
+    },
+    {
+      "id": "local_8",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:40:34.031482"
+      },
+      "timestamp": "2025-08-07T00:40:34.031495",
+      "provider": "local"
+    },
+    {
+      "id": "local_9",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:45:27.754092"
+      },
+      "timestamp": "2025-08-07T00:45:27.754100",
+      "provider": "local"
+    },
+    {
+      "id": "local_10",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T00:50:24.932002"
+      },
+      "timestamp": "2025-08-07T00:50:24.932010",
+      "provider": "local"
+    },
+    {
+      "id": "local_11",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T13:57:42.706366"
+      },
+      "timestamp": "2025-08-07T13:57:42.706377",
+      "provider": "local"
+    },
+    {
+      "id": "local_12",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T13:58:05.377024"
+      },
+      "timestamp": "2025-08-07T13:58:05.377036",
+      "provider": "local"
+    },
+    {
+      "id": "local_13",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T14:01:06.755962"
+      },
+      "timestamp": "2025-08-07T14:01:06.755977",
+      "provider": "local"
+    },
+    {
+      "id": "local_14",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T14:04:29.946862"
+      },
+      "timestamp": "2025-08-07T14:04:29.946873",
+      "provider": "local"
+    },
+    {
+      "id": "local_15",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T14:15:53.265185"
+      },
+      "timestamp": "2025-08-07T14:15:53.265197",
+      "provider": "local"
+    },
+    {
+      "id": "local_16",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T14:19:57.911694"
+      },
+      "timestamp": "2025-08-07T14:19:57.911708",
+      "provider": "local"
+    },
+    {
+      "id": "local_17",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T14:20:50.642007"
+      },
+      "timestamp": "2025-08-07T14:20:50.642019",
+      "provider": "local"
+    },
+    {
+      "id": "local_18",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T15:08:18.555662"
+      },
+      "timestamp": "2025-08-07T15:08:18.555680",
+      "provider": "local"
+    },
+    {
+      "id": "local_19",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T16:33:32.271001"
+      },
+      "timestamp": "2025-08-07T16:33:32.271020",
+      "provider": "local"
+    },
+    {
+      "id": "local_20",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T16:34:28.634688"
+      },
+      "timestamp": "2025-08-07T16:34:28.634699",
+      "provider": "local"
+    },
+    {
+      "id": "local_21",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T16:34:52.208780"
+      },
+      "timestamp": "2025-08-07T16:34:52.208791",
+      "provider": "local"
+    },
+    {
+      "id": "local_22",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T16:42:10.839732"
+      },
+      "timestamp": "2025-08-07T16:42:10.839744",
+      "provider": "local"
+    },
+    {
+      "id": "local_23",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-07T16:43:25.811802"
+      },
+      "timestamp": "2025-08-07T16:43:25.811813",
+      "provider": "local"
+    },
+    {
+      "id": "local_24",
+      "content": "記憶憲法已載入，包含 5 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.1.0",
+        "timestamp": "2025-08-09T10:33:38.224381"
+      },
+      "timestamp": "2025-08-09T10:33:38.224393",
+      "provider": "local"
+    }
+  ],
+  "metadata": {}
+}

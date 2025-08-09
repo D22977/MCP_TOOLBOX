@@ -1,0 +1,231 @@
+{
+  "version": "2.0.0",
+  "created": "2025-08-03T12:02:27.796319",
+  "updated": "2025-08-05T18:57:11.574408",
+  "tools": [
+    {
+      "id": "監造_營造報表處理器_v2",
+      "name": "監造/營造報表處理器 V2",
+      "description": "統一處理監造和營造報表，支援多工作表結構",
+      "path": "src/supervision_report_processor_v2.py",
+      "category": "excel_processing",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.562983",
+      "features": [
+        "Pandas資料處理",
+        "JSON資料處理",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "Excel檔案處理",
+        "多工作表支援"
+      ]
+    },
+    {
+      "id": "增強版excel解析器",
+      "name": "增強版Excel解析器",
+      "description": "高級Excel檔案解析和分析工具",
+      "path": "src/input_layer/enhanced_excel_parser.py",
+      "category": "excel_processing",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.565730",
+      "features": [
+        "Excel讀寫操作",
+        "JSON資料處理",
+        "物件導向設計",
+        "Excel檔案處理",
+        "多工作表支援"
+      ]
+    },
+    {
+      "id": "資料庫管理器",
+      "name": "資料庫管理器",
+      "description": "統一的資料庫操作和管理工具",
+      "path": "src/database/database_manager.py",
+      "category": "data_analysis",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.567286",
+      "features": [
+        "JSON資料處理",
+        "資料分析",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "報告生成"
+      ]
+    },
+    {
+      "id": "日期比對分析器",
+      "name": "日期比對分析器",
+      "description": "監造與營造報表日期比對分析工具",
+      "path": "date_comparison_analyzer.py",
+      "category": "data_analysis",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.569180",
+      "features": [
+        "JSON資料處理",
+        "資料分析",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "報告生成"
+      ]
+    },
+    {
+      "id": "綜合資料分析器",
+      "name": "綜合資料分析器",
+      "description": "全面的資料分析和報告生成工具",
+      "path": "comprehensive_data_analysis.py",
+      "category": "data_analysis",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.570120",
+      "features": [
+        "Pandas資料處理",
+        "JSON資料處理",
+        "資料分析",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "報告生成"
+      ]
+    },
+    {
+      "id": "固定內容分析器",
+      "name": "固定內容分析器",
+      "description": "分析固定vs動態內容，識別範本化機會",
+      "path": "fixed_content_analyzer.py",
+      "category": "template_analysis",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.571233",
+      "features": [
+        "Pandas資料處理",
+        "JSON資料處理",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "範本分析",
+        "結構識別"
+      ]
+    },
+    {
+      "id": "異常範本策略分析器",
+      "name": "異常範本策略分析器",
+      "description": "異常範本處理策略分析和建議",
+      "path": "anomaly_template_strategy_analysis.py",
+      "category": "strategy_analysis",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.572108",
+      "features": [
+        "策略分析",
+        "決策支援",
+        "JSON資料處理"
+      ]
+    },
+    {
+      "id": "context7_mcp整合服務",
+      "name": "Context7 MCP整合服務",
+      "description": "Context7與MCP工具箱的整合服務",
+      "path": "src/mcp_integration/context7_service.py",
+      "category": "mcp_integration",
+      "status": "active",
+      "verified": true,
+      "last_verified": "2025-08-05T18:57:11.572705",
+      "features": [
+        "Pandas資料處理",
+        "服務包裝",
+        "JSON資料處理",
+        "SQLite資料庫操作",
+        "物件導向設計",
+        "MCP整合"
+      ]
+    }
+  ],
+  "projects": {
+    "excel_report_converter": {
+      "name": "Excel報表轉換系統",
+      "description": "監造與營造報表處理和分析系統",
+      "status": "active",
+      "tools": [
+        "監造_營造報表處理器_v2",
+        "增強版excel解析器",
+        "資料庫管理器",
+        "日期比對分析器",
+        "綜合資料分析器"
+      ],
+      "databases": [
+        "excel_reports.db"
+      ],
+      "last_updated": "2025-08-05T18:57:11.574447"
+    },
+    "mcp_integration": {
+      "name": "MCP工具箱整合",
+      "description": "Model Context Protocol工具整合和管理",
+      "status": "active",
+      "tools": [
+        "context7_service",
+        "memory_cleanup_tool"
+      ],
+      "last_updated": "2025-08-04T09:37:00.000000"
+    },
+    "template_system": {
+      "name": "範本轉換系統",
+      "description": "基於範本的高效轉換系統",
+      "status": "active",
+      "tools": [
+        "固定內容分析器",
+        "異常範本策略分析器"
+      ],
+      "last_updated": "2025-08-05T18:57:11.574455"
+    }
+  },
+  "categories": [
+    "data_analysis",
+    "excel_processing",
+    "mcp_integration",
+    "strategy_analysis",
+    "template_analysis"
+  ],
+  "architecture": {
+    "core_components": [
+      {
+        "name": "數據處理層",
+        "components": [
+          "enhanced_excel_parser",
+          "supervision_report_processor_v2"
+        ],
+        "description": "負責Excel檔案解析和報表處理"
+      },
+      {
+        "name": "數據存儲層",
+        "components": [
+          "database_manager"
+        ],
+        "description": "統一的資料庫管理和存儲"
+      },
+      {
+        "name": "分析服務層",
+        "components": [
+          "date_comparison_analyzer"
+        ],
+        "description": "數據分析和比對服務"
+      },
+      {
+        "name": "MCP整合層",
+        "components": [
+          "context7_service",
+          "memory_cleanup_tool"
+        ],
+        "description": "MCP工具箱整合和記憶管理"
+      }
+    ],
+    "data_flow": [
+      "Excel檔案 → 增強版解析器 → 報表處理器 → 資料庫管理器 → 資料庫",
+      "資料庫 → 日期比對分析器 → 分析報告",
+      "MCP記憶 → 記憶清理工具 → 優化記憶"
+    ]
+  },
+  "last_updated": "2025-08-05T18:12:23.464349",
+  "total_tools": 8
+}

@@ -66,6 +66,21 @@ def setup_database():
         """
         )
         print("Table 'complete_cell_data' is ready.")
+        
+        # Create the table for storing sheet dimensions (列寬行高)
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sheet_dimensions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            file_name TEXT NOT NULL,
+            sheet_name TEXT NOT NULL,
+            dimension_type TEXT NOT NULL,
+            index_number INTEGER NOT NULL,
+            dimension_value REAL,
+            UNIQUE(file_name, sheet_name, dimension_type, index_number)
+        );
+        """
+        )
+        print("Table 'sheet_dimensions' is ready.")
         conn.commit()
     print("--- Database setup complete ---\n")
 
@@ -158,11 +173,35 @@ class EnhancedExcelParser:
                         })
                 
                 total_cells += len(cells)
+                
+                # 提取列寬資料
+                column_widths = []
+                for col_idx in range(1, sheet.max_column + 1):
+                    col_letter = openpyxl.utils.get_column_letter(col_idx)
+                    width = sheet.column_dimensions[col_letter].width
+                    if width is not None:
+                        column_widths.append({
+                            'index': col_idx,
+                            'value': width
+                        })
+                
+                # 提取行高資料
+                row_heights = []
+                for row_idx in range(1, sheet.max_row + 1):
+                    height = sheet.row_dimensions[row_idx].height
+                    if height is not None:
+                        row_heights.append({
+                            'index': row_idx,
+                            'value': height
+                        })
+                
                 sheets_data.append({
                     'sheet_name': sheet.title,
                     'total_rows': sheet.max_row,
                     'total_columns': sheet.max_column,
-                    'cells': cells
+                    'cells': cells,
+                    'column_widths': column_widths,
+                    'row_heights': row_heights
                 })
             
             print(f" Done ({total_cells} cells).")
@@ -186,6 +225,7 @@ class EnhancedExcelParser:
                 cursor = conn.cursor()
                 cursor.execute("DELETE FROM sheet_structure WHERE file_name = ?", (file_name,))
                 cursor.execute("DELETE FROM complete_cell_data WHERE file_name = ?", (file_name,))
+                cursor.execute("DELETE FROM sheet_dimensions WHERE file_name = ?", (file_name,))
 
                 for sheet_index, sheet in enumerate(parsed_data.get('sheets', [])):
                     sheet_name = sheet['sheet_name']
@@ -201,6 +241,16 @@ class EnhancedExcelParser:
                         ))
                     
                     cursor.executemany("INSERT INTO complete_cell_data (file_name, sheet_name, cell_address, cell_value, font_info, fill_info, border_info, alignment_info, is_merged) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", cells_to_insert)
+                    
+                    # 儲存列寬資料
+                    for col_width in sheet.get('column_widths', []):
+                        cursor.execute("INSERT INTO sheet_dimensions (file_name, sheet_name, dimension_type, index_number, dimension_value) VALUES (?, ?, ?, ?, ?)",
+                                     (file_name, sheet_name, 'column_width', col_width['index'], col_width['value']))
+                    
+                    # 儲存行高資料
+                    for row_height in sheet.get('row_heights', []):
+                        cursor.execute("INSERT INTO sheet_dimensions (file_name, sheet_name, dimension_type, index_number, dimension_value) VALUES (?, ?, ?, ?, ?)",
+                                     (file_name, sheet_name, 'row_height', row_height['index'], row_height['value']))
                 
                 conn.commit()
                 print(f" Done ({len(parsed_data.get('sheets', []))}) sheets).")

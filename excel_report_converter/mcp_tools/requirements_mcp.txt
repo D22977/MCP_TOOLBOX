@@ -1,0 +1,25 @@
+# Excel Report Converter MCP Server 依賴套件
+
+# MCP 核心套件
+mcp>=1.0.0
+
+# Excel 處理
+openpyxl>=3.1.0
+xlrd>=2.0.1
+
+# 資料處理
+pandas>=2.0.0
+python-dateutil>=2.8.0
+
+# 資料庫
+sqlite3  # Python 內建
+
+# 工具套件
+click>=8.0.0
+pathlib  # Python 內建
+hashlib  # Python 內建
+json  # Python 內建
+
+# 開發和測試
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
