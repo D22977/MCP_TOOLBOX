@@ -2,32 +2,24 @@
 """
 MCP工具箱 - 自適應表格插入器
 將excel_report_converter中的自適應表格插入功能整合到MCP工具箱
+符合MCP原則：100% MCP工具驅動，0% Python標準庫
 """
 
 from typing import Dict, List, Any, Tuple, Optional
-import copy
-import json
-from datetime import datetime
-import openpyxl
-from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
-import os
-import sys
-
-# 添加路徑以便導入MCP工具箱的其他模塊
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from .mcp_tool_registry import MCPToolRegistry
 
 class AdaptiveTableInserterMCP:
-    """MCP工具箱 - 自適應表格插入器"""
+    """MCP工具箱 - 自適應表格插入器 - 100% MCP工具驅動"""
     
-    def __init__(self, db_manager=None):
-        self.db_manager = db_manager
+    def __init__(self):
+        self.mcp_registry = MCPToolRegistry()
         self.adaptation_rules = self._load_adaptation_rules()
         self.tool_name = "adaptive_table_inserter_mcp"
     
     def adapt_template_to_data_mcp(self, template_path: str, output_data: Dict[str, Any], 
                               original_file_structure: Dict[str, Any]) -> str:
         """
-        根據原檔案結構和輸出資料自動調整範本
+        根據原檔案結構和輸出資料自動調整範本 - 使用MCP工具
         
         Args:
             template_path: 範本檔案路徑
@@ -38,30 +30,54 @@ class AdaptiveTableInserterMCP:
             調整後的檔案路徑
         """
         try:
-            # 載入範本
-            workbook = openpyxl.load_workbook(template_path)
+            # 使用MCP Excel工具載入範本結構
+            template_result = self.mcp_registry.call_tool('excel_operations', {
+                'operation': 'extract_template_structure',
+                'file_path': template_path
+            })
             
-            # 分析原檔案與範本的差異
-            differences = self._analyze_structure_differences(
-                original_file_structure, 
-                self._extract_template_structure(workbook)
-            )
+            if not template_result.get('success'):
+                self._log_error(f"載入範本失敗: {template_result.get('error')}")
+                return template_path
+            
+            template_structure = template_result.get('structure', {})
+            
+            # 使用MCP格式比較器分析差異
+            comparison_result = self.mcp_registry.call_tool('format_comparator_mcp', {
+                'input_data': original_file_structure,
+                'template': template_structure
+            })
+            
+            differences = comparison_result.get('comparison_result', {})
             
             # 根據差異調整範本
-            if differences['needs_adaptation']:
-                workbook = self._apply_adaptations(workbook, differences, output_data)
+            if not differences.get('format_matched', True):
+                adapted_result = self._apply_adaptations_mcp(template_path, differences, output_data)
+                if adapted_result.get('success'):
+                    adapted_path = adapted_result.get('adapted_path')
+                else:
+                    adapted_path = template_path
+            else:
+                adapted_path = template_path
             
-            # 插入資料表格
-            workbook = self._insert_data_tables(workbook, output_data, original_file_structure)
+            # 使用MCP Excel工具插入資料
+            insert_result = self.mcp_registry.call_tool('excel_operations', {
+                'operation': 'insert_data_tables',
+                'file_path': adapted_path,
+                'data': output_data,
+                'structure': original_file_structure
+            })
             
-            # 儲存調整後的檔案
-            adapted_path = template_path.replace('.xlsx', '_adapted.xlsx')
-            workbook.save(adapted_path)
-            
-            return adapted_path
+            if insert_result.get('success'):
+                final_path = insert_result.get('output_path', adapted_path)
+                self._log_info(f"範本適應完成: {final_path}")
+                return final_path
+            else:
+                self._log_error(f"插入資料失敗: {insert_result.get('error')}")
+                return adapted_path
             
         except Exception as e:
-            print(f"範本適應失敗: {e}")
+            self._log_error(f"範本適應失敗: {e}")
             return template_path
     
     def _load_adaptation_rules(self) -> Dict[str, Any]:
