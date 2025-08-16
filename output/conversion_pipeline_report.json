@@ -1,0 +1,40 @@
+{
+  "conversion_summary": {
+    "total_files": 3,
+    "successful": 3,
+    "failed": 0,
+    "success_rate": 100.0,
+    "timestamp": "2025-08-10T10:38:13.790399"
+  },
+  "performance_metrics": {
+    "average_processing_time": 0.04658182462056478,
+    "average_quality_score": 0.9615384615384616,
+    "total_replacements": 45
+  },
+  "detailed_results": [
+    {
+      "input_file": "test_construction_1_write.xlsx",
+      "success": true,
+      "processing_time": 0.06035661697387695,
+      "quality_score": 0.9615384615384616,
+      "replacements_made": 15,
+      "output_file": "20240201_監造日報_測試工程專案 1.xlsx"
+    },
+    {
+      "input_file": "test_construction_2_write.xlsx",
+      "success": true,
+      "processing_time": 0.04053759574890137,
+      "quality_score": 0.9615384615384616,
+      "replacements_made": 15,
+      "output_file": "20240202_監造日報_測試工程專案 2.xlsx"
+    },
+    {
+      "input_file": "test_construction_3_write.xlsx",
+      "success": true,
+      "processing_time": 0.038851261138916016,
+      "quality_score": 0.9615384615384616,
+      "replacements_made": 15,
+      "output_file": "20240203_監造日報_測試工程專案 3.xlsx"
+    }
+  ]
+}

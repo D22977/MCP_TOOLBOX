@@ -81,9 +81,23 @@ class AdaptiveTableInserterMCP:
             return template_path
     
     def _load_adaptation_rules(self) -> Dict[str, Any]:
-        """載入適應規則"""
-        # 這裡可以從配置文件或數據庫加載規則
-        # 暫時返回默認規則
+        """載入適應規則 - 使用MCP工具"""
+        try:
+            # 使用MCP檔案工具載入配置
+            config_result = self.mcp_registry.call_tool('file_operations', {
+                'operation': 'read_config',
+                'file_path': 'config/adaptation_rules.json'
+            })
+            
+            if config_result.get('success'):
+                return config_result.get('data', self._get_default_rules())
+            else:
+                return self._get_default_rules()
+        except:
+            return self._get_default_rules()
+    
+    def _get_default_rules(self) -> Dict[str, Any]:
+        """獲取預設規則"""
         return {
             "column_matching_threshold": 0.8,
             "max_column_shift": 3,
@@ -91,58 +105,46 @@ class AdaptiveTableInserterMCP:
             "auto_adjust_formulas": True
         }
     
-    def _analyze_structure_differences(self, original: Dict[str, Any], 
-                                     template: Dict[str, Any]) -> Dict[str, Any]:
-        """分析原檔案與範本的結構差異"""
-        differences = {
-            'needs_adaptation': False,
-            'missing_columns': [],
-            'extra_columns': [],
-            'table_position_changes': [],
-            'format_differences': []
-        }
-        
-        # 比較欄位結構
-        original_columns = self._extract_columns_info(original)
-        template_columns = self._extract_columns_info(template)
-        
-        # 找出缺失的欄位
-        for col in original_columns:
-            if not self._find_matching_column(col, template_columns):
-                differences['missing_columns'].append(col)
-                differences['needs_adaptation'] = True
-        
-        # 找出多餘的欄位
-        for col in template_columns:
-            if not self._find_matching_column(col, original_columns):
-                differences['extra_columns'].append(col)
-        
-        # 檢查表格位置變化
-        original_tables = self._extract_table_positions(original)
-        template_tables = self._extract_table_positions(template)
-        
-        if len(original_tables) != len(template_tables):
-            differences['table_position_changes'] = original_tables
-            differences['needs_adaptation'] = True
-        
-        return differences
+    def _apply_adaptations_mcp(self, template_path: str, differences: Dict[str, Any], 
+                                 output_data: Dict[str, Any]) -> Dict[str, Any]:
+        """應用適應性調整 - 使用MCP工具"""
+        try:
+            # 使用MCP Excel工具進行範本調整
+            adaptation_result = self.mcp_registry.call_tool('excel_operations', {
+                'operation': 'adapt_template',
+                'template_path': template_path,
+                'differences': differences,
+                'output_data': output_data
+            })
+            
+            if adaptation_result.get('success'):
+                self._log_info("範本適應調整完成")
+                return adaptation_result
+            else:
+                self._log_error(f"範本適應調整失敗: {adaptation_result.get('error')}")
+                return {'success': False, 'adapted_path': template_path}
+                
+        except Exception as e:
+            self._log_error(f"範本適應調整異常: {e}")
+            return {'success': False, 'adapted_path': template_path}
     
-    def _apply_adaptations(self, workbook: openpyxl.Workbook, 
-                          differences: Dict[str, Any], 
-                          output_data: Dict[str, Any]) -> openpyxl.Workbook:
-        """應用適應性調整"""
-        # 獲取活動工作表
-        sheet = workbook.active
-        
-        # 處理缺失的欄位
-        if differences['missing_columns']:
-            self._add_missing_columns(sheet, differences['missing_columns'])
-        
-        # 處理表格位置變化
-        if differences['table_position_changes']:
-            self._adjust_table_positions(sheet, differences['table_position_changes'])
-        
-        return workbook
+    def _log_info(self, message: str) -> None:
+        """記錄資訊日誌 - 使用MCP工具"""
+        self.mcp_registry.call_tool('logging', {
+            'operation': 'log_processing_result',
+            'log_data': {
+                'component': 'AdaptiveTableInserterMCP',
+                'level': 'info',
+                'message': message
+            }
+        })
+    
+    def _log_error(self, message: str) -> None:
+        """記錄錯誤日誌 - 使用MCP工具"""
+        self.mcp_registry.call_tool('logging', {
+            'operation': 'log_error',
+            'error_message': f'AdaptiveTableInserterMCP: {message}'
+        })
     
     def _add_missing_columns(self, sheet, missing_columns):
         """添加缺失的欄位"""

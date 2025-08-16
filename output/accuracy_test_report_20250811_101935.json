@@ -1,0 +1,19 @@
+{
+  "test_time": "2025-08-11T10:19:35.317007",
+  "file_path": "excel_report_converter\\file_convert\\營造日周月報表\\日報表\\113.02\\2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+  "file_name": "2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx",
+  "sheet_name": "2024-02-04(星期日)",
+  "accuracy_percentage": 100.0,
+  "total_comparisons": 2600,
+  "original_cells": 200,
+  "parsed_cells": 200,
+  "differences_count": 1,
+  "missing_cells": 0,
+  "extra_cells": 0,
+  "missing_merges": 47,
+  "extra_merges": 0,
+  "differences": [
+    "缺少合併範圍: {'A31:J31', 'A49:J49', 'D25:E25', 'A28:B28', 'A55:J55', 'F28:H28', 'F25:H25', 'D21:E21', 'A54:J54', 'A53:J53', 'A26:B26', 'F21:H21', 'A51:J51', 'F23:H23', 'D26:E26', 'F27:H27', 'F22:H22', 'A40:J40', 'A22:B22', 'A30:B30', 'A27:B27', 'A24:B24', 'F29:H29', 'D28:E28', 'A48:J48', 'D24:E24', 'A44:J44', 'D29:E29', 'A50:J50', 'A29:B29', 'F30:H30', 'F24:H24', 'A37:J39', 'A25:B25', 'A33:J35', 'A32:J32', 'A52:J52', 'A41:J43', 'A23:B23', 'D27:E27', 'A36:J36', 'D30:E30', 'A45:J47', 'D22:E22', 'A21:B21', 'D23:E23', 'F26:H26'}"
+  ],
+  "status": "PASS"
+}

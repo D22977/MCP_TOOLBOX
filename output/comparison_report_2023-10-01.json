@@ -1,0 +1,14 @@
+{
+  "test_date": "2025-08-09T09:42:12.566911",
+  "target_date": "2023-10-01",
+  "success": true,
+  "success_rate": 100.0,
+  "total_cells": 45,
+  "matching_cells": 45,
+  "different_cells": 0,
+  "differences": [],
+  "summary": {
+    "status": "✅ 100% 一致",
+    "recommendation": "範本填入完全成功"
+  }
+}
