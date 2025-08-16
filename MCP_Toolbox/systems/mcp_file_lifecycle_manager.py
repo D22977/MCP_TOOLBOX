@@ -74,8 +74,8 @@ class MCPFileLifecycleManager:
             }
         }
         
-        print(f"📁 {self.system_name} v{self.version} 已啟動")
-        print(f"🏠 工作目錄: {self.workspace_root}")
+        print(f"[INIT] {self.system_name} v{self.version} 已啟動")
+        print(f"[INFO] 工作目錄: {self.workspace_root}")
     
     def analyze_file_purpose(self, filename: str, content_preview: str = "") -> Dict[str, Any]:
         """分析檔案用途和應該放置的位置"""
@@ -250,6 +250,7 @@ class MCPFileLifecycleManager:
                         'analysis': analysis,
                         'recommended_action': 'move_to_project_directory'
                     })
+       
         
         # 掃描其他常見的錯誤放置檔案
         for pattern in ["demo_*.py", "test_*.py", "*_report.md", "record_*.py"]:
@@ -383,19 +384,19 @@ def main():
     
     manager = MCPFileLifecycleManager()
     
-    print("\n📊 生成檔案組織報告...")
+    print("\n[REPORT] 生成檔案組織報告...")
     report = manager.generate_organization_report()
     
-    print(f"\n📋 掃描結果:")
+    print(f"\n[SCAN] 掃描結果:")
     print(f"  錯誤放置檔案: {len(report['misplaced_files'])} 個")
     
     if report['misplaced_files']:
-        print("\n🔍 錯誤放置的檔案:")
+        print("\n[FILES] 錯誤放置的檔案:")
         for i, file_info in enumerate(report['misplaced_files'][:5], 1):
             print(f"  {i}. {file_info['current_path']}")
             print(f"     建議: {file_info['analysis']['suggested_location']}")
     
-    print(f"\n💡 建議:")
+    print(f"\n[RECOMMEND] 建議:")
     for recommendation in report['recommendations']:
         print(f"  - {recommendation}")
     

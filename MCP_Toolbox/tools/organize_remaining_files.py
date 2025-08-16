@@ -10,7 +10,7 @@ from pathlib import Path
 def organize_remaining_files():
     """整理剩餘檔案"""
     
-    print("🔧 整理剩餘的錯誤放置檔案...")
+    print("[START] 整理剩餘的錯誤放置檔案...")
     
     # 需要整理的檔案映射
     files_to_organize = {
@@ -45,16 +45,16 @@ def organize_remaining_files():
                 
                 # 移動檔案
                 shutil.move(str(source_path), str(target_path))
-                print(f"✅ {filename} → {target_dir}")
+                print(f"[OK] {filename} -> {target_dir}")
                 organized_count += 1
                 
             except Exception as e:
-                print(f"❌ {filename} 移動失敗: {str(e)}")
+                print(f"[ERROR] {filename} 移動失敗: {str(e)}")
                 failed_count += 1
         else:
-            print(f"⚠️ {filename} 不存在，跳過")
+            print(f"[SKIP] {filename} 不存在，跳過")
     
-    print(f"\n📊 整理結果:")
+    print(f"\n[SUMMARY] 整理結果:")
     print(f"   成功: {organized_count} 個")
     print(f"   失敗: {failed_count} 個")
     
