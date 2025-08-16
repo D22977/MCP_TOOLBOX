@@ -146,187 +146,58 @@ class AdaptiveTableInserterMCP:
             'error_message': f'AdaptiveTableInserterMCP: {message}'
         })
     
-    def _add_missing_columns(self, sheet, missing_columns):
-        """添加缺失的欄位"""
-        # 獲取當前的最大列數
-        max_col = sheet.max_column
-        
-        # 為每個缺失的欄位添加一個新列
-        for i, col_info in enumerate(missing_columns):
-            # 插入新列
-            sheet.insert_cols(max_col + i + 1)
-            
-            # 設置列標題
-            header_cell = sheet.cell(row=1, column=max_col + i + 1)
-            header_cell.value = col_info.get('name', f'新欄位 {i+1}')
-            
-            # 應用標題格式
-            header_cell.font = Font(bold=True)
-            header_cell.fill = PatternFill(start_color="DDDDDD", end_color="DDDDDD", fill_type="solid")
-            header_cell.alignment = Alignment(horizontal="center")
+    # 移除所有直接操作 Excel 的方法，改為使用 MCP 工具
+    # 這些功能現在通過 excel_operations 和 format_comparator_mcp 工具實現
     
-    def _adjust_table_positions(self, sheet, table_positions):
-        """調整表格位置"""
-        # 獲取當前的最大行數
-        max_row = sheet.max_row
-        
-        # 為每個表格位置調整插入必要的行
-        for table_info in table_positions:
-            start_row = table_info.get('start_row', max_row + 1)
-            rows_needed = table_info.get('rows_needed', 1)
-            
-            # 插入必要的行
-            if start_row > max_row:
-                # 如果表格開始位置超過當前最大行，添加空行
-                sheet.insert_rows(max_row + 1, start_row - max_row)
-                max_row = start_row
-            
-            # 插入表格所需的行
-            sheet.insert_rows(start_row, rows_needed)
-            max_row += rows_needed
-    
-    def _insert_data_tables(self, workbook: openpyxl.Workbook, 
-                           output_data: Dict[str, Any],
-                           original_file_structure: Dict[str, Any]) -> openpyxl.Workbook:
-        """插入資料表格"""
-        # 獲取活動工作表
-        sheet = workbook.active
-        
-        # 從原始檔案結構中獲取表格位置信息
-        table_positions = self._extract_table_positions(original_file_structure)
-        
-        # 處理每個表格
-        for table_info in table_positions:
-            table_name = table_info.get('name')
-            start_row = table_info.get('start_row')
-            start_col = table_info.get('start_col')
-            
-            # 獲取表格數據
-            table_data = output_data.get(table_name, [])
-            
-            # 插入表格數據
-            self._insert_table_data(sheet, table_data, start_row, start_col)
-        
-        return workbook
-    
-    def _insert_table_data(self, sheet, table_data, start_row, start_col):
-        """插入表格數據"""
-        if not table_data:
-            return
-        
-        # 獲取列標題
-        headers = list(table_data[0].keys()) if table_data else []
-        
-        # 插入列標題
-        for i, header in enumerate(headers):
-            cell = sheet.cell(row=start_row, column=start_col + i)
-            cell.value = header
-            cell.font = Font(bold=True)
-        
-        # 插入數據行
-        for row_idx, row_data in enumerate(table_data):
-            for col_idx, header in enumerate(headers):
-                cell = sheet.cell(row=start_row + row_idx + 1, column=start_col + col_idx)
-                cell.value = row_data.get(header)
-    
-    def _extract_columns_info(self, structure):
-        """從結構中提取欄位信息"""
-        columns = []
-        
-        # 從結構中提取欄位信息的邏輯
-        # 這裡需要根據實際的結構格式進行調整
-        if 'columns' in structure:
-            columns = structure['columns']
-        elif 'tables' in structure:
-            for table in structure['tables']:
-                if 'columns' in table:
-                    columns.extend(table['columns'])
-        
-        return columns
-    
-    def _find_matching_column(self, column, column_list):
-        """在列表中查找匹配的欄位"""
-        # 獲取匹配閾值
-        threshold = self.adaptation_rules.get('column_matching_threshold', 0.8)
-        
-        # 獲取欄位名稱
-        col_name = column.get('name', '').lower()
-        
-        # 在列表中查找匹配的欄位
-        for col in column_list:
-            curr_name = col.get('name', '').lower()
-            
-            # 如果名稱完全匹配
-            if curr_name == col_name:
-                return True
-            
-            # 如果名稱部分匹配且超過閾值
-            if col_name and curr_name and (col_name in curr_name or curr_name in col_name):
-                # 計算相似度（簡單實現，可以使用更複雜的算法）
-                similarity = len(set(col_name) & set(curr_name)) / len(set(col_name) | set(curr_name))
-                if similarity >= threshold:
-                    return True
-        
-        return False
-    
-    def _extract_table_positions(self, structure):
-        """從結構中提取表格位置"""
-        tables = []
-        
-        # 從結構中提取表格位置的邏輯
-        # 這裡需要根據實際的結構格式進行調整
-        if 'tables' in structure:
-            tables = structure['tables']
-        
-        return tables
-    
-    def _extract_template_structure(self, workbook):
-        """從工作簿中提取範本結構"""
-        structure = {
-            'tables': [],
-            'columns': []
-        }
-        
-        # 獲取活動工作表
-        sheet = workbook.active
-        
-        # 提取列信息
-        for col in range(1, sheet.max_column + 1):
-            header = sheet.cell(row=1, column=col).value
-            if header:
-                structure['columns'].append({
-                    'name': header,
-                    'column': col
-                })
-        
-        # 提取表格信息（簡化版，實際應用中可能需要更複雜的邏輯）
-        table_start_row = None
-        for row in range(1, sheet.max_row + 1):
-            cell_value = sheet.cell(row=row, column=1).value
-            
-            # 假設表格開始於非空的第一列單元格
-            if cell_value and not table_start_row:
-                table_start_row = row
-            
-            # 假設表格結束於空的第一列單元格
-            if not cell_value and table_start_row:
-                structure['tables'].append({
-                    'name': f'Table_{len(structure["tables"])+1}',
-                    'start_row': table_start_row,
-                    'end_row': row - 1,
-                    'start_col': 1,
-                    'end_col': sheet.max_column
-                })
-                table_start_row = None
-        
-        # 處理最後一個表格
-        if table_start_row:
-            structure['tables'].append({
-                'name': f'Table_{len(structure["tables"])+1}',
-                'start_row': table_start_row,
-                'end_row': sheet.max_row,
-                'start_col': 1,
-                'end_col': sheet.max_column
+    def _extract_columns_info(self, structure: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """提取欄位資訊 - 使用MCP工具"""
+        try:
+            # 使用MCP工具提取欄位資訊
+            extract_result = self.mcp_registry.call_tool('format_comparator_mcp', {
+                'operation': 'extract_columns_info',
+                'structure': structure
             })
-        
-        return structure
+            
+            if extract_result.get('success'):
+                return extract_result.get('columns', [])
+            else:
+                self._log_error(f"提取欄位資訊失敗: {extract_result.get('error')}")
+                return []
+        except Exception as e:
+            self._log_error(f"提取欄位資訊異常: {e}")
+            return []
+    
+    def _find_matching_column(self, column: Dict[str, Any], 
+                            column_list: List[Dict[str, Any]]) -> bool:
+        """找到匹配的欄位 - 使用MCP工具"""
+        try:
+            # 使用MCP工具進行欄位匹配
+            match_result = self.mcp_registry.call_tool('format_comparator_mcp', {
+                'operation': 'find_matching_column',
+                'target_column': column,
+                'column_list': column_list,
+                'threshold': self.adaptation_rules.get('column_matching_threshold', 0.8)
+            })
+            
+            return match_result.get('matched', False)
+        except Exception as e:
+            self._log_error(f"欄位匹配異常: {e}")
+            return False
+    
+    def _extract_table_positions(self, structure: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """提取表格位置資訊 - 使用MCP工具"""
+        try:
+            # 使用MCP工具提取表格位置
+            extract_result = self.mcp_registry.call_tool('format_comparator_mcp', {
+                'operation': 'extract_table_positions',
+                'structure': structure
+            })
+            
+            if extract_result.get('success'):
+                return extract_result.get('tables', [])
+            else:
+                self._log_error(f"提取表格位置失敗: {extract_result.get('error')}")
+                return []
+        except Exception as e:
+            self._log_error(f"提取表格位置異常: {e}")
+            return []
