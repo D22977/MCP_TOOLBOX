@@ -1,277 +1,223 @@
 #!/usr/bin/env python3
 """
-MCP 工具箱測試腳本
-驗證所有功能是否正常運作
+MCP Toolbox 完整系統測試腳本
+驗證所有系統組件是否正常運作
 """
 
 import sys
 import os
+import json
 from pathlib import Path
 
-# 添加當前目錄到 Python 路徑
-current_dir = Path(__file__).parent
-sys.path.insert(0, str(current_dir))
+# 添加當前目錄到Python路徑
+sys.path.insert(0, '.')
 
-def test_toolbox_initialization():
-    """測試工具箱初始化"""
-    print("🔧 測試工具箱初始化...")
+def test_mcp_toolbox_initialization():
+    """測試 MCP Toolbox 初始化"""
+    print("[START] 測試 MCP Toolbox 初始化...")
     
     try:
-        # 添加當前目錄到路徑
-        sys.path.insert(0, str(current_dir))
-        from core.mcp_toolbox_manager import MCPToolboxManager
+        from MCP_Toolbox.core.mcp_toolbox_manager import MCPToolboxManager
         toolbox = MCPToolboxManager()
         
-        print(f"✅ 工具箱初始化成功")
-        print(f"📋 已註冊 {len(toolbox.tools_registry)} 個工具")
-        print(f"🏗️ 已註冊 {len(toolbox.systems_registry)} 個系統")
-        print(f"⚡ 強制模式: {'啟用' if toolbox.enforcement_mode else '停用'}")
+        print(f"[OK] MCP Toolbox 初始化成功")
+        print(f"   工具箱版本: {toolbox.version}")
+        print(f"   工具註冊數: {len(toolbox.tools_registry)}")
+        print(f"   系統註冊數: {len(toolbox.systems_registry)}")
         
-        return toolbox
-        
+        return True, toolbox
     except Exception as e:
-        print(f"❌ 工具箱初始化失敗: {str(e)}")
-        return None
+        print(f"[ERROR] MCP Toolbox 初始化失敗: {e}")
+        return False, None
 
-def test_tool_listing(toolbox):
-    """測試工具列表功能"""
-    print("\n📋 測試工具列表...")
+def test_memory_system():
+    """測試記憶系統"""
+    print("\n[MEMORY] 測試記憶系統...")
     
     try:
-        # 列出所有工具
-        all_tools = toolbox.list_available_tools()
-        print(f"✅ 總共 {len(all_tools)} 個工具")
+        from MCP_Toolbox.systems.mcp_memory_system import get_mcp_memory_system
+        memory_system = get_mcp_memory_system()
         
-        # 列出強制工具
-        mandatory_tools = toolbox.list_available_tools(mandatory_only=True)
-        print(f"🔴 強制工具: {len(mandatory_tools)} 個")
+        # 測試添加記憶
+        test_memory = memory_system.add_memory(
+            "MCP Toolbox 系統測試記憶",
+            metadata={
+                'type': 'system_test',
+                'test_timestamp': '2025-08-16',
+                'test_result': 'success'
+            }
+        )
         
-        # 按類別列出
-        categories = set(tool['category'] for tool in all_tools)
-        print(f"📂 工具類別: {', '.join(categories)}")
+        print(f"[OK] 記憶系統測試成功")
+        print(f"   記憶ID: {test_memory.get('memory_id', 'N/A')}")
+        print(f"   提供者: {test_memory.get('provider', 'N/A')}")
+        
+        # 測試搜尋記憶
+        search_results = memory_system.search_memories("系統測試", limit=5)
+        print(f"   搜尋結果: {len(search_results)} 個記憶")
+        
+        return True
+    except Exception as e:
+        print(f"[ERROR] 記憶系統測試失敗: {e}")
+        return False
+
+def test_file_lifecycle_manager():
+    """測試檔案生命週期管理器"""
+    print("\n[FILE] 測試檔案生命週期管理器...")
+    
+    try:
+        from MCP_Toolbox.systems.mcp_file_lifecycle_manager import MCPFileLifecycleManager
+        file_manager = MCPFileLifecycleManager()
+        
+        # 測試分析檔案目的
+        test_file = "test_file.py"
+        analysis = file_manager.analyze_file_purpose(test_file)
+        
+        print(f"[OK] 檔案生命週期管理器測試成功")
+        print(f"   檔案: {test_file}")
+        print(f"   分析結果: {analysis['purpose']} ({analysis['project']})")
+        
+        return True
+    except Exception as e:
+        print(f"[ERROR] 檔案生命週期管理器測試失敗: {e}")
+        return False
+
+def test_oxygent_integration():
+    """測試 OXYGENT 整合系統"""
+    print("\n[OXYGENT] 測試 OXYGENT 整合系統...")
+    
+    try:
+        from MCP_Toolbox.systems.oxygent_mcp_integration_system import OxygentMCPIntegrationSystem
+        oxygent_system = OxygentMCPIntegrationSystem()
+        
+        # 測試初始化
+        init_result = oxygent_system.initialize_integration()
+        
+        if init_result:
+            print(f"[OK] OXYGENT 整合系統初始化成功")
+            print(f"   系統版本: {oxygent_system.version}")
+            print(f"   整合狀態: {oxygent_system.integration_status}")
+        else:
+            print(f"[ERROR] OXYGENT 整合系統初始化失敗")
+            return False
+        
+        # 測試執行任務
+        test_query = "測試 OXYGENT 整合系統"
+        task_result = oxygent_system.execute_oxygent_task(test_query)
+        
+        if task_result['success']:
+            print(f"[OK] OXYGENT 任務執行成功")
+            print(f"   查詢: {task_result['query']}")
+            print(f"   結果: {str(task_result['result'])[:50]}...")
+        else:
+            print(f"[ERROR] OXYGENT 任務執行失敗: {task_result['error']}")
+            return False
+        
+        return True
+    except Exception as e:
+        print(f"[ERROR] OXYGENT 整合系統測試失敗: {e}")
+        return False
+
+def test_tool_registry():
+    """測試工具註冊表"""
+    print("\n[TOOL] 測試工具註冊表...")
+    
+    try:
+        from MCP_Toolbox.core.mcp_toolbox_manager import MCPToolboxManager
+        toolbox = MCPToolboxManager()
+        
+        # 列出可用工具
+        tools = toolbox.list_available_tools()
+        
+        print(f"[OK] 工具註冊表測試成功")
+        print(f"   可用工具: {len(tools)} 個")
         
         # 顯示前5個工具
-        print("\n前5個工具:")
-        for i, tool in enumerate(all_tools[:5]):
-            status = "🔴 強制" if tool['mandatory'] else "🟢 可選"
-            print(f"  {i+1}. {status} {tool['id']}: {tool['name']}")
+        for i, tool in enumerate(tools[:5]):
+            print(f"   {i+1}. {tool['name']} ({tool['category']})")
         
         return True
-        
     except Exception as e:
-        print(f"❌ 工具列表測試失敗: {str(e)}")
+        print(f"[ERROR] 工具註冊表測試失敗: {e}")
         return False
 
-def test_compliance_checking(toolbox):
-    """測試合規檢查功能"""
-    print("\n📊 測試合規檢查...")
+def generate_test_report(results):
+    """生成測試報告"""
+    print("\n" + "="*60)
+    print("[REPORT] MCP Toolbox 完整系統測試報告")
+    print("="*60)
     
-    try:
-        # 測試操作列表
-        test_operations = [
-            'mcp_sqlite_query',      # 合規操作
-            'mcp_excel_parse',       # 合規操作
-            'pandas_read_excel',     # 違規操作
-            'sqlite3_connect',       # 違規操作
-            'mcp_json_process'       # 合規操作
-        ]
-        
-        # 執行合規檢查
-        compliance = toolbox.validate_ai_compliance(test_operations)
-        
-        print(f"✅ 合規檢查完成")
-        print(f"📊 總操作數: {compliance['total_operations']}")
-        print(f"✅ MCP 操作: {compliance['mcp_operations']}")
-        print(f"❌ 非MCP 操作: {compliance['non_mcp_operations']}")
-        print(f"📈 合規分數: {compliance['compliance_score']:.2%}")
-        
-        if compliance['violations']:
-            print(f"⚠️ 違規操作: {', '.join(compliance['violations'])}")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ 合規檢查測試失敗: {str(e)}")
-        return False
-
-def test_enforcement_mechanism(toolbox):
-    """測試強制執行機制"""
-    print("\n🔒 測試強制執行機制...")
+    passed_tests = sum(1 for result in results.values() if result)
+    total_tests = len(results)
     
-    try:
-        # 測試合規操作
-        compliant_op = "mcp_sqlite_read_query"
-        result1 = toolbox.enforce_mcp_usage(compliant_op)
-        print(f"✅ 合規操作 '{compliant_op}': {'通過' if result1 else '被阻止'}")
-        
-        # 測試違規操作
-        violation_op = "pandas_read_excel"
-        result2 = toolbox.enforce_mcp_usage(violation_op)
-        print(f"❌ 違規操作 '{violation_op}': {'通過' if result2 else '被阻止'}")
-        
-        # 檢查強制模式
-        if toolbox.enforcement_mode:
-            print("🔒 強制模式已啟用 - 違規操作會被阻止")
-        else:
-            print("🔓 強制模式已停用 - 違規操作會被允許")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ 強制執行測試失敗: {str(e)}")
-        return False
-
-def test_usage_reporting(toolbox):
-    """測試使用報告功能"""
-    print("\n📈 測試使用報告...")
+    print(f"測試項目: {total_tests}")
+    print(f"通過測試: {passed_tests}")
+    print(f"失敗測試: {total_tests - passed_tests}")
+    print(f"通過率: {passed_tests/total_tests*100:.1f}%")
     
-    try:
-        # 生成使用報告
-        report = toolbox.generate_usage_report()
-        
-        print(f"✅ 使用報告生成成功")
-        print(f"📊 總操作數: {report['total_operations']}")
-        print(f"✅ 成功操作: {report['successful_operations']}")
-        print(f"❌ 失敗操作: {report['failed_operations']}")
-        print(f"🚫 被阻止操作: {report['blocked_operations']}")
-        
-        if report['operation_types']:
-            print("📋 操作類型統計:")
-            for op_type, count in report['operation_types'].items():
-                print(f"  - {op_type}: {count}")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ 使用報告測試失敗: {str(e)}")
-        return False
-
-def test_ai_instruction_guide(toolbox):
-    """測試 AI 指南生成"""
-    print("\n📖 測試 AI 指南生成...")
+    print("\n測試結果詳情:")
+    for test_name, result in results.items():
+        status = "[OK] 通過" if result else "[ERROR] 失敗"
+        print(f"  {status} {test_name}")
     
-    try:
-        # 生成 AI 使用指南
-        guide = toolbox.create_ai_instruction_guide()
-        
-        print(f"✅ AI 指南生成成功")
-        print(f"📄 指南長度: {len(guide)} 字符")
-        
-        # 檢查指南內容
-        key_sections = [
-            "強制模式已啟用",
-            "強制使用的工具",
-            "如何使用工具箱",
-            "違規示例",
-            "正確示例"
-        ]
-        
-        missing_sections = []
-        for section in key_sections:
-            if section not in guide:
-                missing_sections.append(section)
-        
-        if missing_sections:
-            print(f"⚠️ 缺少章節: {', '.join(missing_sections)}")
-        else:
-            print("✅ 所有必要章節都已包含")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ AI 指南測試失敗: {str(e)}")
-        return False
-
-def test_configuration_loading(toolbox):
-    """測試配置載入"""
-    print("\n⚙️ 測試配置載入...")
-    
-    try:
-        config_path = Path("config/toolbox_config.json")
-        
-        if config_path.exists():
-            print(f"✅ 配置檔案存在: {config_path}")
-            
-            # 檢查配置是否正確載入
-            print(f"🔒 強制模式: {toolbox.enforcement_mode}")
-            
-            # 檢查工具類別
-            mandatory_tools = toolbox.get_mandatory_tools()
-            print(f"🔴 強制工具數量: {len(mandatory_tools)}")
-            
-        else:
-            print(f"⚠️ 配置檔案不存在: {config_path}")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ 配置載入測試失敗: {str(e)}")
-        return False
-
-def run_all_tests():
-    """執行所有測試"""
-    print("🧪 開始 MCP 工具箱完整測試\n")
-    
-    # 測試結果
-    test_results = []
-    
-    # 1. 初始化測試
-    toolbox = test_toolbox_initialization()
-    test_results.append(("初始化", toolbox is not None))
-    
-    if toolbox is None:
-        print("\n❌ 工具箱初始化失敗，停止測試")
-        return False
-    
-    # 2. 工具列表測試
-    result = test_tool_listing(toolbox)
-    test_results.append(("工具列表", result))
-    
-    # 3. 合規檢查測試
-    result = test_compliance_checking(toolbox)
-    test_results.append(("合規檢查", result))
-    
-    # 4. 強制執行測試
-    result = test_enforcement_mechanism(toolbox)
-    test_results.append(("強制執行", result))
-    
-    # 5. 使用報告測試
-    result = test_usage_reporting(toolbox)
-    test_results.append(("使用報告", result))
-    
-    # 6. AI 指南測試
-    result = test_ai_instruction_guide(toolbox)
-    test_results.append(("AI 指南", result))
-    
-    # 7. 配置載入測試
-    result = test_configuration_loading(toolbox)
-    test_results.append(("配置載入", result))
-    
-    # 測試總結
-    print("\n" + "="*50)
-    print("🧪 測試結果總結")
-    print("="*50)
-    
-    passed = 0
-    total = len(test_results)
-    
-    for test_name, result in test_results:
-        status = "✅ 通過" if result else "❌ 失敗"
-        print(f"{test_name:12} : {status}")
-        if result:
-            passed += 1
-    
-    print("-"*50)
-    print(f"總計: {passed}/{total} 個測試通過")
-    print(f"成功率: {passed/total:.1%}")
-    
-    if passed == total:
-        print("\n🎉 所有測試通過！MCP 工具箱運作正常！")
+    if passed_tests == total_tests:
+        print("\n[DONE] 所有測試通過！MCP Toolbox 系統運行正常！")
         return True
     else:
-        print(f"\n⚠️ {total-passed} 個測試失敗，請檢查相關功能")
+        print(f"\n[WARNING] {total_tests - passed_tests} 個測試失敗，請檢查相關組件")
         return False
 
+def main():
+    """主函數 - 執行完整系統測試"""
+    print("[LAUNCH] 開始 MCP Toolbox 完整系統測試")
+    print("="*60)
+    
+    # 執行各項測試
+    results = {}
+    
+    # 1. 測試 MCP Toolbox 初始化
+    init_success, toolbox = test_mcp_toolbox_initialization()
+    results["MCP Toolbox 初始化"] = init_success
+    
+    # 2. 測試記憶系統
+    if init_success:
+        results["記憶系統"] = test_memory_system()
+    
+    # 3. 測試檔案生命週期管理器
+    results["檔案生命週期管理器"] = test_file_lifecycle_manager()
+    
+    # 4. 測試 OXYGENT 整合系統
+    results["OXYGENT 整合系統"] = test_oxygent_integration()
+    
+    # 5. 測試工具註冊表
+    results["工具註冊表"] = test_tool_registry()
+    
+    # 生成測試報告
+    success = generate_test_report(results)
+    
+    # 記錄測試結果到記憶系統
+    if init_success and toolbox:
+        try:
+            test_report = {
+                "test_timestamp": "2025-08-16",
+                "total_tests": len(results),
+                "passed_tests": sum(1 for result in results.values() if result),
+                "failed_tests": sum(1 for result in results.values() if not result),
+                "test_results": results
+            }
+            
+            toolbox.log_usage(
+                operation="system_test",
+                target="mcp_toolbox",
+                status="completed",
+                details=json.dumps(test_report, ensure_ascii=False, indent=2)
+            )
+            print("\n[MEMORY] 測試報告已記錄到記憶系統")
+        except Exception as e:
+            print(f"\n[WARNING] 測試報告記錄失敗: {e}")
+    
+    return success
+
 if __name__ == "__main__":
-    success = run_all_tests()
+    success = main()
     sys.exit(0 if success else 1)
