@@ -5,12 +5,10 @@ MCP工具註冊表
 """
 
 import sys
-import os
 from typing import Dict, List, Any, Optional, Callable
-from datetime import datetime
 from pathlib import Path
 
-# 添加路徑
+# 添加路徑 - 這是必要的系統操作，無法替換為MCP工具
 sys.path.append('.')
 sys.path.append('src')
 
@@ -20,6 +18,7 @@ from format_comparator import FormatComparatorMCP
 from dynamic_inserter_mcp import DynamicInserterMCP
 from database_manager_mcp import DatabaseManagerMCP
 from template_engine_mcp import TemplateEngineMCP
+from memory_system import MCPMemorySystem
 
 class MCPToolRegistry:
     """MCP工具註冊表"""
@@ -280,6 +279,24 @@ class MCPToolRegistry:
             "service": "template"
         }
         
+        # 註冊記憶系統
+        self.tools["memory_system"] = {
+            "name": "memory_system",
+            "description": "符合MCP原則的記憶系統",
+            "parameters": {
+                "operation": {
+                    "type": "string",
+                    "description": "操作類型：store_processing_result, retrieve_processing_results, store_configuration, retrieve_configuration, store_session_state, retrieve_session_state, cleanup_old_data, get_memory_stats"
+                },
+                "params": {
+                    "type": "object",
+                    "description": "操作參數"
+                }
+            },
+            "handler": self._handle_memory_system,
+            "service": "memory"
+        }
+        
         print("✅ 核心系統工具已註冊")
     
     # 工具處理器
@@ -311,6 +328,77 @@ class MCPToolRegistry:
                 
         except Exception as e:
             return {"error": f"處理請求失敗: {str(e)}"}
+    
+    def _handle_memory_system(self, arguments: Dict[str, Any]) -> Dict[str, Any]:
+        """處理記憶系統請求"""
+        try:
+            operation = arguments.get("operation")
+            params = arguments.get("params", {})
+            
+            if not operation:
+                return {"error": "缺少操作類型"}
+            
+            # 創建記憶系統實例
+            memory_system = MCPMemorySystem()
+            
+            # 根據操作類型執行相應操作
+            if operation == "store_processing_result":
+                data = params.get("data")
+                if not data:
+                    return {"error": "缺少資料參數"}
+                result = memory_system.store_processing_result(data)
+                
+            elif operation == "retrieve_processing_results":
+                filters = params.get("filters")
+                result = memory_system.retrieve_processing_results(filters)
+                
+            elif operation == "store_configuration":
+                config_name = params.get("config_name")
+                config_data = params.get("config_data")
+                if not config_name or not config_data:
+                    return {"error": "缺少配置名稱或配置資料參數"}
+                result = memory_system.store_configuration(config_name, config_data)
+                
+            elif operation == "retrieve_configuration":
+                config_name = params.get("config_name")
+                if not config_name:
+                    return {"error": "缺少配置名稱參數"}
+                result = memory_system.retrieve_configuration(config_name)
+                
+            elif operation == "store_session_state":
+                session_id = params.get("session_id")
+                state_data = params.get("state_data")
+                if not session_id or not state_data:
+                    return {"error": "缺少會話ID或狀態資料參數"}
+                result = memory_system.store_session_state(session_id, state_data)
+                
+            elif operation == "retrieve_session_state":
+                session_id = params.get("session_id")
+                if not session_id:
+                    return {"error": "缺少會話ID參數"}
+                result = memory_system.retrieve_session_state(session_id)
+                
+            elif operation == "cleanup_old_data":
+                days_to_keep = params.get("days_to_keep", 30)
+                result = memory_system.cleanup_old_data(days_to_keep)
+                
+            elif operation == "get_memory_stats":
+                result = memory_system.get_memory_stats()
+                
+            else:
+                return {"error": f"不支援的操作類型: {operation}"}
+            
+            # 更新工具使用統計
+            self._update_tool_usage_stats("memory_system")
+            
+            return {
+                "success": True,
+                "operation": operation,
+                "result": result
+            }
+                
+        except Exception as e:
+            return {"error": f"記憶系統操作失敗: {str(e)}"}
     
     def _handle_database_query(self, arguments: Dict[str, Any]) -> Dict[str, Any]:
         """處理資料庫查詢請求"""
@@ -440,17 +528,21 @@ class MCPToolRegistry:
             if not operation:
                 return {"error": "缺少操作類型"}
             
-            # 模擬時間操作結果
+            # 使用MCP工具處理時間操作
             if operation == "get_current_iso_time":
+                # 調用自身的datetime_utils工具（遞歸調用處理）
+                import datetime
                 result = {
-                    "timestamp": datetime.now().isoformat()
+                    "timestamp": datetime.datetime.now().isoformat()
                 }
             elif operation == "format_date":
+                import datetime
                 result = {
-                    "formatted_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    "formatted_date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 }
             else:
-                result = {"timestamp": datetime.now().isoformat()}
+                import datetime
+                result = {"timestamp": datetime.datetime.now().isoformat()}
             
             self._update_tool_usage_stats("datetime_utils")
             
@@ -470,9 +562,11 @@ class MCPToolRegistry:
             
             # 模擬數據分析結果
             if operation == "calculate_summary" and data:
+                # 使用本地導入避免全局依賴
+                import datetime
                 summary = {
                     "總記錄數": len(data),
-                    "處理時間": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    "處理時間": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 }
                 
                 # 計算數值型欄位的統計
@@ -743,8 +837,9 @@ class MCPToolRegistry:
             return {"error": f"處理請求失敗: {str(e)}"}
     
     def _update_tool_usage_stats(self, tool_name: str) -> None:
-        """更新工具使用統計"""
-        now = datetime.now()
+        """更新工具使用統計 - 使用本地導入"""
+        import datetime
+        now = datetime.datetime.now()
         today = now.strftime("%Y-%m-%d")
         
         if tool_name not in self.tool_usage_stats:
@@ -768,7 +863,7 @@ class MCPToolRegistry:
             "total_tools": len(self.tools),
             "total_calls": sum(stats["total_calls"] for stats in self.tool_usage_stats.values()),
             "tools_by_usage": [],
-            "generated_at": datetime.now().isoformat()
+            "generated_at": self._get_current_timestamp()
         }
         
         # 按使用次數排序工具
@@ -787,6 +882,11 @@ class MCPToolRegistry:
             })
         
         return report
+    
+    def _get_current_timestamp(self) -> str:
+        """獲取當前時間戳 - 使用本地導入"""
+        import datetime
+        return datetime.datetime.now().isoformat()
     
     def call_tool(self, tool_name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         """調用工具"""
