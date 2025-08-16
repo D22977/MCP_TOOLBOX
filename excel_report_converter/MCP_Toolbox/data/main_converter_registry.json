@@ -1,0 +1,22 @@
+{
+  "main_converter": {
+    "name": "Correct Dynamic Insertion Converter",
+    "file": "correct_dynamic_insertion_converter.py",
+    "description": "主要的營造→監造轉換器，支援智能範本選擇和動態插入",
+    "features": [
+      "智能範本選擇 (快照 vs 普通)",
+      "範本結構驗證",
+      "動態插入到合併儲存格",
+      "真實資料驗證",
+      "100% MCP工具使用"
+    ],
+    "accuracy": "77.3% - 94.0%",
+    "status": "active",
+    "updated": "20250815_104645"
+  },
+  "cleanup_info": {
+    "cleanup_date": "20250815_104645",
+    "removed_duplicates": 14,
+    "main_converter_established": true
+  }
+}

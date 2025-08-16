@@ -1,0 +1,45 @@
+{
+  "objective": "基於832,172筆complete_cell_data創建標準格式的資料表",
+  "approach": "先做出標準格式的資料表，再進行正確的資料填寫",
+  "required_tables": {
+    "supervision_data": {
+      "description": "監造報表標準資料表",
+      "source": "complete_cell_data中file_name LIKE '%(i)%'的資料",
+      "record_count": 82530,
+      "structure": "日期、報表類型、儲存格位址、標準值、格式資訊"
+    },
+    "construction_data": {
+      "description": "營造報表標準資料表",
+      "source": "complete_cell_data中file_name LIKE '%(c)%'的資料",
+      "record_count": 677438,
+      "structure": "日期、報表類型、儲存格位址、標準值、格式資訊"
+    },
+    "template_definitions": {
+      "description": "範本定義表 (6種範本)",
+      "templates": [
+        "supervision_daily_standard",
+        "supervision_weekly_standard",
+        "supervision_monthly_standard",
+        "construction_daily_standard",
+        "construction_weekly_standard",
+        "construction_monthly_standard"
+      ]
+    },
+    "cell_mappings": {
+      "description": "儲存格映射關係表",
+      "mappings": "基於比對分析結果的營造↔監造映射"
+    },
+    "format_repository": {
+      "description": "格式庫表",
+      "content": "字體、對齊、邊框、填充等格式定義"
+    }
+  },
+  "creation_steps": [
+    "1. 使用Enhanced Excel Parser分析現有資料結構",
+    "2. 基於比對結果創建標準格式定義",
+    "3. 從complete_cell_data提取並清理資料",
+    "4. 創建標準化的資料表結構",
+    "5. 使用5個驗證工具驗證資料表正確性",
+    "6. 達到100%準確率的標準格式"
+  ]
+}

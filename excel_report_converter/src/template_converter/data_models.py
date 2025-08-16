@@ -127,7 +127,7 @@ class ConversionResult:
 @dataclass
 class ConversionConfig:
     """轉換配置"""
-    template_path: str = "templates/supervision_daily_blank_template.xlsx"
+    template_path: str = "excel_report_converter/output/fixed_supervision_template.xlsx"  # 使用用戶提供的正確範本
     output_directory: str = "output"
     backup_enabled: bool = True
     validation_enabled: bool = True

@@ -1,4 +1,4 @@
-# 📋 README for Next AI - 範本填入100%比對測試系統
+# 📋 README for Next AI - 深度比對分析系統 (2025-08-13 更新)
 
 ## 🚀 **快速開始**
 
@@ -10,13 +10,24 @@ python load_memory.py
 ```
 這將載入所有交接資訊，包括技術記憶、執行計劃和系統狀態。
 
-### **第二步：了解當前目標**
-**用戶目標**：建立範本填入100%比對測試系統
-- 把做好的範本填入任一日期的原始資料庫資料
-- 與原始資料比對達到100%一致
+### **第二步：了解當前成果**
+**已達成目標**：專案清理完成，主要轉換器確立 ✅
+- **主要轉換器**: `correct_dynamic_insertion_converter.py` - 唯一官方轉換器
+- **準確率**: 77.3% - 94.0% (實測結果，持續優化中)
+- **專案清理**: 14個重複檔案已移至legacy/，架構清晰統一
+- **MCP整合**: 100%使用MCP工具，完全禁用Python標準庫
 
-### **第三步：開始執行Priority 1**
-建立 `template_100_percent_comparison_test.py` 測試系統
+### **第三步：使用主要轉換器**
+專案清理後，使用唯一的官方轉換器：
+```bash
+python correct_dynamic_insertion_converter.py  # 主要轉換器
+# 功能包含：
+# - 智能範本選擇 (快照 vs 普通)
+# - 範本結構驗證
+# - 動態插入到合併儲存格
+# - 真實資料驗證
+# - 100% MCP工具使用
+```
 
 ## 📊 **專案現狀**
 
@@ -35,15 +46,16 @@ python load_memory.py
 ## 🔧 **關鍵檔案和工具**
 
 ### **核心檔案**
-- `src/template_converter/template_filler.py` - 範本填充引擎
-- `src/template_converter/data_extractor.py` - 資料提取器
-- `src/database/database_manager.py` - 資料庫管理器
+- `correct_dynamic_insertion_converter.py` - **主要轉換器** (唯一官方版本)
+- `src/intelligent_converter/mcp_wrapper.py` - MCP工具包裝器
+- `excel_reports.db` - 資料庫 (832,172筆資料)
 
-### **驗證工具**
-- `src/validation/format_structure_validator.py` - 格式驗證
-- `src/validation/fixed_content_validator.py` - 固定內容驗證
-- `src/validation/variable_settings_validator.py` - 變數驗證
-- `src/validation/snapshot_comparison_validator.py` - 快照比對
+### **深度比對工具 (2025-08-13)**
+- `test_100_percent_accuracy.py` - 100%準確率驗證 (2600個比對項目)
+- `analyze_variable_mapping_model.py` - 變動等級分析 (45個儲存格分級)
+- `compare_construction_supervision_snapshots.py` - 營造監造快照比對
+- `template_database_comparison_validator.py` - 範本資料庫比對
+- `src/validation/snapshot_comparison_validator.py` - 快照比對驗證
 
 ### **交接檔案**
 - `handover/HANDOVER_MEMORY.md` - 技術記憶和詳細狀況

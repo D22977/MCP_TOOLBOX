@@ -45,6 +45,60 @@
         "確認專案工具註冊表更新",
         "記錄MCP使用計劃和效果"
       ]
+    },
+    {
+      "id": "2.6",
+      "title": "MCP檔案處理原則強制遵循",
+      "description": "AI必須嚴格遵循MCP檔案處理原則，不得在根目錄亂放檔案",
+      "enforcement": "mandatory",
+      "violations": "file_organization_violation",
+      "severity": "critical",
+      "rules": [
+        "根目錄只能有6個核心檔案",
+        "所有工具檔案必須放在tools/子目錄",
+        "所有文檔檔案必須放在docs/子目錄",
+        "所有測試檔案必須放在tests/目錄",
+        "所有源碼檔案必須放在src/子目錄",
+        "創建檔案前必須使用檔案創建檢查清單"
+      ],
+      "allowed_root_files": [
+        "correct_dynamic_insertion_converter.py",
+        "excel_reports.db",
+        "README_FOR_NEXT_AI.md",
+        "README.md",
+        "requirements.txt",
+        ".gitignore"
+      ],
+      "checklist_reference": "docs/FILE_CREATION_CHECKLIST.md",
+      "commitment_reference": "docs/AI_BEHAVIOR_IMPROVEMENT_COMMITMENT.md"
+    },
+    {
+      "id": "2.7",
+      "title": "檔案創建前強制檢查",
+      "description": "創建任何檔案前必須進行檔案類型和目錄檢查",
+      "enforcement": "mandatory",
+      "violations": "pre_creation_check_failure",
+      "process": [
+        "判斷檔案類型和用途",
+        "確定正確的目標目錄",
+        "檢查根目錄是否會被污染",
+        "使用FILE_CREATION_CHECKLIST.md進行驗證",
+        "只有通過檢查才能創建檔案"
+      ]
+    },
+    {
+      "id": "2.8",
+      "title": "違規立即修正機制",
+      "description": "發現檔案組織違規必須立即停止並修正",
+      "enforcement": "mandatory",
+      "violations": "violation_not_corrected",
+      "actions": [
+        "立即停止當前操作",
+        "承認錯誤並道歉",
+        "立即將檔案移動到正確位置",
+        "更新行為改善記錄",
+        "防止同類錯誤再次發生"
+      ]
     }
   ],
   "enforcement_mechanisms": {
@@ -52,13 +106,23 @@
     "post_tool_registration": true,
     "task_completion_verification": true,
     "memory_audit_trail": true,
-    "ai_handover_mcp_check": true
+    "ai_handover_mcp_check": true,
+    "file_organization_enforcement": true,
+    "pre_file_creation_check": true,
+    "violation_immediate_correction": true
   },
   "project_tool_registry": {
     "enabled": true,
     "registry_path": "MCP_Toolbox/data/project_tools_registry.json",
     "auto_discovery": true
   },
-  "last_updated": "2025-08-05T18:12:23.462571",
-  "update_reason": "添加AI接手MCP工具檢查規則"
+  "last_updated": "2025-08-15T11:30:00.000000",
+  "update_reason": "添加MCP檔案處理原則強制遵循規則，防止AI亂放檔案行為",
+  "behavior_improvement": {
+    "trigger_date": "2025-08-15",
+    "issue": "AI重複違反檔案組織原則，像3歲小孩到處亂放檔案",
+    "solution": "建立強制檢查機制和違規修正流程",
+    "commitment_file": "docs/AI_BEHAVIOR_IMPROVEMENT_COMMITMENT.md",
+    "checklist_file": "docs/FILE_CREATION_CHECKLIST.md"
+  }
 }

@@ -1,15 +1,14 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "created": "2025-08-06T21:16:00.000000",
-  "description": "Template configuration for dynamic field mapping and path management",
-  
+  "updated": "2025-08-14T12:00:00.000000",
+  "description": "Complete template configuration with snapshot formats and 100% formatting definitions",
   "paths": {
     "database_path": "excel_report_converter/excel_reports.db",
     "input_directory": "excel_report_converter/file_convert",
     "output_directory": "excel_report_converter/output",
     "test_data_directory": "excel_report_converter/test_data"
   },
-  
   "field_mappings": {
     "營造日報_to_監造日報": {
       "project_name": {
@@ -18,13 +17,13 @@
         "description": "工程名稱"
       },
       "contractor_name": {
-        "source_logical_name": "contractor_name", 
+        "source_logical_name": "contractor_name",
         "target_logical_name": "supervision_unit",
         "description": "承攬廠商名稱 -> 監造單位"
       },
       "report_date": {
         "source_logical_name": "report_date",
-        "target_logical_name": "report_date", 
+        "target_logical_name": "report_date",
         "description": "填報日期"
       },
       "weather": {
@@ -44,34 +43,86 @@
       }
     }
   },
-  
   "template_definitions": {
-    "監造日報": {
+    "監造日報_普通": {
+      "description": "普通監造日報範本 - 使用監造最佳單一範本.xlsx",
+      "template_file": "監造最佳單一範本.xlsx",
+      "type": "normal",
       "logical_fields": {
         "report_title": {
-          "default_value": "公共工程監造日報表",
-          "cell_priority": ["A1", "B1", "A2"],
-          "keywords": ["公共工程監造日報表", "監造日報"]
+          "default_value": "公共工程監造報表",
+          "cell_address": "A1",
+          "format": {
+            "font": {
+              "name": "標楷體",
+              "size": 12,
+              "bold": false
+            },
+            "alignment": {
+              "horizontal": "left",
+              "vertical": "top",
+              "wrap_text": true
+            }
+          },
+          "keywords": [
+            "公共工程監造報表",
+            "監造日報"
+          ]
         },
         "project_name": {
-          "cell_priority": ["B3", "C3", "B2"],
-          "keywords": ["工程名稱", "專案名稱"]
+          "cell_priority": [
+            "B3",
+            "C3",
+            "B2"
+          ],
+          "keywords": [
+            "工程名稱",
+            "專案名稱"
+          ]
         },
         "supervision_unit": {
-          "cell_priority": ["B4", "C4", "B5"],
-          "keywords": ["監造單位", "監造廠商"]
+          "cell_priority": [
+            "B4",
+            "C4",
+            "B5"
+          ],
+          "keywords": [
+            "監造單位",
+            "監造廠商"
+          ]
         },
         "report_date": {
-          "cell_priority": ["H2", "I2", "G2"],
-          "keywords": ["填報日期", "日期"]
+          "cell_priority": [
+            "H2",
+            "I2",
+            "G2"
+          ],
+          "keywords": [
+            "填報日期",
+            "日期"
+          ]
         },
         "weather": {
-          "cell_priority": ["D4", "E4", "D3"],
-          "keywords": ["天氣", "本日天氣"]
+          "cell_priority": [
+            "D4",
+            "E4",
+            "D3"
+          ],
+          "keywords": [
+            "天氣",
+            "本日天氣"
+          ]
         },
         "contract_amount": {
-          "cell_priority": ["C5", "D5", "C6"],
-          "keywords": ["契約金額", "合約金額"]
+          "cell_priority": [
+            "C5",
+            "D5",
+            "C6"
+          ],
+          "keywords": [
+            "契約金額",
+            "合約金額"
+          ]
         }
       }
     },
@@ -79,37 +130,126 @@
       "logical_fields": {
         "report_title": {
           "default_value": "建築物施工日誌",
-          "cell_priority": ["A1", "B1", "A2"],
-          "keywords": ["建築物施工日誌", "施工日誌"]
+          "cell_priority": [
+            "A1",
+            "B1",
+            "A2"
+          ],
+          "keywords": [
+            "建築物施工日誌",
+            "施工日誌"
+          ]
         },
         "project_name": {
-          "cell_priority": ["B3", "C3", "B2"],
-          "keywords": ["工程名稱", "專案名稱"]
+          "cell_priority": [
+            "B3",
+            "C3",
+            "B2"
+          ],
+          "keywords": [
+            "工程名稱",
+            "專案名稱"
+          ]
         },
         "contractor_name": {
-          "cell_priority": ["B4", "C4", "B5"],
-          "keywords": ["承攬廠商名稱", "營造廠"]
+          "cell_priority": [
+            "B4",
+            "C4",
+            "B5"
+          ],
+          "keywords": [
+            "承攬廠商名稱",
+            "營造廠"
+          ]
         },
         "report_date": {
-          "cell_priority": ["H2", "I2", "G2"],
-          "keywords": ["填報日期", "日期"]
+          "cell_priority": [
+            "H2",
+            "I2",
+            "G2"
+          ],
+          "keywords": [
+            "填報日期",
+            "日期"
+          ]
         },
         "weather": {
-          "cell_priority": ["D4", "E4", "D3"],
-          "keywords": ["天氣", "本日天氣"]
+          "cell_priority": [
+            "D4",
+            "E4",
+            "D3"
+          ],
+          "keywords": [
+            "天氣",
+            "本日天氣"
+          ]
         },
         "contract_amount": {
-          "cell_priority": ["C5", "D5", "C6"],
-          "keywords": ["契約金額", "合約金額"]
+          "cell_priority": [
+            "C5",
+            "D5",
+            "C6"
+          ],
+          "keywords": [
+            "契約金額",
+            "合約金額"
+          ]
         }
+      }
+    },
+    "監造日報_快照": {
+      "description": "快照監造日報範本 - 使用監造快照單一範本.xlsx，需要動態插入",
+      "template_file": "監造快照單一範本.xlsx",
+      "type": "snapshot",
+      "logical_fields": {
+        "report_title": {
+          "default_value": "公共工程監造報表",
+          "cell_address": "A1",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        }
+      },
+      "dynamic_insertion_rules": {
+        "detection_area": "A10_to_unlimited",
+        "detection_method": "scan_database_for_construction_items",
+        "insertion_logic": "insert_all_found_items_then_displace_below",
+        "displacement_rule": "everything_below_insertion_area_moves_down"
       }
     }
   },
-  
+  "conversion_logic": {
+    "step1_template_selection": {
+      "method": "scan_construction_A10_unlimited",
+      "if_empty": "use_監造最佳單一範本.xlsx",
+      "if_has_content": "use_監造快照單一範本.xlsx"
+    },
+    "step2_basic_filling": {
+      "area": "A1_to_A9",
+      "method": "template_filling",
+      "applies_to": "both_templates"
+    },
+    "step3_dynamic_insertion": {
+      "when": "snapshot_template_selected",
+      "area": "A10_to_unlimited",
+      "method": "insert_and_displace",
+      "process": [
+        "scan_construction_items_A10_unlimited",
+        "displace_content_below_A10",
+        "insert_items_to_A10_area"
+      ]
+    }
+  },
   "validation_rules": {
-    "required_fields": ["project_name", "report_date"],
+    "required_fields": [
+      "project_name",
+      "report_date"
+    ],
     "date_format": "YYYY-MM-DD",
-    "numeric_fields": ["contract_amount"],
+    "numeric_fields": [
+      "contract_amount"
+    ],
     "text_length_limits": {
       "project_name": 100,
       "weather": 50

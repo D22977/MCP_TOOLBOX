@@ -1,0 +1,786 @@
+{
+  "template_info": {
+    "filename": "fixed_snapshot_template_20250812.xlsx",
+    "sheet_count": 1,
+    "sheet_names": [
+      "監造日報真正快照範本"
+    ]
+  },
+  "format_patterns": {},
+  "standard_fields": {
+    "A1": {
+      "value": "公共工程監造報表",
+      "type": "standard",
+      "format": {
+        "value": "公共工程監造報表",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A2": {
+      "value": "表報編號：",
+      "type": "standard",
+      "format": {
+        "value": "表報編號：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A3": {
+      "value": "本日天氣：",
+      "type": "standard",
+      "format": {
+        "value": "本日天氣：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A4": {
+      "value": "工程名稱",
+      "type": "standard",
+      "format": {
+        "value": "工程名稱",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A17": {
+      "value": "三、查核材料規格及品質(含約定之檢驗停留點、材料設備管制及檢（試）驗等抽驗情形)：",
+      "type": "standard",
+      "format": {
+        "value": "三、查核材料規格及品質(含約定之檢驗停留點、材料設備管制及檢（試）驗等抽驗情形)：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A21": {
+      "value": "四、督導工地職業安全衛生事項：",
+      "type": "standard",
+      "format": {
+        "value": "四、督導工地職業安全衛生事項：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A25": {
+      "value": "五、其他約定監造事項（含重要事項紀錄、主辦機關指示及通知廠商辦理事項等）：",
+      "type": "standard",
+      "format": {
+        "value": "五、其他約定監造事項（含重要事項紀錄、主辦機關指示及通知廠商辦理事項等）：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A26": {
+      "value": "五、其他約定監造事項（含重要事項紀錄、主辦機關指示及通知廠商辦理事項等）：",
+      "type": "standard",
+      "format": {
+        "value": "五、其他約定監造事項（含重要事項紀錄、主辦機關指示及通知廠商辦理事項等）：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    }
+  },
+  "variable_fields": {
+    "B3": {
+      "value": "上午：____　　　下午：____",
+      "type": "variable",
+      "format": {
+        "value": "上午：____　　　下午：____",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "G3": {
+      "value": "填報日期： ___年__月__日(星期_)",
+      "type": "variable",
+      "format": {
+        "value": "填報日期： ___年__月__日(星期_)",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "B4": {
+      "value": "海軍馬祖基地指揮部住辦大樓新建工程",
+      "type": "variable",
+      "format": {
+        "value": "海軍馬祖基地指揮部住辦大樓新建工程",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A5": {
+      "value": "契約工期",
+      "type": "variable",
+      "format": {
+        "value": "契約工期",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "B5": {
+      "value": "947 天",
+      "type": "variable",
+      "format": {
+        "value": "947 天",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "C5": {
+      "value": "開工日期",
+      "type": "variable",
+      "format": {
+        "value": "開工日期",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "D5": {
+      "value": "110年12月14日",
+      "type": "variable",
+      "format": {
+        "value": "110年12月14日",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "F5": {
+      "value": "預定完工日期",
+      "type": "variable",
+      "format": {
+        "value": "預定完工日期",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "H5": {
+      "value": "113年07月17日",
+      "type": "variable",
+      "format": {
+        "value": "113年07月17日",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "I5": {
+      "value": "實際完工日期",
+      "type": "variable",
+      "format": {
+        "value": "實際完工日期",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A6": {
+      "value": "契約變更次數",
+      "type": "variable",
+      "format": {
+        "value": "契約變更次數",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "B6": {
+      "value": "0 次",
+      "type": "variable",
+      "format": {
+        "value": "0 次",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "C6": {
+      "value": "工期展延天數",
+      "type": "variable",
+      "format": {
+        "value": "工期展延天數",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "D6": {
+      "value": "227 天",
+      "type": "variable",
+      "format": {
+        "value": "227 天",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "F6": {
+      "value": "契約金額",
+      "type": "variable",
+      "format": {
+        "value": "契約金額",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "H6": {
+      "value": "原契約：",
+      "type": "variable",
+      "format": {
+        "value": "原契約：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "I6": {
+      "value": "259250000",
+      "type": "variable",
+      "format": {
+        "value": "259250000",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A7": {
+      "value": "預定進度(%)",
+      "type": "variable",
+      "format": {
+        "value": "預定進度(%)",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "B7": {
+      "value": "0.4088",
+      "type": "variable",
+      "format": {
+        "value": "0.4088",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "C7": {
+      "value": "實際進度(%)",
+      "type": "variable",
+      "format": {
+        "value": "實際進度(%)",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "D7": {
+      "value": "0.5222",
+      "type": "variable",
+      "format": {
+        "value": "0.5222",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "H7": {
+      "value": "變更後契約：",
+      "type": "variable",
+      "format": {
+        "value": "變更後契約：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A8": {
+      "value": "一、工程進行情況(含約定之重要施工項目及數量)：",
+      "type": "variable",
+      "format": {
+        "value": "一、工程進行情況(含約定之重要施工項目及數量)：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A9": {
+      "value": "施工項目",
+      "type": "variable",
+      "format": {
+        "value": "施工項目",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "E9": {
+      "value": "單位",
+      "type": "variable",
+      "format": {
+        "value": "單位",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "F9": {
+      "value": "契約數量",
+      "type": "variable",
+      "format": {
+        "value": "契約數量",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "H9": {
+      "value": "本日完成數量",
+      "type": "variable",
+      "format": {
+        "value": "本日完成數量",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "I9": {
+      "value": "累計完成數量",
+      "type": "variable",
+      "format": {
+        "value": "累計完成數量",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "J9": {
+      "value": "備註",
+      "type": "variable",
+      "format": {
+        "value": "備註",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A13": {
+      "value": "二、監督依照設計圖說及核定施工圖說施工（含約定之檢驗停留點及施工抽查等情形）：",
+      "type": "variable",
+      "format": {
+        "value": "二、監督依照設計圖說及核定施工圖說施工（含約定之檢驗停留點及施工抽查等情形）：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A22": {
+      "value": "(一)施工廠商施工前檢查事項辦理情形：□完成□未完成\n    \n(二)其他工地安全衛生督導事項：",
+      "type": "variable",
+      "format": {
+        "value": "(一)施工廠商施工前檢查事項辦理情形：□完成□未完成\n    \n(二)其他工地安全衛生督導事項：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A29": {
+      "value": "監造單位簽章：",
+      "type": "variable",
+      "format": {
+        "value": "監造單位簽章：",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A30": {
+      "value": "註：1.監造報告表原則應包含上述欄位；惟若上述欄位之內容業詳載於廠商填報之施工日誌，並按時陳報監造單位核備者，則監造報表之該等欄位可載明參詳\n      施工日誌。",
+      "type": "variable",
+      "format": {
+        "value": "註：1.監造報告表原則應包含上述欄位；惟若上述欄位之內容業詳載於廠商填報之施工日誌，並按時陳報監造單位核備者，則監造報表之該等欄位可載明參詳\n      施工日誌。",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A31": {
+      "value": "2.本表原則應按日填寫，機關另有規定者，從其規定；若屬委外監造之工程，則一律按日填寫。未達新臺幣五千萬元或工期為九十日曆天以下之工程，得\n      由機關統一訂定內部稽查程序及監造報告表之填報方式與周期。",
+      "type": "variable",
+      "format": {
+        "value": "2.本表原則應按日填寫，機關另有規定者，從其規定；若屬委外監造之工程，則一律按日填寫。未達新臺幣五千萬元或工期為九十日曆天以下之工程，得\n      由機關統一訂定內部稽查程序及監造報告表之填報方式與周期。",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A32": {
+      "value": "3.本監造報告表格式僅供參考，各機關亦得依契約約定事項，自行增訂之。",
+      "type": "variable",
+      "format": {
+        "value": "3.本監造報告表格式僅供參考，各機關亦得依契約約定事項，自行增訂之。",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A33": {
+      "value": "4.契約工期如有修正，應填修正後之契約工期，含展延工期及不計工期天數；如有依契約變更設計，預定進度及實際進度應填變更設計後計算之進度。",
+      "type": "variable",
+      "format": {
+        "value": "4.契約工期如有修正，應填修正後之契約工期，含展延工期及不計工期天數；如有依契約變更設計，預定進度及實際進度應填變更設計後計算之進度。",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    },
+    "A34": {
+      "value": "5.公共工程屬建築物者，仍應依本表辦理。惟該工程之監造人（建築師），應另依內政部最新訂頒之「建築物（監督、查核）報告表」填報。",
+      "type": "variable",
+      "format": {
+        "value": "5.公共工程屬建築物者，仍應依本表辦理。惟該工程之監造人（建築師），應另依內政部最新訂頒之「建築物（監督、查核）報告表」填報。",
+        "font": {
+          "name": "標楷體",
+          "size": 12.0,
+          "bold": false
+        },
+        "alignment": {
+          "horizontal": "left",
+          "vertical": "top",
+          "wrap_text": true
+        }
+      }
+    }
+  },
+  "format_requirements": {
+    "total_sheets": 1,
+    "standard_field_count": 8,
+    "variable_field_count": 37,
+    "needs_weekly_monthly": true,
+    "target_accuracy": "100%"
+  }
+}

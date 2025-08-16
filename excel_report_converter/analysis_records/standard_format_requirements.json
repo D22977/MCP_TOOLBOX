@@ -1,0 +1,39 @@
+{
+  "template_types_needed": {
+    "supervision_daily": "監造日報表 (不含快照)",
+    "supervision_weekly": "監造週報表",
+    "supervision_monthly": "監造月報表",
+    "construction_daily": "營造日報表 (不含快照)",
+    "construction_weekly": "營造週報表",
+    "construction_monthly": "營造月報表"
+  },
+  "standard_format_fields": {
+    "fixed_headers": {
+      "A1": "報表標題 (監造/營造不同)",
+      "A2": "表報編號：",
+      "A3": "本日天氣：",
+      "A4": "工程名稱",
+      "A13": "監督/材料管理內容 (監造/營造不同)",
+      "A17": "查核/工別內容 (監造/營造不同)",
+      "A22": "安全衛生/工種內容 (監造/營造不同)",
+      "A25": "其他事項 (監造/營造不同)"
+    },
+    "variable_fields": {
+      "B3": "天氣詳細",
+      "G3": "填報日期 (計算欄位)",
+      "B5": "契約工期",
+      "B6": "變更次數/開工日期",
+      "D6": "已執行天數",
+      "H5": "預定完工日期"
+    },
+    "dynamic_content": {
+      "A10": "施工項目 (快照範本中為空)",
+      "A11": "施工內容詳細"
+    }
+  },
+  "format_accuracy_target": {
+    "non_snapshot_templates": "100% (必須完全正確)",
+    "current_snapshot_template": "85.7% (需要改進到100%)",
+    "validation_method": "使用5個驗證工具 + 快照比對驗證器"
+  }
+}

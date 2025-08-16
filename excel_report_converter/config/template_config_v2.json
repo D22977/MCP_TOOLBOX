@@ -1,0 +1,126 @@
+{
+  "version": "2.0.0",
+  "created": "2025-08-06T21:16:00.000000",
+  "updated": "2025-08-14T12:00:00.000000",
+  "description": "Complete template configuration with snapshot formats and 100% formatting definitions",
+  
+  "paths": {
+    "database_path": "excel_report_converter/excel_reports.db",
+    "input_directory": "excel_report_converter/file_convert",
+    "output_directory": "excel_report_converter/output",
+    "test_data_directory": "excel_report_converter/test_data"
+  },
+  
+  "template_definitions": {
+    "監造日報_普通": {
+      "description": "普通監造日報範本 - A10~A16為空，直接填入A17以下內容",
+      "type": "normal",
+      "structure": {
+        "A1": {
+          "value": "公共工程監造報表",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "A2": {
+          "value": "表報編號：",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "A3": {
+          "value": "本日天氣：",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "A4": {
+          "value": "工程名稱",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "A17": {
+          "value": "三、查核材料規格及品質(含約定之檢驗停留點、材料設備管制及檢（試）驗等抽驗情形)：",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        }
+      },
+      "dynamic_fields": {
+        "project_name": {"target_cell": "B4", "source_field": "project_name"},
+        "report_date": {"target_cell": "G3", "source_field": "report_date"},
+        "weather": {"target_cell": "B3", "source_field": "weather"},
+        "contract_amount": {"target_cell": "I6", "source_field": "contract_amount"}
+      }
+    },
+    
+    "監造日報_快照": {
+      "description": "快照監造日報範本 - A10~A16有施工項目，需要動態插入",
+      "type": "snapshot",
+      "structure": {
+        "A1": {
+          "value": "公共工程監造報表",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "A9": {
+          "value": "施工項目",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        },
+        "E9": {
+          "value": "單位",
+          "format": {
+            "font": {"name": "標楷體", "size": 12, "bold": false},
+            "alignment": {"horizontal": "left", "vertical": "top", "wrap_text": true}
+          }
+        }
+      },
+      "dynamic_insertion_area": {
+        "start_row": 10,
+        "end_row": 16,
+        "columns": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+      },
+      "displacement_rules": {
+        "affected_area": "A17_and_below",
+        "calculation": "displacement = count_of_inserted_items_before_or_at_position"
+      }
+    }
+  },
+  
+  "conversion_logic": {
+    "營造日報_to_監造日報": {
+      "step1_detect_snapshot": {
+        "method": "check_A10_to_A16_content",
+        "if_has_content": "use_snapshot_template",
+        "if_empty": "use_normal_template"
+      },
+      "step2_field_mapping": {
+        "project_name": {"source": "B4", "target": "B4"},
+        "report_date": {"source": "H2", "target": "G3"},
+        "weather": {"source": "B3", "target": "B3"},
+        "construction_items": {"source": "A10:J16", "target": "dynamic_insertion"}
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "required_fields": ["project_name", "report_date"],
+    "date_format": "YYYY-MM-DD",
+    "numeric_fields": ["contract_amount"],
+    "text_length_limits": {
+      "project_name": 100,
+      "weather": 50
+    }
+  }
+}

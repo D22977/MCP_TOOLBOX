@@ -1,15 +1,28 @@
 {
-  "ai_takeover_timestamp": "2025-08-09T10:46:41.117028",
-  "handover_version": "V4.0",
+  "ai_takeover_timestamp": "2025-08-15T11:30:00.000000",
+  "handover_version": "V5.1",
   "system_ready": true,
+  "behavior_improvement_update": {
+    "date": "2025-08-15",
+    "issue": "AI檔案組織違規行為",
+    "solution": "建立強制檢查機制",
+    "status": "規則已更新到憲法"
+  },
   "next_ai_instructions": {
-    "immediate_action": "Priority 1: 微調快照條件",
-    "key_files_to_read": [
-      "handover/HANDOVER_MEMORY.md",
-      "handover/NEXT_STEPS.md",
-      "AI_HANDOVER_CONSTITUTION.md"
+    "immediate_action": "Priority 1: 嚴格遵循MCP檔案處理原則",
+    "critical_behavior_rules": [
+      "絕對不能在根目錄亂放檔案",
+      "創建檔案前必須使用檔案創建檢查清單",
+      "發現違規立即停止並修正",
+      "根目錄只能有6個核心檔案"
     ],
-    "first_task": "執行 tests/test_improved_snapshot.py 驗證快照功能",
-    "success_criteria": "快照觸發率降到15%以下"
+    "key_files_to_read": [
+      "docs/FILE_CREATION_CHECKLIST.md",
+      "docs/AI_BEHAVIOR_IMPROVEMENT_COMMITMENT.md",
+      "MCP_Toolbox/config/memory_constitution.json",
+      "handover/HANDOVER_MEMORY.md"
+    ],
+    "first_task": "檢查根目錄是否清潔，確保檔案組織符合MCP原則",
+    "success_criteria": "零檔案組織違規事件，根目錄保持清潔"
   }
 }

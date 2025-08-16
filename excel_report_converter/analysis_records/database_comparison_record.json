@@ -1,0 +1,91 @@
+{
+  "analysis_date": "2025-08-13",
+  "data_source": "complete_cell_data表格 (832,172筆記錄)",
+  "comparison_method": {
+    "tool": "compare_construction_supervision_snapshots.py",
+    "approach": "相同日期營造監造快照比對",
+    "target_dates": [
+      "2024-02-01",
+      "2024-02-02",
+      "2024-02-15",
+      "2024-02-16"
+    ],
+    "data_extraction": "從complete_cell_data表格按檔案名和工作表名提取"
+  },
+  "key_findings": {
+    "exact_matches": {
+      "description": "營造監造完全相同的欄位",
+      "examples": [
+        "A2(表報編號)",
+        "A3(天氣)",
+        "A4(工程名稱)",
+        "B3(天氣詳細)",
+        "G3(填報日期)"
+      ],
+      "count_range": "15-21個欄位"
+    },
+    "value_differences": {
+      "description": "相同位置但值不同的欄位",
+      "critical_fields": {
+        "A1": {
+          "construction": "建築物施工日誌",
+          "supervision": "公共工程監造報表"
+        },
+        "A13": {
+          "construction": "二、工地材料管理概況(含約定之重要材料使用狀況及數量等)：",
+          "supervision": "二、監督依照設計圖說及核定施工圖說施工（含約定之檢驗停留點及施工抽查等情形）："
+        },
+        "A17": {
+          "construction": "工別",
+          "supervision": "三、查核材料規格及品質(含約定之檢驗停留點、材料設備管制及檢（試）驗等抽驗情形)："
+        },
+        "A22": {
+          "construction": "普通工",
+          "supervision": "四、督導工地職業安全衛生事項："
+        },
+        "A25": {
+          "construction": "建築細木工",
+          "supervision": "五、其他約定監造事項（含重要事項紀錄、主辦機關指示及通知廠商辦理事項等）："
+        }
+      },
+      "count_range": "23-24個欄位"
+    },
+    "snapshot_special_behavior": {
+      "description": "快照日期的特殊行為模式",
+      "snapshot_dates": [
+        "2024-02-01",
+        "2024-02-15",
+        "2024-02-29"
+      ],
+      "patterns": {
+        "A13": "快照日期可能為missing或different",
+        "A17": "快照日期可能為construction_only或different",
+        "A25": "快照日期可能為construction_only或different"
+      }
+    },
+    "potential_mappings": {
+      "description": "發現的潛在映射關係",
+      "examples": [
+        "A53 → A34 (契約工期說明)",
+        "A6 → C5 (開工日期)",
+        "B6 → D5 (開工日期詳細)"
+      ]
+    }
+  },
+  "data_statistics": {
+    "total_cell_data": 832172,
+    "supervision_data": 82530,
+    "construction_data": 677438,
+    "other_data": 72204,
+    "unique_files": 233,
+    "duplicate_ratio": "0.00%"
+  },
+  "comparison_methodology": {
+    "step1": "從complete_cell_data表格提取相同日期的營造(c)和監造(i)資料",
+    "step2": "按儲存格位址進行一對一比對",
+    "step3": "分類比對結果：exact_match, different, construction_only, supervision_only",
+    "step4": "分析關鍵欄位的轉換模式",
+    "step5": "識別快照日期的特殊行為",
+    "step6": "記錄潛在的映射關係"
+  }
+}

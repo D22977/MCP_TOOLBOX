@@ -61,6 +61,8 @@ def setup_database():
             border_info TEXT,
             alignment_info TEXT,
             is_merged BOOLEAN,
+            merge_range TEXT,
+            is_top_left_of_merge BOOLEAN,
             UNIQUE(file_name, sheet_name, cell_address)
         );
         """
@@ -133,13 +135,24 @@ class EnhancedExcelParser:
             {'version': 'V3', 'start_date': date(2025, 5, 20), 'end_date': date(2099, 12, 31), 'amount': 259250000}
         ]
 
-    def parse_and_save(self, filepath: str):
+    def parse_and_save(self, filepath: str, enable_verification: bool = True):
         """Parses a single Excel file and saves its complete data to the database."""
         try:
             print(f"--- Processing file: {os.path.basename(filepath)} ---")
             parsed_data = self.parse_excel_complete_data(filepath)
             if parsed_data and parsed_data.get('success'):
                 self.save_complete_format_data(parsed_data)
+                
+                # 內建驗證機制
+                if enable_verification:
+                    print("  🔍 執行內建驗證...")
+                    verification_result = self.verify_parsing_accuracy(filepath)
+                    if verification_result['accuracy'] == 100.0:
+                        print(f"  ✅ 驗證通過: {verification_result['accuracy']:.1f}% 準確率")
+                    else:
+                        print(f"  ⚠️ 驗證警告: {verification_result['accuracy']:.1f}% 準確率")
+                        print(f"    缺少合併範圍: {verification_result['missing_merges']} 個")
+                        print(f"    內容差異: {verification_result['content_differences']} 個")
             else:
                 error_msg = parsed_data.get('error', 'Unknown parsing error')
                 print(f"  ❌ Failed to parse: {error_msg}")
@@ -156,20 +169,48 @@ class EnhancedExcelParser:
             sheets_data = []
             total_cells = 0
             for sheet in workbook.worksheets:
+                # 先獲取所有合併範圍資訊 - 更精確的檢測
+                merged_ranges = list(sheet.merged_cells.ranges)
+                merged_cells_dict = {}
+                
+                # 記錄所有合併範圍的詳細資訊
+                for merged_range in merged_ranges:
+                    range_str = str(merged_range)
+                    for row in range(merged_range.min_row, merged_range.max_row + 1):
+                        for col in range(merged_range.min_col, merged_range.max_col + 1):
+                            cell_coord = openpyxl.utils.get_column_letter(col) + str(row)
+                            merged_cells_dict[cell_coord] = {
+                                'is_merged': True,
+                                'merge_range': range_str,
+                                'is_top_left': (row == merged_range.min_row and col == merged_range.min_col),
+                                'merge_min_row': merged_range.min_row,
+                                'merge_max_row': merged_range.max_row,
+                                'merge_min_col': merged_range.min_col,
+                                'merge_max_col': merged_range.max_col
+                            }
+                
                 cells = []
-                for row in sheet.iter_rows():
-                    for cell in row:
-                        if cell.value is None and not cell.has_style:
-                            continue
+                # 遍歷所有可能的儲存格，不跳過任何一個
+                for row in range(1, sheet.max_row + 1):
+                    for col in range(1, sheet.max_column + 1):
+                        cell_coord = openpyxl.utils.get_column_letter(col) + str(row)
+                        cell = sheet[cell_coord]
+                        
+                        # 獲取合併資訊
+                        merge_info = merged_cells_dict.get(cell_coord, {'is_merged': False})
                         
                         cells.append({
-                            'address': cell.coordinate,
+                            'address': cell_coord,
+                            'row': row,
+                            'col': col,
                             'value': str(cell.value) if cell.value is not None else None,
                             'font_info': json.dumps(self._extract_font_info(cell), ensure_ascii=False),
                             'fill_info': json.dumps(self._extract_fill_info(cell), ensure_ascii=False),
                             'border_info': json.dumps(self._extract_border_info(cell), ensure_ascii=False),
                             'alignment_info': json.dumps(self._extract_alignment_info(cell), ensure_ascii=False),
-                            'is_merged': cell.coordinate in sheet.merged_cells
+                            'is_merged': merge_info['is_merged'],
+                            'merge_range': merge_info.get('merge_range'),
+                            'is_top_left_of_merge': merge_info.get('is_top_left', False)
                         })
                 
                 total_cells += len(cells)
@@ -200,6 +241,7 @@ class EnhancedExcelParser:
                     'total_rows': sheet.max_row,
                     'total_columns': sheet.max_column,
                     'cells': cells,
+                    'merged_cells': [str(r) for r in merged_ranges],
                     'column_widths': column_widths,
                     'row_heights': row_heights
                 })
@@ -237,10 +279,11 @@ class EnhancedExcelParser:
                         cells_to_insert.append((
                             file_name, sheet_name, cell['address'], cell['value'],
                             cell['font_info'], cell['fill_info'], cell['border_info'],
-                            cell['alignment_info'], cell['is_merged']
+                            cell['alignment_info'], cell['is_merged'], 
+                            cell.get('merge_range'), cell.get('is_top_left_of_merge', False)
                         ))
                     
-                    cursor.executemany("INSERT INTO complete_cell_data (file_name, sheet_name, cell_address, cell_value, font_info, fill_info, border_info, alignment_info, is_merged) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", cells_to_insert)
+                    cursor.executemany("INSERT INTO complete_cell_data (file_name, sheet_name, cell_address, cell_value, font_info, fill_info, border_info, alignment_info, is_merged, merge_range, is_top_left_of_merge) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", cells_to_insert)
                     
                     # 儲存列寬資料
                     for col_width in sheet.get('column_widths', []):
@@ -257,26 +300,201 @@ class EnhancedExcelParser:
         except Exception as e:
             print(f" Error: {e}")
 
-    # Helper methods for style extraction (simplified for brevity, can be expanded)
+    # Helper methods for style extraction - 完整版本，不允許遺漏任何資訊
     def _extract_font_info(self, cell) -> Dict:
+        """提取字體資訊 - 完整版本"""
+        font_info = {}
         try:
-            return {'name': cell.font.name, 'size': cell.font.size, 'bold': cell.font.bold, 'italic': cell.font.italic, 'color': str(cell.font.color.rgb) if cell.font.color and hasattr(cell.font.color, 'rgb') else None}
-        except: return {}
+            if cell.font:
+                font_info['name'] = cell.font.name or 'Calibri'
+                font_info['size'] = cell.font.size or 11
+                font_info['bold'] = bool(cell.font.bold)
+                font_info['italic'] = bool(cell.font.italic)
+                font_info['underline'] = cell.font.underline or 'none'
+                font_info['strike'] = bool(cell.font.strike)
+                
+                # 顏色處理
+                if cell.font.color:
+                    if hasattr(cell.font.color, 'rgb') and cell.font.color.rgb:
+                        font_info['color'] = str(cell.font.color.rgb)
+                    elif hasattr(cell.font.color, 'theme') and cell.font.color.theme is not None:
+                        font_info['color_theme'] = cell.font.color.theme
+                    elif hasattr(cell.font.color, 'indexed') and cell.font.color.indexed is not None:
+                        font_info['color_indexed'] = cell.font.color.indexed
+        except Exception as e:
+            font_info['extraction_error'] = str(e)
+        
+        return font_info
 
     def _extract_fill_info(self, cell) -> Dict:
+        """提取填充資訊 - 完整版本"""
+        fill_info = {}
         try:
-            return {'pattern': cell.fill.patternType, 'fg_color': str(cell.fill.fgColor.rgb) if hasattr(cell.fill, 'fgColor') and cell.fill.fgColor and hasattr(cell.fill.fgColor, 'rgb') else None}
-        except: return {}
+            if cell.fill:
+                fill_info['pattern_type'] = cell.fill.patternType or 'none'
+                
+                # 前景色
+                if hasattr(cell.fill, 'fgColor') and cell.fill.fgColor:
+                    if hasattr(cell.fill.fgColor, 'rgb') and cell.fill.fgColor.rgb:
+                        fill_info['fg_color'] = str(cell.fill.fgColor.rgb)
+                    elif hasattr(cell.fill.fgColor, 'theme') and cell.fill.fgColor.theme is not None:
+                        fill_info['fg_color_theme'] = cell.fill.fgColor.theme
+                    elif hasattr(cell.fill.fgColor, 'indexed') and cell.fill.fgColor.indexed is not None:
+                        fill_info['fg_color_indexed'] = cell.fill.fgColor.indexed
+                
+                # 背景色
+                if hasattr(cell.fill, 'bgColor') and cell.fill.bgColor:
+                    if hasattr(cell.fill.bgColor, 'rgb') and cell.fill.bgColor.rgb:
+                        fill_info['bg_color'] = str(cell.fill.bgColor.rgb)
+                    elif hasattr(cell.fill.bgColor, 'theme') and cell.fill.bgColor.theme is not None:
+                        fill_info['bg_color_theme'] = cell.fill.bgColor.theme
+                    elif hasattr(cell.fill.bgColor, 'indexed') and cell.fill.bgColor.indexed is not None:
+                        fill_info['bg_color_indexed'] = cell.fill.bgColor.indexed
+        except Exception as e:
+            fill_info['extraction_error'] = str(e)
+        
+        return fill_info
 
     def _extract_border_info(self, cell) -> Dict:
+        """提取邊框資訊 - 完整版本"""
+        border_info = {}
         try:
-            return {'left': cell.border.left.style, 'right': cell.border.right.style, 'top': cell.border.top.style, 'bottom': cell.border.bottom.style}
-        except: return {}
+            if cell.border:
+                # 四個邊的樣式
+                border_info['left_style'] = cell.border.left.style if cell.border.left else None
+                border_info['right_style'] = cell.border.right.style if cell.border.right else None
+                border_info['top_style'] = cell.border.top.style if cell.border.top else None
+                border_info['bottom_style'] = cell.border.bottom.style if cell.border.bottom else None
+                
+                # 四個邊的顏色
+                if cell.border.left and cell.border.left.color:
+                    if hasattr(cell.border.left.color, 'rgb') and cell.border.left.color.rgb:
+                        border_info['left_color'] = str(cell.border.left.color.rgb)
+                
+                if cell.border.right and cell.border.right.color:
+                    if hasattr(cell.border.right.color, 'rgb') and cell.border.right.color.rgb:
+                        border_info['right_color'] = str(cell.border.right.color.rgb)
+                
+                if cell.border.top and cell.border.top.color:
+                    if hasattr(cell.border.top.color, 'rgb') and cell.border.top.color.rgb:
+                        border_info['top_color'] = str(cell.border.top.color.rgb)
+                
+                if cell.border.bottom and cell.border.bottom.color:
+                    if hasattr(cell.border.bottom.color, 'rgb') and cell.border.bottom.color.rgb:
+                        border_info['bottom_color'] = str(cell.border.bottom.color.rgb)
+        except Exception as e:
+            border_info['extraction_error'] = str(e)
+        
+        return border_info
 
     def _extract_alignment_info(self, cell) -> Dict:
+        """提取對齊資訊 - 完整版本"""
+        alignment_info = {}
         try:
-            return {'horizontal': cell.alignment.horizontal, 'vertical': cell.alignment.vertical, 'wrap_text': cell.alignment.wrap_text}
-        except: return {}
+            if cell.alignment:
+                # 保持原始值，不要用預設值替換None
+                alignment_info['horizontal'] = cell.alignment.horizontal
+                alignment_info['vertical'] = cell.alignment.vertical
+                alignment_info['wrap_text'] = bool(cell.alignment.wrap_text)
+                alignment_info['shrink_to_fit'] = bool(cell.alignment.shrink_to_fit)
+                alignment_info['indent'] = cell.alignment.indent or 0
+                alignment_info['text_rotation'] = cell.alignment.text_rotation or 0
+        except Exception as e:
+            alignment_info['extraction_error'] = str(e)
+        
+        return alignment_info
+    
+    def verify_parsing_accuracy(self, filepath: str, test_sheet: str = None, max_rows: int = 50, max_cols: int = 20) -> Dict[str, Any]:
+        """內建驗證機制：驗證解析準確性"""
+        
+        try:
+            filename = os.path.basename(filepath)
+            
+            # 1. 使用 openpyxl 直接讀取 (正確答案)
+            with open(filepath, 'rb') as f:
+                workbook = openpyxl.load_workbook(f, data_only=True)
+            
+            # 選擇測試工作表
+            if test_sheet and test_sheet in workbook.sheetnames:
+                sheet = workbook[test_sheet]
+                sheet_name = test_sheet
+            else:
+                sheet = workbook.active
+                sheet_name = sheet.title
+            
+            # 讀取原始合併範圍
+            original_merged_ranges = set(str(r) for r in sheet.merged_cells.ranges)
+            
+            # 讀取原始儲存格內容 (限制範圍以提高效率)
+            original_cells = {}
+            for row in range(1, min(max_rows + 1, sheet.max_row + 1)):
+                for col in range(1, min(max_cols + 1, sheet.max_column + 1)):
+                    cell_coord = openpyxl.utils.get_column_letter(col) + str(row)
+                    cell = sheet[cell_coord]
+                    if cell.value is not None:
+                        original_cells[cell_coord] = str(cell.value)
+            
+            # 2. 從資料庫讀取解析結果
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
+                
+                # 讀取合併範圍
+                cursor.execute("""
+                    SELECT DISTINCT merge_range 
+                    FROM complete_cell_data 
+                    WHERE file_name = ? AND sheet_name = ? AND is_merged = 1 AND merge_range IS NOT NULL
+                """, (filename, sheet_name))
+                
+                db_merged_ranges = set(row[0] for row in cursor.fetchall())
+                
+                # 讀取儲存格內容
+                cursor.execute("""
+                    SELECT cell_address, cell_value 
+                    FROM complete_cell_data 
+                    WHERE file_name = ? AND sheet_name = ? AND cell_value IS NOT NULL
+                """, (filename, sheet_name))
+                
+                db_cells = {row[0]: row[1] for row in cursor.fetchall()}
+            
+            # 3. 比對分析
+            missing_merges = original_merged_ranges - db_merged_ranges
+            extra_merges = db_merged_ranges - original_merged_ranges
+            
+            content_differences = 0
+            for cell_addr, original_value in original_cells.items():
+                db_value = db_cells.get(cell_addr, '')
+                if original_value != db_value:
+                    content_differences += 1
+            
+            # 4. 計算準確率
+            total_merges = len(original_merged_ranges)
+            total_cells = len(original_cells)
+            
+            merge_accuracy = ((total_merges - len(missing_merges)) / total_merges * 100) if total_merges > 0 else 100.0
+            content_accuracy = ((total_cells - content_differences) / total_cells * 100) if total_cells > 0 else 100.0
+            
+            # 綜合準確率 (合併範圍權重30%，內容權重70%)
+            overall_accuracy = (merge_accuracy * 0.3 + content_accuracy * 0.7)
+            
+            return {
+                'accuracy': overall_accuracy,
+                'merge_accuracy': merge_accuracy,
+                'content_accuracy': content_accuracy,
+                'missing_merges': len(missing_merges),
+                'extra_merges': len(extra_merges),
+                'content_differences': content_differences,
+                'total_merges': total_merges,
+                'total_cells': total_cells,
+                'sheet_name': sheet_name
+            }
+            
+        except Exception as e:
+            return {
+                'accuracy': 0.0,
+                'error': str(e),
+                'missing_merges': 0,
+                'content_differences': 0
+            }
 
 # --- Main Execution Block --- #
 
