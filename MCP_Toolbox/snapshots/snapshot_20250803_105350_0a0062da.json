@@ -1,0 +1,36 @@
+{
+  "snapshot_id": "0a0062da-6fb2-4d48-8bad-6121ed16af24",
+  "created_at": "2025-08-03T10:53:50.328025",
+  "source_file": {
+    "filename": null,
+    "filepath": null,
+    "file_hash": null,
+    "report_type": "weekly"
+  },
+  "structure": {
+    "total_sheets": 0,
+    "sheets": []
+  },
+  "field_mapping": {
+    "identified_fields": {},
+    "field_positions": {},
+    "header_rows": {},
+    "data_rows": {}
+  },
+  "style_info": {
+    "font_styles": {},
+    "fill_styles": {},
+    "border_styles": {},
+    "alignment_styles": {},
+    "number_formats": {}
+  },
+  "metadata": {
+    "file_size": null,
+    "parsed_at": "2025-08-03T10:53:50.300725",
+    "total_cells": 0,
+    "has_formulas": false,
+    "data_types": {},
+    "encoding_info": "UTF-8",
+    "version_info": "Unknown"
+  }
+}

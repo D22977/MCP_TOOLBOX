@@ -1,0 +1,13 @@
+2️⃣ 快速載入經理角色
+✅ 已寫入快速載入指令
+✅ 下次你說「載入經理角色」我就會：
+自動執行check_requirements.py
+載入經理權限
+讀取專案狀態
+準備接受指令
+自動記錄過程
+
+壓縮上下文時: 只需告訴其他AI執行 python simple_database_system.py
+派發新工作: 使用 python simple_manager_dispatcher.py
+檢查狀態: 使用 python check_database_tasks.py
+本地AI執行: 系統會自動分配並執行任務

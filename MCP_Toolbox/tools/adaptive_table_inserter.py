@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""
+MCP工具箱 - 自適應表格插入器
+將excel_report_converter中的自適應表格插入功能整合到MCP工具箱
+"""
+
+from typing import Dict, List, Any, Tuple, Optional
+import copy
+import json
+from datetime import datetime
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
+import os
+import sys
+
+# 添加路徑以便導入MCP工具箱的其他模塊
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+class AdaptiveTableInserterMCP:
+    """MCP工具箱 - 自適應表格插入器"""
+    
+    def __init__(self, db_manager=None):
+        self.db_manager = db_manager
+        self.adaptation_rules = self._load_adaptation_rules()
+        self.tool_name = "adaptive_table_inserter_mcp"
+    
+    def adapt_template_to_data_mcp(self, template_path: str, output_data: Dict[str, Any], 
+                              original_file_structure: Dict[str, Any]) -> str:
+        """
+        根據原檔案結構和輸出資料自動調整範本
+        
+        Args:
+            template_path: 範本檔案路徑
+            output_data: 從資料庫查詢的輸出資料
+            original_file_structure: 原始檔案的結構資訊
+            
+        Returns:
+            調整後的檔案路徑
+        """
+        try:
+            # 載入範本
+            workbook = openpyxl.load_workbook(template_path)
+            
+            # 分析原檔案與範本的差異
+            differences = self._analyze_structure_differences(
+                original_file_structure, 
+                self._extract_template_structure(workbook)
+            )
+            
+            # 根據差異調整範本
+            if differences['needs_adaptation']:
+                workbook = self._apply_adaptations(workbook, differences, output_data)
+            
+            # 插入資料表格
+            workbook = self._insert_data_tables(workbook, output_data, original_file_structure)
+            
+            # 儲存調整後的檔案
+            adapted_path = template_path.replace('.xlsx', '_adapted.xlsx')
+            workbook.save(adapted_path)
+            
+            return adapted_path
+            
+        except Exception as e:
+            print(f"範本適應失敗: {e}")
+            return template_path
+    
+    def _load_adaptation_rules(self) -> Dict[str, Any]:
+        """載入適應規則"""
+        # 這裡可以從配置文件或數據庫加載規則
+        # 暫時返回默認規則
+        return {
+            "column_matching_threshold": 0.8,
+            "max_column_shift": 3,
+            "preserve_formatting": True,
+            "auto_adjust_formulas": True
+        }
+    
+    def _analyze_structure_differences(self, original: Dict[str, Any], 
+                                     template: Dict[str, Any]) -> Dict[str, Any]:
+        """分析原檔案與範本的結構差異"""
+        differences = {
+            'needs_adaptation': False,
+            'missing_columns': [],
+            'extra_columns': [],
+            'table_position_changes': [],
+            'format_differences': []
+        }
+        
+        # 比較欄位結構
+        original_columns = self._extract_columns_info(original)
+        template_columns = self._extract_columns_info(template)
+        
+        # 找出缺失的欄位
+        for col in original_columns:
+            if not self._find_matching_column(col, template_columns):
+                differences['missing_columns'].append(col)
+                differences['needs_adaptation'] = True
+        
+        # 找出多餘的欄位
+        for col in template_columns:
+            if not self._find_matching_column(col, original_columns):
+                differences['extra_columns'].append(col)
+        
+        # 檢查表格位置變化
+        original_tables = self._extract_table_positions(original)
+        template_tables = self._extract_table_positions(template)
+        
+        if len(original_tables) != len(template_tables):
+            differences['table_position_changes'] = original_tables
+            differences['needs_adaptation'] = True
+        
+        return differences
+    
+    def _apply_adaptations(self, workbook: openpyxl.Workbook, 
+                          differences: Dict[str, Any], 
+                          output_data: Dict[str, Any]) -> openpyxl.Workbook:
+        """應用適應性調整"""
+        # 獲取活動工作表
+        sheet = workbook.active
+        
+        # 處理缺失的欄位
+        if differences['missing_columns']:
+            self._add_missing_columns(sheet, differences['missing_columns'])
+        
+        # 處理表格位置變化
+        if differences['table_position_changes']:
+            self._adjust_table_positions(sheet, differences['table_position_changes'])
+        
+        return workbook
+    
+    def _add_missing_columns(self, sheet, missing_columns):
+        """添加缺失的欄位"""
+        # 獲取當前的最大列數
+        max_col = sheet.max_column
+        
+        # 為每個缺失的欄位添加一個新列
+        for i, col_info in enumerate(missing_columns):
+            # 插入新列
+            sheet.insert_cols(max_col + i + 1)
+            
+            # 設置列標題
+            header_cell = sheet.cell(row=1, column=max_col + i + 1)
+            header_cell.value = col_info.get('name', f'新欄位 {i+1}')
+            
+            # 應用標題格式
+            header_cell.font = Font(bold=True)
+            header_cell.fill = PatternFill(start_color="DDDDDD", end_color="DDDDDD", fill_type="solid")
+            header_cell.alignment = Alignment(horizontal="center")
+    
+    def _adjust_table_positions(self, sheet, table_positions):
+        """調整表格位置"""
+        # 獲取當前的最大行數
+        max_row = sheet.max_row
+        
+        # 為每個表格位置調整插入必要的行
+        for table_info in table_positions:
+            start_row = table_info.get('start_row', max_row + 1)
+            rows_needed = table_info.get('rows_needed', 1)
+            
+            # 插入必要的行
+            if start_row > max_row:
+                # 如果表格開始位置超過當前最大行，添加空行
+                sheet.insert_rows(max_row + 1, start_row - max_row)
+                max_row = start_row
+            
+            # 插入表格所需的行
+            sheet.insert_rows(start_row, rows_needed)
+            max_row += rows_needed
+    
+    def _insert_data_tables(self, workbook: openpyxl.Workbook, 
+                           output_data: Dict[str, Any],
+                           original_file_structure: Dict[str, Any]) -> openpyxl.Workbook:
+        """插入資料表格"""
+        # 獲取活動工作表
+        sheet = workbook.active
+        
+        # 從原始檔案結構中獲取表格位置信息
+        table_positions = self._extract_table_positions(original_file_structure)
+        
+        # 處理每個表格
+        for table_info in table_positions:
+            table_name = table_info.get('name')
+            start_row = table_info.get('start_row')
+            start_col = table_info.get('start_col')
+            
+            # 獲取表格數據
+            table_data = output_data.get(table_name, [])
+            
+            # 插入表格數據
+            self._insert_table_data(sheet, table_data, start_row, start_col)
+        
+        return workbook
+    
+    def _insert_table_data(self, sheet, table_data, start_row, start_col):
+        """插入表格數據"""
+        if not table_data:
+            return
+        
+        # 獲取列標題
+        headers = list(table_data[0].keys()) if table_data else []
+        
+        # 插入列標題
+        for i, header in enumerate(headers):
+            cell = sheet.cell(row=start_row, column=start_col + i)
+            cell.value = header
+            cell.font = Font(bold=True)
+        
+        # 插入數據行
+        for row_idx, row_data in enumerate(table_data):
+            for col_idx, header in enumerate(headers):
+                cell = sheet.cell(row=start_row + row_idx + 1, column=start_col + col_idx)
+                cell.value = row_data.get(header)
+    
+    def _extract_columns_info(self, structure):
+        """從結構中提取欄位信息"""
+        columns = []
+        
+        # 從結構中提取欄位信息的邏輯
+        # 這裡需要根據實際的結構格式進行調整
+        if 'columns' in structure:
+            columns = structure['columns']
+        elif 'tables' in structure:
+            for table in structure['tables']:
+                if 'columns' in table:
+                    columns.extend(table['columns'])
+        
+        return columns
+    
+    def _find_matching_column(self, column, column_list):
+        """在列表中查找匹配的欄位"""
+        # 獲取匹配閾值
+        threshold = self.adaptation_rules.get('column_matching_threshold', 0.8)
+        
+        # 獲取欄位名稱
+        col_name = column.get('name', '').lower()
+        
+        # 在列表中查找匹配的欄位
+        for col in column_list:
+            curr_name = col.get('name', '').lower()
+            
+            # 如果名稱完全匹配
+            if curr_name == col_name:
+                return True
+            
+            # 如果名稱部分匹配且超過閾值
+            if col_name and curr_name and (col_name in curr_name or curr_name in col_name):
+                # 計算相似度（簡單實現，可以使用更複雜的算法）
+                similarity = len(set(col_name) & set(curr_name)) / len(set(col_name) | set(curr_name))
+                if similarity >= threshold:
+                    return True
+        
+        return False
+    
+    def _extract_table_positions(self, structure):
+        """從結構中提取表格位置"""
+        tables = []
+        
+        # 從結構中提取表格位置的邏輯
+        # 這裡需要根據實際的結構格式進行調整
+        if 'tables' in structure:
+            tables = structure['tables']
+        
+        return tables
+    
+    def _extract_template_structure(self, workbook):
+        """從工作簿中提取範本結構"""
+        structure = {
+            'tables': [],
+            'columns': []
+        }
+        
+        # 獲取活動工作表
+        sheet = workbook.active
+        
+        # 提取列信息
+        for col in range(1, sheet.max_column + 1):
+            header = sheet.cell(row=1, column=col).value
+            if header:
+                structure['columns'].append({
+                    'name': header,
+                    'column': col
+                })
+        
+        # 提取表格信息（簡化版，實際應用中可能需要更複雜的邏輯）
+        table_start_row = None
+        for row in range(1, sheet.max_row + 1):
+            cell_value = sheet.cell(row=row, column=1).value
+            
+            # 假設表格開始於非空的第一列單元格
+            if cell_value and not table_start_row:
+                table_start_row = row
+            
+            # 假設表格結束於空的第一列單元格
+            if not cell_value and table_start_row:
+                structure['tables'].append({
+                    'name': f'Table_{len(structure["tables"])+1}',
+                    'start_row': table_start_row,
+                    'end_row': row - 1,
+                    'start_col': 1,
+                    'end_col': sheet.max_column
+                })
+                table_start_row = None
+        
+        # 處理最後一個表格
+        if table_start_row:
+            structure['tables'].append({
+                'name': f'Table_{len(structure["tables"])+1}',
+                'start_row': table_start_row,
+                'end_row': sheet.max_row,
+                'start_col': 1,
+                'end_col': sheet.max_column
+            })
+        
+        return structure

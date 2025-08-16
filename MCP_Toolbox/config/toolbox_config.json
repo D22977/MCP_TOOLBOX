@@ -1,0 +1,103 @@
+{
+    "toolbox_info": {
+        "name": "MCP 統一工具箱",
+        "version": "2.0.0",
+        "description": "統一管理所有 MCP 工具，強制其他 AI 使用",
+        "created_date": "2025-08-03",
+        "last_updated": "2025-08-03"
+    },
+    "enforcement_settings": {
+        "enforcement_mode": true,
+        "strict_compliance": true,
+        "auto_block_violations": true,
+        "minimum_compliance_score": 0.9
+    },
+    "tool_categories": {
+        "database": {
+            "description": "資料庫操作工具",
+            "mandatory": true,
+            "tools": [
+                "sqlite",
+                "database_manager"
+            ]
+        },
+        "excel_processing": {
+            "description": "Excel 檔案處理工具",
+            "mandatory": true,
+            "tools": [
+                "excel_parser",
+                "construction_converter"
+            ]
+        },
+        "data_processing": {
+            "description": "資料處理工具",
+            "mandatory": true,
+            "tools": [
+                "csv",
+                "json"
+            ]
+        },
+        "file_management": {
+            "description": "檔案管理工具",
+            "mandatory": true,
+            "tools": [
+                "filesystem"
+            ]
+        },
+        "deployment": {
+            "description": "部署和基礎設施工具",
+            "mandatory": false,
+            "tools": [
+                "cloud_deployment"
+            ]
+        },
+        "optimization": {
+            "description": "性能優化工具",
+            "mandatory": false,
+            "tools": [
+                "performance_optimizer"
+            ]
+        },
+        "monitoring": {
+            "description": "監控和告警工具",
+            "mandatory": false,
+            "tools": [
+                "monitoring_system"
+            ]
+        },
+        "memory_management": {
+            "description": "智能記憶管理工具 (Mem0 OpenMemory)",
+            "mandatory": true,
+            "tools": [
+                "memory_system"
+            ]
+        }
+    },
+    "ai_compliance_rules": {
+        "must_use_mcp_for": [
+            "database_operations",
+            "file_operations",
+            "excel_processing",
+            "data_transformation"
+        ],
+        "prohibited_direct_imports": [
+            "pandas",
+            "sqlite3",
+            "openpyxl",
+            "xlsxwriter",
+            "csv",
+            "json"
+        ],
+        "required_mcp_prefixes": [
+            "mcp_",
+            "toolbox.",
+            "load_tool_instance"
+        ]
+    },
+    "logging_settings": {
+        "log_all_operations": true,
+        "log_violations": true,
+        "max_log_entries": 1000,
+        "export_reports": true
+    }
+}

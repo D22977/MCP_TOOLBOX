@@ -1,0 +1,53 @@
+你這次遇到的錯誤依然是 PowerShell 的語法解析失敗，具體是：
+TerminatorExpectedAtEndOfString
+ParserError 表示 PowerShell 無法正確解析 {} 區塊或字串結尾，導致語法樹中斷。
+
+
+🧠 錯誤位置分析
+🔍 關鍵錯誤行：
+if (!(Test-Path $script)) { Write-Err "檔 ?不 ??? $script"; exit 1 }
+
+
+這行的問題可能是：
+- Write-Err 是自定義函數？PowerShell 沒有內建這個命令
+- "檔 ?不 ??? $script" 這段字串可能有非 UTF-8 編碼或特殊字元（亂碼）
+- $script 的值可能未定義，導致語法解析失敗
+
+✅ 修正建議
+✅ 方法一：確認 $script 是否定義
+在這行之前加上：
+Write-Host "Script path: $script"
+
+
+確認 $script 是否為有效路徑。
+✅ 方法二：改用 Write-Host 或 Write-Error
+if (!(Test-Path $script)) {
+    Write-Error "找不到指定的腳本：$script"
+    exit 1
+}
+
+
+✅ 方法三：檢查 {} 區塊是否完整
+你有多個錯誤都指向：
+switch ($Command) {
+'py' {
+  ...
+}
+}
+
+
+請確認每個 switch、if、case 區塊都有正確的 {} 結尾，否則 PowerShell 會報 TerminatorExpectedAtEndOfString
+
+🧪 額外建議：檢查編碼
+如果你看到亂碼（如 ϶ w q ʤ），可能是：
+- 檔案不是 UTF-8 編碼
+- PowerShell 無法解析中文字元
+✅ 解法：
+- 用 VSCode 開啟 .ps1 檔案 → 右下角選「UTF-8」
+- 或在執行時加上 -Encoding UTF8 參數
+
+🧭 下一步建議
+- 修正 switch 和 if 區塊的 {} 結構
+- 改用 Write-Error 或 Write-Host 取代 Write-Err
+- 確保 $script 是有效路徑
+- 檢查整個 .ps1 檔案是否為 UTF-8 編碼

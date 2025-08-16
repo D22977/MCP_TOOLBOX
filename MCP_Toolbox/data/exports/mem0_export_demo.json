@@ -1,0 +1,155 @@
+{
+  "export_info": {
+    "timestamp": "2025-08-03T09:34:03.439715",
+    "user_id": "mcp_system",
+    "total_memories": 13,
+    "provider": "local"
+  },
+  "memories": [
+    {
+      "id": "local_0",
+      "content": "這是一個測試記憶，用於驗證 MCP 記憶系統功能",
+      "metadata": {
+        "type": "test",
+        "category": "system_test"
+      },
+      "created_at": "2025-08-03T09:31:05.899020",
+      "provider": "local"
+    },
+    {
+      "id": "local_1",
+      "content": "\nMCP 操作記錄:\n- 操作: test_operation\n- 時間: 2025-08-03T09:31:05.899889\n- 結果: success\n- 詳情: 測試操作成功完成\n",
+      "metadata": {
+        "type": "mcp_operation",
+        "operation": "test_operation",
+        "status": "success",
+        "timestamp": "2025-08-03T09:31:05.899893"
+      },
+      "created_at": "2025-08-03T09:31:05.899896",
+      "provider": "local"
+    },
+    {
+      "id": "local_2",
+      "content": "MCP 工具箱管理器已啟動 - 2025-08-03T09:32:17.263536",
+      "metadata": {
+        "type": "system_startup",
+        "component": "enhanced_mcp_manager"
+      },
+      "created_at": "2025-08-03T09:32:17.263547",
+      "provider": "local"
+    },
+    {
+      "id": "local_3",
+      "content": "MCP 工具箱管理器已啟動 - 2025-08-03T09:32:58.559515",
+      "metadata": {
+        "type": "system_startup",
+        "component": "enhanced_mcp_manager"
+      },
+      "created_at": "2025-08-03T09:32:58.559529",
+      "provider": "local"
+    },
+    {
+      "id": "local_4",
+      "content": "載入工具失敗: excel_parser",
+      "metadata": {
+        "type": "tool_loading",
+        "tool_id": "excel_parser",
+        "status": "failed",
+        "timestamp": "2025-08-03T09:32:58.560901"
+      },
+      "created_at": "2025-08-03T09:32:58.560904",
+      "provider": "local"
+    },
+    {
+      "id": "local_5",
+      "content": "\nAI 合規檢查結果:\n- 總操作數: 2\n- MCP 操作: 1\n- 違規操作: 1\n- 合規分數: 50.00%\n- 檢查時間: 2025-08-03T09:32:58.561785\n",
+      "metadata": {
+        "type": "compliance_check",
+        "compliance_score": 0.5,
+        "total_operations": 2,
+        "violations": [
+          "pandas_read_excel"
+        ],
+        "timestamp": "2025-08-03T09:32:58.561788"
+      },
+      "created_at": "2025-08-03T09:32:58.561790",
+      "provider": "local"
+    },
+    {
+      "id": "local_6",
+      "content": "MCP 工具箱管理器已啟動 - 2025-08-03T09:34:03.433311",
+      "metadata": {
+        "type": "system_startup",
+        "component": "enhanced_mcp_manager"
+      },
+      "created_at": "2025-08-03T09:34:03.433330",
+      "provider": "local"
+    },
+    {
+      "id": "local_7",
+      "content": "用戶偏好使用 Excel 解析器處理營造報表",
+      "metadata": {
+        "type": "user_preference",
+        "tool": "excel_parser"
+      },
+      "created_at": "2025-08-03T09:34:03.434337",
+      "provider": "local"
+    },
+    {
+      "id": "local_8",
+      "content": "系統在處理大型 Excel 檔案時性能較慢",
+      "metadata": {
+        "type": "performance_issue",
+        "category": "excel_processing"
+      },
+      "created_at": "2025-08-03T09:34:03.434785",
+      "provider": "local"
+    },
+    {
+      "id": "local_9",
+      "content": "AI 合規檢查顯示需要更多 MCP 工具使用培訓",
+      "metadata": {
+        "type": "training_need",
+        "area": "mcp_compliance"
+      },
+      "created_at": "2025-08-03T09:34:03.435239",
+      "provider": "local"
+    },
+    {
+      "id": "local_10",
+      "content": "\nMCP 操作記錄:\n- 操作: load_excel_parser\n- 時間: 2025-08-03T09:34:03.436070\n- 結果: success\n- 詳情: 成功載入 Excel 解析器\n",
+      "metadata": {
+        "type": "mcp_operation",
+        "operation": "load_excel_parser",
+        "status": "success",
+        "timestamp": "2025-08-03T09:34:03.436074"
+      },
+      "created_at": "2025-08-03T09:34:03.436076",
+      "provider": "local"
+    },
+    {
+      "id": "local_11",
+      "content": "\nMCP 操作記錄:\n- 操作: process_construction_report\n- 時間: 2025-08-03T09:34:03.436473\n- 結果: success\n- 詳情: 處理營造報表完成\n",
+      "metadata": {
+        "type": "mcp_operation",
+        "operation": "process_construction_report",
+        "status": "success",
+        "timestamp": "2025-08-03T09:34:03.436477"
+      },
+      "created_at": "2025-08-03T09:34:03.436479",
+      "provider": "local"
+    },
+    {
+      "id": "local_12",
+      "content": "\nMCP 操作記錄:\n- 操作: validate_compliance\n- 時間: 2025-08-03T09:34:03.436916\n- 結果: warning\n- 詳情: 合規分數 75%\n",
+      "metadata": {
+        "type": "mcp_operation",
+        "operation": "validate_compliance",
+        "status": "warning",
+        "timestamp": "2025-08-03T09:34:03.436919"
+      },
+      "created_at": "2025-08-03T09:34:03.436921",
+      "provider": "local"
+    }
+  ]
+}
