@@ -5,15 +5,21 @@
 
 import sys
 import os
-sys.path.append('src/intelligent_converter')
+from pathlib import Path
 
+# Ensure imports work regardless of CWD
+PROJECT_ROOT = Path(__file__).resolve().parents[1]  # excel_report_converter
+sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT / 'src' / 'intelligent_converter'))
+
+from src.config.constants import DB_PATH
 from mcp_wrapper import sqlite_server_mcp
 
 def check_database_definitions():
     """檢查資料庫範本定義"""
     print("🔍 檢查資料庫範本定義...")
     
-    database_path = "excel_reports.db"
+    database_path = DB_PATH
     
     # 檢查表格是否建立成功
     tables_query = "SELECT name FROM sqlite_master WHERE type='table'"

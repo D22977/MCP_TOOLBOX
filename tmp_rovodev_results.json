@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "results": [
+    {
+      "id": "check_db_defs",
+      "cmd": "python excel_report_converter/check_database_definitions.py",
+      "cwd": "C:\\dev",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\dev\\excel_report_converter\\check_database_definitions.py\", line 9, in <module>\n    from mcp_wrapper import sqlite_server_mcp\nModuleNotFoundError: No module named 'mcp_wrapper'\n",
+      "started_at": "2025-08-17T01:12:45.138295Z",
+      "ended_at": "2025-08-17T01:12:45.220576Z"
+    },
+    {
+      "id": "compare_snapshots",
+      "cmd": "python excel_report_converter/analysis_tools/compare_construction_supervision_snapshots.py",
+      "cwd": "C:\\dev",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\dev\\excel_report_converter\\analysis_tools\\compare_construction_supervision_snapshots.py\", line 13, in <module>\n    from src.config.constants import DB_PATH\nModuleNotFoundError: No module named 'src'\n",
+      "started_at": "2025-08-17T01:12:45.220675Z",
+      "ended_at": "2025-08-17T01:12:45.380391Z"
+    }
+  ]
+}

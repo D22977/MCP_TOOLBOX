@@ -7,6 +7,7 @@ import sys
 sys.path.append('src/intelligent_converter')
 
 from mcp_wrapper import sqlite_server_mcp
+from src.config.constants import DB_PATH
 
 def run_template_creation():
     """執行範本定義建立"""
@@ -19,7 +20,7 @@ def run_template_creation():
     
     # 檢查新建立的表格
     tables_query = 'SELECT name FROM sqlite_master WHERE type="table"'
-    tables = sqlite_server_mcp.execute_query(tables_query, 'excel_reports.db')
+    tables = sqlite_server_mcp.execute_query(tables_query, DB_PATH)
     
     new_tables = []
     for table in tables:
@@ -31,7 +32,7 @@ def run_template_creation():
     for table in new_tables:
         # 檢查資料數量
         count_query = f'SELECT COUNT(*) as count FROM {table}'
-        result = sqlite_server_mcp.execute_query(count_query, 'excel_reports.db')
+        result = sqlite_server_mcp.execute_query(count_query, DB_PATH)
         count = result[0]['count'] if result else 0
         print(f"  ✅ {table}: {count} 筆資料")
     
@@ -39,7 +40,7 @@ def run_template_creation():
     if 'template_definitions' in new_tables:
         print("\n📋 範本定義內容:")
         template_query = 'SELECT * FROM template_definitions'
-        templates = sqlite_server_mcp.execute_query(template_query, 'excel_reports.db')
+        templates = sqlite_server_mcp.execute_query(template_query, DB_PATH)
         for template in templates:
             print(f"  {template['template_type']}: {template['cell_range']} - {template['description']}")
     
@@ -47,7 +48,7 @@ def run_template_creation():
     if 'variable_cells' in new_tables:
         print("\n📊 可變動儲存格:")
         variable_query = 'SELECT * FROM variable_cells ORDER BY priority'
-        variables = sqlite_server_mcp.execute_query(variable_query, 'excel_reports.db')
+        variables = sqlite_server_mcp.execute_query(variable_query, DB_PATH)
         for variable in variables:
             print(f"  {variable['cell_address']}: {variable['field_name']} ({variable['transformation_rule']})")
     
@@ -55,7 +56,7 @@ def run_template_creation():
     if 'conversion_mappings' in new_tables:
         print("\n🔄 轉換映射:")
         mapping_query = 'SELECT * FROM conversion_mappings ORDER BY priority'
-        mappings = sqlite_server_mcp.execute_query(mapping_query, 'excel_reports.db')
+        mappings = sqlite_server_mcp.execute_query(mapping_query, DB_PATH)
         for mapping in mappings:
             print(f"  {mapping['mapping_name']}: {mapping['conversion_type']}")
             print(f"    {mapping['source_field']} → {mapping['target_field']}")

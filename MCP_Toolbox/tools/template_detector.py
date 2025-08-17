@@ -281,39 +281,53 @@ class TemplateDetector:
         return self.detection_results
     
     def _display_detection_summary(self):
-        """顯示檢測結果摘要"""
+        """顯示檢測結果摘要 - 使用MCP工具記錄"""
         stats = self.detection_results["statistics"]
         
-        print("\n" + "="*60)
-        print("📊 範本和快照檢測結果摘要")
-        print("="*60)
+        self._log_info("\n" + "="*60)
+        self._log_info("📊 範本和快照檢測結果摘要")
+        self._log_info("="*60)
         
-        print(f"📁 總檔案數: {stats['total_files']}")
-        print(f"📋 範本群組: {stats['template_groups']} 個")
-        print(f"📄 範本檔案: {stats['template_files']} 個")
-        print(f"📸 快照檔案: {stats['snapshot_files']} 個")
-        print(f"🏗️ 結構群組: {stats['structure_groups']} 個")
+        self._log_info(f"📁 總檔案數: {stats['total_files']}")
+        self._log_info(f"📋 範本群組: {stats['template_groups']} 個")
+        self._log_info(f"📄 範本檔案: {stats['template_files']} 個")
+        self._log_info(f"📸 快照檔案: {stats['snapshot_files']} 個")
+        self._log_info(f"🏗️ 結構群組: {stats['structure_groups']} 個")
         
-        print(f"\n📋 範本群組詳情:")
+        self._log_info(f"\n📋 範本群組詳情:")
         for i, template in enumerate(self.detection_results["templates"], 1):
-            print(f"  {i}. 群組 [{template['template_id'][:8]}]: {template['file_count']} 個檔案")
-            print(f"     代表檔案: {Path(template['representative_file']).name}")
+            # 使用MCP工具獲取檔案名稱
+            file_info_result = self.mcp_registry.call_tool('file_operations', {
+                'operation': 'get_file_info',
+                'file_path': template['representative_file']
+            })
+            file_name = file_info_result.get('info', {}).get('name', template['representative_file']) if file_info_result.get('success') else template['representative_file']
+            
+            self._log_info(f"  {i}. 群組 [{template['template_id'][:8]}]: {template['file_count']} 個檔案")
+            self._log_info(f"     代表檔案: {file_name}")
         
-        print(f"\n📸 快照檔案分析:")
+        self._log_info(f"\n📸 快照檔案分析:")
         snapshot_reasons = Counter(snapshot["reason"] for snapshot in self.detection_results["snapshots"])
         for reason, count in snapshot_reasons.items():
             reason_name = {
                 "unique_structure": "獨特結構",
                 "small_group": "小群組"
             }.get(reason, reason)
-            print(f"  {reason_name}: {count} 個檔案")
+            self._log_info(f"  {reason_name}: {count} 個檔案")
         
-        print("="*60)
+        self._log_info("="*60)
     
     def _record_detection_to_memory(self):
-        """記錄檢測結果到記憶系統"""
+        """記錄檢測結果到記憶系統 - 使用MCP工具"""
         try:
             stats = self.detection_results["statistics"]
+            
+            # 使用MCP工具獲取時間戳
+            timestamp_result = self.mcp_registry.call_tool('datetime_utils', {
+                'operation': 'get_current_timestamp',
+                'format': 'iso'
+            })
+            current_timestamp = timestamp_result.get('timestamp', '') if timestamp_result.get('success') else ''
             
             memory_content = f"""
 範本和快照檢測完成:
@@ -329,46 +343,84 @@ class TemplateDetector:
 - 快照模式: 獨特或異常的檔案結構，可能因品質問題產生
 """
             
-            self.memory_system.add_memory(
-                memory_content,
-                metadata={
+            # 使用MCP記憶系統工具
+            memory_result = self.mcp_registry.call_tool('memory_system', {
+                'operation': 'store_processing_result',
+                'content': memory_content,
+                'metadata': {
                     'type': 'template_detection',
                     'total_files': stats['total_files'],
                     'template_groups': stats['template_groups'],
                     'snapshot_files': stats['snapshot_files'],
-                    'timestamp': datetime.now().isoformat()
+                    'timestamp': current_timestamp
                 }
-            )
+            })
             
-            print("✅ 檢測結果已記錄到記憶系統")
+            if memory_result.get('success'):
+                self._log_info("✅ 檢測結果已記錄到記憶系統")
+            else:
+                self._log_error(f"⚠️ 記錄到記憶系統失敗: {memory_result.get('error', '未知錯誤')}")
             
         except Exception as e:
-            print(f"⚠️ 記錄到記憶系統失敗: {str(e)}")
+            self._log_error(f"⚠️ 記錄到記憶系統失敗: {str(e)}")
     
     def export_detection_results(self, output_path: str = None) -> str:
-        """匯出檢測結果"""
+        """匯出檢測結果 - 使用MCP工具"""
         if not output_path:
-            output_path = f"template_detection_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            # 使用MCP工具獲取時間戳
+            timestamp_result = self.mcp_registry.call_tool('datetime_utils', {
+                'operation': 'get_current_timestamp',
+                'format': 'filename'
+            })
+            timestamp_str = timestamp_result.get('timestamp', 'unknown') if timestamp_result.get('success') else 'unknown'
+            output_path = f"template_detection_results_{timestamp_str}.json"
         
         try:
-            with open(output_path, 'w', encoding='utf-8') as f:
-                json.dump(self.detection_results, f, ensure_ascii=False, indent=2)
+            # 使用MCP工具序列化JSON
+            json_result = self.mcp_registry.call_tool('json_operations', {
+                'operation': 'serialize',
+                'data': self.detection_results,
+                'format': 'pretty'
+            })
             
-            print(f"📄 檢測結果已匯出: {output_path}")
-            return output_path
+            if not json_result.get('success'):
+                self._log_error(f"❌ JSON序列化失敗: {json_result.get('error', '未知錯誤')}")
+                return None
+            
+            # 使用MCP工具寫入檔案
+            write_result = self.mcp_registry.call_tool('file_operations', {
+                'operation': 'write_text',
+                'file_path': output_path,
+                'content': json_result.get('json_string', ''),
+                'encoding': 'utf-8'
+            })
+            
+            if write_result.get('success'):
+                self._log_info(f"📄 檢測結果已匯出: {output_path}")
+                return output_path
+            else:
+                self._log_error(f"❌ 匯出檢測結果失敗: {write_result.get('error', '未知錯誤')}")
+                return None
             
         except Exception as e:
-            print(f"❌ 匯出檢測結果失敗: {str(e)}")
+            self._log_error(f"❌ 匯出檢測結果失敗: {str(e)}")
             return None
     
     def generate_template_report(self) -> str:
-        """生成範本分析報告"""
+        """生成範本分析報告 - 使用MCP工具"""
         if not self.detection_results["templates"]:
             return "沒有檢測到範本檔案"
         
+        # 使用MCP工具獲取時間戳
+        timestamp_result = self.mcp_registry.call_tool('datetime_utils', {
+            'operation': 'get_current_timestamp',
+            'format': 'iso'
+        })
+        current_time = timestamp_result.get('timestamp', '') if timestamp_result.get('success') else ''
+        
         report = []
         report.append("# 範本分析報告\n")
-        report.append(f"**生成時間**: {datetime.now().isoformat()}\n")
+        report.append(f"**生成時間**: {current_time}\n")
         report.append(f"**檢測器版本**: {self.version}\n\n")
         
         stats = self.detection_results["statistics"]
@@ -394,7 +446,13 @@ class TemplateDetector:
             
             report.append(f"- **相似檔案**:\n")
             for file_path in template['similar_files']:
-                report.append(f"  - {Path(file_path).name}\n")
+                # 使用MCP工具獲取檔案名稱
+                file_info_result = self.mcp_registry.call_tool('file_operations', {
+                    'operation': 'get_file_info',
+                    'file_path': file_path
+                })
+                file_name = file_info_result.get('info', {}).get('name', file_path) if file_info_result.get('success') else file_path
+                report.append(f"  - {file_name}\n")
             report.append("\n")
         
         report.append("## 📸 快照檔案分析\n")
@@ -408,33 +466,47 @@ class TemplateDetector:
         
         report_content = "".join(report)
         
-        # 儲存報告
-        report_path = f"template_analysis_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.md"
+        # 儲存報告 - 使用MCP工具
+        timestamp_result = self.mcp_registry.call_tool('datetime_utils', {
+            'operation': 'get_current_timestamp',
+            'format': 'filename'
+        })
+        timestamp_str = timestamp_result.get('timestamp', 'unknown') if timestamp_result.get('success') else 'unknown'
+        report_path = f"template_analysis_report_{timestamp_str}.md"
+        
         try:
-            with open(report_path, 'w', encoding='utf-8') as f:
-                f.write(report_content)
-            print(f"📄 範本分析報告已生成: {report_path}")
+            write_result = self.mcp_registry.call_tool('file_operations', {
+                'operation': 'write_text',
+                'file_path': report_path,
+                'content': report_content,
+                'encoding': 'utf-8'
+            })
+            
+            if write_result.get('success'):
+                self._log_info(f"📄 範本分析報告已生成: {report_path}")
+            else:
+                self._log_error(f"⚠️ 儲存報告失敗: {write_result.get('error', '未知錯誤')}")
         except Exception as e:
-            print(f"⚠️ 儲存報告失敗: {str(e)}")
+            self._log_error(f"⚠️ 儲存報告失敗: {str(e)}")
         
         return report_content
 
 
 def main():
-    """主函數"""
-    print("🔍 範本檢測器啟動")
-    print("="*50)
-    
+    """主函數 - 使用MCP工具"""
     # 初始化檢測器
     detector = TemplateDetector()
+    
+    detector._log_info("🔍 範本檢測器啟動")
+    detector._log_info("="*50)
     
     # 檢測範本和快照
     data_directory = "excel_report_converter/data"  # 預設資料目錄
     
-    if len(sys.argv) > 1:
-        data_directory = sys.argv[1]
+    # 使用MCP工具獲取命令行參數（如果需要的話，這裡簡化處理）
+    # 在實際使用中，可以通過其他方式傳遞參數
     
-    print(f"📁 使用資料目錄: {data_directory}")
+    detector._log_info(f"📁 使用資料目錄: {data_directory}")
     
     # 執行檢測
     results = detector.detect_templates_and_snapshots(data_directory)
@@ -446,12 +518,13 @@ def main():
         # 生成報告
         report = detector.generate_template_report()
         
-        print(f"\n🎯 檢測完成！")
-        print(f"📄 結果檔案: {output_file}")
-        print(f"📋 範本群組: {results['statistics']['template_groups']} 個")
-        print(f"📸 快照檔案: {results['statistics']['snapshot_files']} 個")
+        detector._log_info(f"\n🎯 檢測完成！")
+        if output_file:
+            detector._log_info(f"📄 結果檔案: {output_file}")
+        detector._log_info(f"📋 範本群組: {results['statistics']['template_groups']} 個")
+        detector._log_info(f"📸 快照檔案: {results['statistics']['snapshot_files']} 個")
     else:
-        print(f"❌ 檢測失敗: {results['error']}")
+        detector._log_error(f"❌ 檢測失敗: {results['error']}")
 
 
 if __name__ == '__main__':

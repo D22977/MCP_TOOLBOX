@@ -1,0 +1,23 @@
+{
+  "name": "bmad-mcp-plugin",
+  "version": "1.0.0",
+  "description": "MCP Plugin to manage and test the BMAD API Service",
+  "main": "index.js",
+  "scripts": {
+    "start-service": "node manage_service.js start",
+    "stop-service": "node manage_service.js stop",
+    "test-service": "node manage_service.js test",
+    "check-logs": "node manage_service.js logs"
+  },
+  "keywords": ["mcp", "bmad", "api", "service", "test"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.5.0",
+    "dotenv": "^16.3.1",
+    "fs-extra": "^11.1.1",
+    "pidusage": "^3.0.2",
+    "ps-list": "^8.1.1",
+    "tree-kill": "^1.2.2"
+  }
+}

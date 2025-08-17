@@ -11,10 +11,13 @@ import sqlite3
 import openpyxl
 from typing import Dict, List, Any, Tuple
 from datetime import datetime
+from pathlib import Path
 
 # 添加專案根目錄到路徑
-project_root = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, project_root)
+PROJECT_ROOT = Path(__file__).resolve().parents[2] # excel_report_converter
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.config.constants import DB_PATH, EXCEL_REPORT_CONVERTER_ROOT
 
 from src.input_layer.enhanced_excel_parser import EnhancedExcelParser
 
@@ -22,7 +25,7 @@ class AccuracyTester:
     """100%準確率測試器"""
     
     def __init__(self):
-        self.db_path = 'excel_report_converter/excel_reports.db'
+        self.db_path = DB_PATH
         self.parser = EnhancedExcelParser(self.db_path)
         
     def test_file_accuracy(self, filepath: str, sheet_name: str = None, max_rows: int = 20, max_cols: int = 10) -> Dict[str, Any]:
@@ -290,7 +293,7 @@ def main():
     print("="*50)
     
     # 測試檔案路徑
-    test_file = r"excel_report_converter\file_convert\營造日周月報表\日報表\113.02\2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx"
+    test_file = EXCEL_REPORT_CONVERTER_ROOT / "file_convert" / "營造日周月報表" / "日報表" / "113.02" / "2024-02-01~2024-02-29(c)_海軍馬祖基地指揮部住辦大樓新建工程_write.xlsx"
     
     if not os.path.exists(test_file):
         print(f"❌ 測試檔案不存在: {test_file}")

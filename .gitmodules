@@ -1,0 +1,24 @@
+[submodule "MCP_Toolbox/external/crewai_latest"]
+	path = MCP_Toolbox/external/crewai_latest
+	url = https://github.com/crewAIInc/crewAI
+[submodule "MCP_Toolbox/external/forevervm"]
+	path = MCP_Toolbox/external/forevervm
+	url = https://github.com/jamsocket/forevervm
+[submodule "MCP_Toolbox/external/langgraph-bigtool"]
+	path = MCP_Toolbox/external/langgraph-bigtool
+	url = https://github.com/langchain-ai/langgraph-bigtool
+[submodule "MCP_Toolbox/external/mcp-text-editor"]
+	path = MCP_Toolbox/external/mcp-text-editor
+	url = https://github.com/tumf/mcp-text-editor
+[submodule "MCP_Toolbox/external/mcp_code_executor"]
+	path = MCP_Toolbox/external/mcp_code_executor
+	url = https://github.com/bazinga012/mcp_code_executor
+[submodule "MCP_Toolbox/external/mcp_diff_editor"]
+	path = MCP_Toolbox/external/mcp_diff_editor
+	url = https://github.com/samihalawa/mcp-server-diff-editor
+[submodule "MCP_Toolbox/external/pydantic-ai"]
+	path = MCP_Toolbox/external/pydantic-ai
+	url = https://github.com/pydantic/pydantic-ai
+[submodule "MCP_Toolbox/external/serena"]
+	path = MCP_Toolbox/external/serena
+	url = https://github.com/oraios/serena

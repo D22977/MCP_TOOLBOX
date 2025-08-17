@@ -1,0 +1,6 @@
+{
+    "default_timeout": 30,
+    "user_agent": "MCP_Toolbox/1.0",
+    "retry_attempts": 3,
+    "retry_backoff_factor": 1.0
+}
