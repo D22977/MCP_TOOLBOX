@@ -158,3 +158,42 @@ Excel報表轉換系統 V2.0
          v
 [ 最終驗證報告 ]
 ```
+
+## 5. 未來擴充性與模組預留空間 (Future Extensibility and Reserved Module Space)
+
+本系統在設計時已充分考慮未來的擴充性，各模組間的職責分離明確，為新功能和新技術的整合預留了空間。
+
+### 5.1 報表類型擴充 (Report Type Extensibility)
+
+*   **目標**: 支援週報、月報等更多報表類型的重建與驗證。
+*   **擴充點**: 
+    *   **`FormatBuilder`**: 可擴充其 `build` 方法，增加對週報、月報範本格式的識別與建立邏輯。這可能需要資料庫中新增對應的 `template_definitions`。
+    *   **`DataFiller`**: 可擴充其 `fill` 方法，增加對週報、月報特有資料填充邏輯的處理。這可能需要 `variable_cells` 和 `conversion_mappings` 中新增對應的規則。
+    *   **`CompleteValidationSystem`**: 其主流程可擴充，以遍歷並處理不同報表類型的資料。
+
+### 5.2 資料來源擴充 (Data Source Extensibility)
+
+*   **目標**: 支援從除了 SQLite 之外的其他資料庫（如 MySQL, PostgreSQL）或 API 獲取原始報表資料。
+*   **擴充點**: 
+    *   **`mcp_wrapper`**: 可在 `mcp_wrapper` 中新增或擴充資料庫連接器，以支援不同的資料庫類型。
+    *   **`_read_source_data` 方法**: 在 `CompleteValidationSystem` 或 `DataFiller` 中，可抽象化資料讀取介面，使其能從不同來源獲取資料。
+
+### 5.3 驗證層次擴充 (Validation Layer Extensibility)
+
+*   **目標**: 增加更細緻的驗證規則，如格式一致性、數據邏輯校驗等。
+*   **擴充點**: 
+    *   **`_validate_against_real_data` 方法**: 可在 `CompleteValidationSystem` 中擴充此方法，引入更多驗證子模組或規則。
+    *   **`Validator` 模組**: 未來可將驗證邏輯進一步抽象為獨立的 `Validator` 模組，提供可插拔的驗證規則。
+
+### 5.4 格式與樣式管理 (Format and Style Management)
+
+*   **目標**: 更精細地控制 Excel 報表的格式和樣式，使其與原始報表完全一致。
+*   **擴充點**: 
+    *   **`FormatBuilder`**: 可擴充其從資料庫讀取樣式定義的能力，並在建立空白範本時應用這些樣式。這可能需要資料庫中新增 `style_definitions` 表。
+    *   **`working_excel_mcp`**: 可擴充其對 Excel 樣式操作的支援。
+
+### 5.5 模組預留空間 (Reserved Module Space)
+
+*   **通用工具庫**: 系統可引入一個通用的工具庫，存放常用的輔助函數，避免重複程式碼。
+*   **配置管理**: 可引入更完善的配置管理系統，將資料庫路徑、範本路徑等配置參數集中管理。
+*   **日誌與監控**: 可引入更專業的日誌框架和監控工具，提升系統的可觀測性。

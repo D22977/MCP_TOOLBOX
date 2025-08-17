@@ -1,7 +1,7 @@
 {
   "version": "2.3.0",
   "created": "2025-08-03T11:15:22.729180",
-  "updated": "2025-08-14T08:00:00.000000",
+  "updated": "2025-08-17T16:30:00.000000",
   "project_status": "Integrating core services",
   "completion_date": "pending real validation",
   "tools": [
@@ -225,6 +225,23 @@
       "start_command": "python toolbox_search_service.py --query \"example\"",
       "category": "utility",
       "project": "mcp_toolbox_core"
+    },
+    {
+      "id": "tool_23",
+      "name": "BMAD API Service",
+      "description": "A RESTful API wrapper for the BMAD-METHOD framework, enabling programmatic interaction with BMAD Agents and workflows.",
+      "path": "C:/dev/bmad-api-service",
+      "runtime": "nodejs",
+      "install_command": "npm install",
+      "start_command": "node server.js",
+      "category": "multi_agent_framework",
+      "project": "bmad_integration",
+      "status": "active",
+      "metadata": {
+        "api_endpoints": ["/status", "/codebase/flatten", "/agents/dispatch"],
+        "llm_integration": true,
+        "llm_integration_script": "mcp-scripts/llm_query_executor.py"
+      }
     }
   ],
   "projects": {
@@ -259,6 +276,9 @@
     },
     "mcp_toolbox_core": {
         "tools": ["tool_21", "tool_22"]
+    },
+    "bmad_integration": {
+        "tools": ["tool_23"]
     }
   },
   "categories": [
@@ -273,9 +293,10 @@
     "code_execution",
     "mcp_server",
     "api_service",
-    "search"
+    "search",
+    "multi_agent_framework"
   ],
   "project_summary": {
-    "total_tools_created": 23
+    "total_tools_created": 24
   }
 }

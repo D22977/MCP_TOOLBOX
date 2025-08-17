@@ -22,3 +22,6 @@
 [submodule "MCP_Toolbox/external/serena"]
 	path = MCP_Toolbox/external/serena
 	url = https://github.com/oraios/serena
+[submodule "MCP_Toolbox/external/mcp-pandoc"]
+	path = MCP_Toolbox/external/mcp-pandoc
+	url = https://github.com/vivekVells/mcp-pandoc

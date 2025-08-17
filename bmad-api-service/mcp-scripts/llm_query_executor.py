@@ -29,7 +29,14 @@ import os
 # This is handled by the Node.js caller setting PYTHONPATH.
 
 # Import the AgentHost from the tool_search_api service.
+# We need to adjust the import path to be relative to the MCP_Toolbox directory
 try:
+    # Add the MCP_Toolbox directory to sys.path
+    mcp_toolbox_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'MCP_Toolbox'))
+    if mcp_toolbox_path not in sys.path:
+        sys.path.insert(0, mcp_toolbox_path)
+    
+    # Now we can import from services.tool_search_api
     from services.tool_search_api.agent_host import AgentHost
 except ImportError as e:
     print(f"Error importing AgentHost: {e}", file=sys.stderr)
@@ -96,7 +103,10 @@ def main():
     # --- 4. Initialize AgentHost ---
     try:
         print("Initializing MCP Toolbox AgentHost...", file=sys.stderr)
-        host = AgentHost(registry_path=registry_path)
+        # Construct the full path to the registry file
+        full_registry_path = os.path.join(mcp_toolbox_path, registry_path)
+        print(f"Using registry path: {full_registry_path}", file=sys.stderr)
+        host = AgentHost(registry_path=full_registry_path)
         print("AgentHost initialized successfully.", file=sys.stderr)
     except ValueError as ve:
         print(f"Configuration Error: {ve}", file=sys.stderr)
