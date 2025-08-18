@@ -19,7 +19,7 @@ try:
     from MCP_Toolbox.systems.mcp_memory_system import get_mcp_memory_system
     from MCP_Toolbox.core.auto_memory_loader import AutoMemoryLoader
 except ImportError as e:
-    print(f"⚠️ 導入記憶系統失敗: {e}")
+    print(f"[MCP] 導入記憶系統失敗: {e}")
     sys.exit(1)
 
 
@@ -35,7 +35,7 @@ class UnifiedMemoryStartup:
     def initialize_memory_system(self) -> bool:
         """初始化記憶系統"""
         try:
-            print("🧠 正在初始化統一記憶系統...")
+            print("[MCP] 正在初始化統一記憶系統...")
             
             # 初始化記憶系統
             self.memory_system = get_mcp_memory_system()
@@ -47,11 +47,11 @@ class UnifiedMemoryStartup:
             # 載入專案工具註冊表
             self._load_project_tools_registry()
             
-            print("✅ 統一記憶系統初始化成功")
+            print("[MCP] 統一記憶系統初始化成功")
             return True
             
         except Exception as e:
-            print(f"❌ 記憶系統初始化失敗: {str(e)}")
+            print(f"[MCP] 記憶系統初始化失敗: {str(e)}")
             return False
     
     def _load_memory_constitution(self):
@@ -66,7 +66,7 @@ class UnifiedMemoryStartup:
             with open(constitution_path, 'r', encoding='utf-8') as f:
                 self.constitution = json.load(f)
             
-            print("📜 記憶憲法已載入")
+            print("[MCP] 記憶憲法已載入")
             self.constitution_loaded = True
             
             # 記錄憲法載入到記憶系統
@@ -80,7 +80,7 @@ class UnifiedMemoryStartup:
             )
             
         except Exception as e:
-            print(f"⚠️ 載入記憶憲法失敗: {str(e)}")
+            print(f"[MCP] 載入記憶憲法失敗: {str(e)}")
             self.constitution_loaded = False
     
     def _create_default_constitution(self, constitution_path: Path):
@@ -138,7 +138,7 @@ class UnifiedMemoryStartup:
         with open(constitution_path, 'w', encoding='utf-8') as f:
             json.dump(default_constitution, f, ensure_ascii=False, indent=2)
         
-        print(f"📜 預設記憶憲法已創建: {constitution_path}")
+        print(f"[MCP] 預設記憶憲法已創建: {constitution_path}")
     
     def _load_project_tools_registry(self):
         """載入專案工具註冊表"""
@@ -151,10 +151,10 @@ class UnifiedMemoryStartup:
             with open(registry_path, 'r', encoding='utf-8') as f:
                 self.project_tools_registry = json.load(f)
             
-            print(f"🔧 專案工具註冊表已載入，包含 {len(self.project_tools_registry.get('tools', []))} 個工具")
+            print(f"[MCP] 專案工具註冊表已載入，包含 {len(self.project_tools_registry.get('tools', []))} 個工具")
             
         except Exception as e:
-            print(f"⚠️ 載入專案工具註冊表失敗: {str(e)}")
+            print(f"[MCP] 載入專案工具註冊表失敗: {str(e)}")
             self.project_tools_registry = {"tools": [], "projects": {}}
     
     def _create_default_registry(self, registry_path: Path):
@@ -179,11 +179,11 @@ class UnifiedMemoryStartup:
         with open(registry_path, 'w', encoding='utf-8') as f:
             json.dump(default_registry, f, ensure_ascii=False, indent=2)
         
-        print(f"🔧 預設工具註冊表已創建: {registry_path}")
+        print(f"[MCP] 預設工具註冊表已創建: {registry_path}")
     
     def check_existing_tools(self, tool_description: str, category: str = None) -> List[Dict[str, Any]]:
         """檢查是否存在類似工具 (憲法規則 2.3)"""
-        print(f"🔍 檢查現有工具: {tool_description}")
+        print(f"[MCP] 檢查現有工具: {tool_description}")
         
         # 搜尋記憶中的工具記錄
         memory_results = self.memory_system.search_memories(
@@ -219,21 +219,21 @@ class UnifiedMemoryStartup:
             })
         
         if existing_tools:
-            print(f"⚠️ 發現 {len(existing_tools)} 個可能相關的現有工具")
+            print(f"[MCP] 發現 {len(existing_tools)} 個可能相關的現有工具")
             for i, tool in enumerate(existing_tools[:3], 1):
                 if tool['source'] == 'memory':
                     print(f"  {i}. [記憶] {tool['content'][:60]}...")
                 else:
                     print(f"  {i}. [註冊表] {tool['name']}: {tool['description'][:60]}...")
         else:
-            print("✅ 未發現類似工具，可以創建新工具")
+            print("[MCP] 未發現類似工具，可以創建新工具")
         
         return existing_tools
     
     def register_new_tool(self, tool_info: Dict[str, Any], project_name: str) -> bool:
         """註冊新工具 (憲法規則 2.2)"""
         try:
-            print(f"📝 註冊新工具: {tool_info.get('name', 'Unknown')}")
+            print(f"[MCP] 註冊新工具: {tool_info.get('name', 'Unknown')}")
             
             # 添加到工具註冊表
             tool_entry = {
@@ -286,11 +286,11 @@ class UnifiedMemoryStartup:
                 }
             )
             
-            print(f"✅ 工具 '{tool_info.get('name')}' 已成功註冊到專案 '{project_name}'")
+            print(f"[MCP] 工具 '{tool_info.get('name')}' 已成功註冊到專案 '{project_name}'")
             return True
             
         except Exception as e:
-            print(f"❌ 工具註冊失敗: {str(e)}")
+            print(f"[MCP] 工具註冊失敗: {str(e)}")
             return False
     
     def create_task_memory(self, task_description: str, project_name: str) -> str:
@@ -318,7 +318,7 @@ class UnifiedMemoryStartup:
             }
         )
         
-        print(f"📋 任務記憶已創建: {task_id}")
+        print(f"[MCP] 任務記憶已創建: {task_id}")
         return task_id
     
     def complete_task_memory(self, task_id: str, completion_notes: str = "") -> bool:
@@ -328,7 +328,7 @@ class UnifiedMemoryStartup:
             task_memories = self.memory_system.search_memories(f"任務記錄 [{task_id}]")
             
             if not task_memories:
-                print(f"⚠️ 未找到任務記憶: {task_id}")
+                print(f"[MCP] 未找到任務記憶: {task_id}")
                 return False
             
             # 更新任務狀態
@@ -349,11 +349,11 @@ class UnifiedMemoryStartup:
                 }
             )
             
-            print(f"✅ 任務 {task_id} 已標記為完成，等待人類確認後刪除")
+            print(f"[MCP] 任務 {task_id} 已標記為完成，等待人類確認後刪除")
             return True
             
         except Exception as e:
-            print(f"❌ 完成任務記憶失敗: {str(e)}")
+            print(f"[MCP] 完成任務記憶失敗: {str(e)}")
             return False
     
     def get_startup_summary(self) -> Dict[str, Any]:
@@ -382,23 +382,23 @@ class UnifiedMemoryStartup:
         summary = self.get_startup_summary()
         
         print("\n" + "="*60)
-        print("🚀 MCP 工具箱統一記憶系統啟動完成")
+        print("MCP 工具箱統一記憶系統啟動完成")
         print("="*60)
         
-        print(f"🧠 記憶系統:")
+        print(f"記憶系統:")
         print(f"   總記憶數: {summary['memory_system']['total_memories']}")
         print(f"   提供者: {summary['memory_system']['provider']}")
         print(f"   版本: {summary['memory_system']['version']}")
         
-        print(f"\n📜 記憶憲法:")
-        print(f"   載入狀態: {'✅ 已載入' if summary['constitution']['loaded'] else '❌ 未載入'}")
+        print(f"\n記憶憲法:")
+        print(f"   載入狀態: {'已載入' if summary['constitution']['loaded'] else '未載入'}")
         print(f"   規則數量: {summary['constitution']['rules_count']}")
         
-        print(f"\n🔧 工具註冊表:")
+        print(f"\n工具註冊表:")
         print(f"   註冊工具: {summary['tools_registry']['total_tools']} 個")
         print(f"   專案數量: {summary['tools_registry']['projects_count']} 個")
         
-        print(f"\n⏰ 啟動時間: {summary['startup_time']}")
+        print(f"\n啟動時間: {summary['startup_time']}")
         print("="*60)
 
 
@@ -410,7 +410,7 @@ def unified_memory_startup() -> UnifiedMemoryStartup:
         startup_system.display_startup_info()
         return startup_system
     else:
-        print("❌ 統一記憶系統啟動失敗")
+        print("[MCP] 統一記憶系統啟動失敗")
         return None
 
 
@@ -419,10 +419,10 @@ if __name__ == '__main__':
     startup_system = unified_memory_startup()
     
     if startup_system:
-        print("\n🎯 系統已準備就緒，可以開始工作！")
+        print("\n系統已準備就緒，可以開始工作！")
         
         # 示範憲法規則使用
-        print("\n📋 示範憲法規則使用:")
+        print("\n示範憲法規則使用:")
         
         # 規則 2.3: 檢查現有工具
         existing_tools = startup_system.check_existing_tools("Excel 解析器", "excel_processing")

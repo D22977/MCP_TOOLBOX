@@ -208,19 +208,6 @@
       "provider": "local"
     },
     {
-      "id": "local_28",
-      "content": "AI 誠實承認：作為 AI 沒有持久記憶，但整合 Mem0 是為了用戶和系統完整性",
-      "user_id": "mcp_system",
-      "metadata": {
-        "type": "ai_response",
-        "honesty_level": "high",
-        "self_awareness": "acknowledged_limitations",
-        "timestamp": "2025-08-03T09:40:30"
-      },
-      "timestamp": "2025-08-03T09:39:26.733005",
-      "provider": "local"
-    },
-    {
       "id": "local_29",
       "content": "用戶要求強制 AI 使用 Mem0，AI 同意並立即開始記錄對話",
       "user_id": "mcp_system",
@@ -391,18 +378,6 @@
         "file_count": 6
       },
       "timestamp": "2025-08-03T09:46:37.890995",
-      "provider": "local"
-    },
-    {
-      "id": "local_48",
-      "content": "檔案整理失敗: demo_mem0_integration.py - 檔案不存在: demo_mem0_integration.py",
-      "user_id": "mcp_system",
-      "metadata": {
-        "type": "file_organization",
-        "status": "failed",
-        "error": "檔案不存在: demo_mem0_integration.py"
-      },
-      "timestamp": "2025-08-03T09:46:37.898226",
       "provider": "local"
     },
     {
@@ -1317,6 +1292,66 @@
         "timestamp": "2025-08-13T10:05:22.155701"
       },
       "timestamp": "2025-08-13T10:05:22.155715",
+      "provider": "local"
+    },
+    {
+      "id": "local_106",
+      "content": "MCP Toolbox 系統測試記憶",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_test",
+        "test_timestamp": "2025-08-16",
+        "test_result": "success"
+      },
+      "timestamp": "2025-08-18T10:38:48.665543",
+      "provider": "local"
+    },
+    {
+      "id": "local_107",
+      "content": "MCP Toolbox 系統測試記憶",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_test",
+        "test_timestamp": "2025-08-16",
+        "test_result": "success"
+      },
+      "timestamp": "2025-08-18T10:48:22.283609",
+      "provider": "local"
+    },
+    {
+      "id": "local_108",
+      "content": "記憶憲法已載入，包含 4 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.0.0",
+        "timestamp": "2025-08-18T11:03:06.584106"
+      },
+      "timestamp": "2025-08-18T11:03:06.584121",
+      "provider": "local"
+    },
+    {
+      "id": "local_109",
+      "content": "記憶憲法已載入，包含 4 條規則",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_constitution",
+        "constitution_version": "1.0.0",
+        "timestamp": "2025-08-18T11:09:56.983481"
+      },
+      "timestamp": "2025-08-18T11:09:56.983495",
+      "provider": "local"
+    },
+    {
+      "id": "local_110",
+      "content": "MCP Toolbox 系統測試記憶",
+      "user_id": "mcp_system",
+      "metadata": {
+        "type": "system_test",
+        "test_timestamp": "2025-08-16",
+        "test_result": "success"
+      },
+      "timestamp": "2025-08-18T11:11:21.780236",
       "provider": "local"
     }
   ],

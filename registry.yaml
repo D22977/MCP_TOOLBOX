@@ -1,0 +1,24 @@
+# Qwen CLI Registry Configuration
+# 用於配置 Qwen CLI 的插件和代理
+
+# agents:
+#   - id: node-agent
+#     entry: ./agents/node-agent.js
+#     # 移除或註釋掉 fallback 指令以避免自動清理
+#     # fallback: "taskkill /IM node.exe /F"
+
+# 示例配置 - BMAD API Service
+agents:
+  - id: bmad-api-service
+    name: "BMAD API Service"
+    description: "A RESTful API wrapper for the BMAD-METHOD framework"
+    path: "./bmad-api-service"
+    entrypoint: "server.js"
+    runtime: "nodejs"
+    port: 3000
+    status_endpoint: "/status"
+
+# plugins:
+#   - name: bmad-mcp-plugin
+#     path: "./bmad-mcp-plugin"
+#     entry: "manage_service.js"

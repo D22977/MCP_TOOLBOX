@@ -16,7 +16,7 @@ try:
     MEM0_AVAILABLE = True
 except ImportError:
     MEM0_AVAILABLE = False
-    print("⚠️ Mem0 未安裝，記憶功能將被禁用")
+    print("[MCP] Mem0 未安裝，記憶功能將被禁用")
 
 
 class MCPMemorySystem:
@@ -56,11 +56,11 @@ class MCPMemorySystem:
         if self.memory_enabled:
             try:
                 self.memory = Memory.from_config(self.memory_config)
-                print(f"🧠 {self.system_name} v{self.version} 已啟動")
-                print(f"📊 記憶功能: 啟用")
+                print(f"[MCP] {self.system_name} v{self.version} 已啟動")
+                print(f"[MCP] 記憶功能: 啟用")
             except Exception as e:
-                print(f"⚠️ 記憶系統初始化失敗: {str(e)}")
-                print("💡 將使用本地記憶存儲")
+                print(f"[MCP] 記憶系統初始化失敗: {str(e)}")
+                print("[MCP] 將使用本地記憶存儲")
                 self.memory_enabled = False
                 self._init_local_memory()
         else:
@@ -83,7 +83,7 @@ class MCPMemorySystem:
         else:
             self._load_local_memory()
         
-        print(f"💾 本地記憶存儲已初始化: {self.local_memory_path}")
+        print(f"[MCP] 本地記憶存儲已初始化: {self.local_memory_path}")
     
     def _load_local_memory(self):
         """載入本地記憶"""
@@ -91,7 +91,7 @@ class MCPMemorySystem:
             with open(self.local_memory_path, 'r', encoding='utf-8') as f:
                 self.local_memory = json.load(f)
         except Exception as e:
-            print(f"⚠️ 載入本地記憶失敗: {str(e)}")
+            print(f"[MCP] 載入本地記憶失敗: {str(e)}")
             self.local_memory = {"memories": [], "metadata": {}}
     
     def _save_local_memory(self):
@@ -100,7 +100,7 @@ class MCPMemorySystem:
             with open(self.local_memory_path, 'w', encoding='utf-8') as f:
                 json.dump(self.local_memory, f, ensure_ascii=False, indent=2)
         except Exception as e:
-            print(f"⚠️ 儲存本地記憶失敗: {str(e)}")
+            print(f"[MCP] 儲存本地記憶失敗: {str(e)}")
     
     def add_memory(self, content: str, user_id: str = "mcp_system", 
                    metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -196,7 +196,7 @@ class MCPMemorySystem:
                 return matching_memories[:limit]
                 
         except Exception as e:
-            print(f"⚠️ 搜尋記憶失敗: {str(e)}")
+            print(f"[MCP] 搜尋記憶失敗: {str(e)}")
             return []
     
     def get_all_memories(self, user_id: str = "mcp_system") -> List[Dict[str, Any]]:
@@ -231,7 +231,7 @@ class MCPMemorySystem:
                 ]
                 
         except Exception as e:
-            print(f"⚠️ 獲取記憶失敗: {str(e)}")
+            print(f"[MCP] 獲取記憶失敗: {str(e)}")
             return []
     
     def delete_memory(self, memory_id: str) -> Dict[str, Any]:

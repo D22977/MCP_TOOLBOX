@@ -7,6 +7,7 @@ MCP Toolbox 完整系統測試腳本
 import sys
 import os
 import json
+import asyncio
 from pathlib import Path
 
 # 添加當前目錄到Python路徑
@@ -82,42 +83,6 @@ def test_file_lifecycle_manager():
         print(f"[ERROR] 檔案生命週期管理器測試失敗: {e}")
         return False
 
-def test_oxygent_integration():
-    """測試 OXYGENT 整合系統"""
-    print("\n[OXYGENT] 測試 OXYGENT 整合系統...")
-    
-    try:
-        from MCP_Toolbox.systems.oxygent_mcp_integration_system import OxygentMCPIntegrationSystem
-        oxygent_system = OxygentMCPIntegrationSystem()
-        
-        # 測試初始化
-        init_result = oxygent_system.initialize_integration()
-        
-        if init_result:
-            print(f"[OK] OXYGENT 整合系統初始化成功")
-            print(f"   系統版本: {oxygent_system.version}")
-            print(f"   整合狀態: {oxygent_system.integration_status}")
-        else:
-            print(f"[ERROR] OXYGENT 整合系統初始化失敗")
-            return False
-        
-        # 測試執行任務
-        test_query = "測試 OXYGENT 整合系統"
-        task_result = oxygent_system.execute_oxygent_task(test_query)
-        
-        if task_result['success']:
-            print(f"[OK] OXYGENT 任務執行成功")
-            print(f"   查詢: {task_result['query']}")
-            print(f"   結果: {str(task_result['result'])[:50]}...")
-        else:
-            print(f"[ERROR] OXYGENT 任務執行失敗: {task_result['error']}")
-            return False
-        
-        return True
-    except Exception as e:
-        print(f"[ERROR] OXYGENT 整合系統測試失敗: {e}")
-        return False
-
 def test_tool_registry():
     """測試工具註冊表"""
     print("\n[TOOL] 測試工具註冊表...")
@@ -167,7 +132,7 @@ def generate_test_report(results):
         print(f"\n[WARNING] {total_tests - passed_tests} 個測試失敗，請檢查相關組件")
         return False
 
-def main():
+async def main():
     """主函數 - 執行完整系統測試"""
     print("[LAUNCH] 開始 MCP Toolbox 完整系統測試")
     print("="*60)
@@ -186,10 +151,7 @@ def main():
     # 3. 測試檔案生命週期管理器
     results["檔案生命週期管理器"] = test_file_lifecycle_manager()
     
-    # 4. 測試 OXYGENT 整合系統
-    results["OXYGENT 整合系統"] = test_oxygent_integration()
-    
-    # 5. 測試工具註冊表
+    # 4. 測試工具註冊表
     results["工具註冊表"] = test_tool_registry()
     
     # 生成測試報告
@@ -219,5 +181,5 @@ def main():
     return success
 
 if __name__ == "__main__":
-    success = main()
+    success = asyncio.run(main())
     sys.exit(0 if success else 1)

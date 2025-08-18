@@ -2,6 +2,8 @@
 const ServiceManager = require('./utils/serviceManager');
 const TestRunner = require('./utils/testRunner');
 const { pluginLogger } = require('./utils/logger');
+// 引入 util 來安全地打印錯誤對象
+const util = require('util');
 
 async function main() {
   const args = process.argv.slice(2);
@@ -17,7 +19,7 @@ async function main() {
         console.log(JSON.stringify(result, null, 2));
         process.exit(result.success ? 0 : 1);
       } catch (err) {
-        console.error('Unexpected error during start:', err);
+        console.error('Unexpected error during start:', util.inspect(err, { depth: 5 }));
         process.exit(1);
       }
       break;
@@ -28,7 +30,7 @@ async function main() {
         console.log(JSON.stringify(result, null, 2));
         process.exit(result.success ? 0 : 1);
       } catch (err) {
-        console.error('Unexpected error during stop:', err);
+        console.error('Unexpected error during stop:', util.inspect(err, { depth: 5 }));
         process.exit(1);
       }
       break;
@@ -39,7 +41,7 @@ async function main() {
             console.log(JSON.stringify(status, null, 2));
             process.exit(0);
         } catch (err) {
-            console.error('Unexpected error during status check:', err);
+            console.error('Unexpected error during status check:', util.inspect(err, { depth: 5 }));
             process.exit(1);
         }
         break;
@@ -50,7 +52,8 @@ async function main() {
         console.log(JSON.stringify(result, null, 2));
         process.exit(result.success ? 0 : 1);
       } catch (err) {
-        console.error('Unexpected error during test:', err);
+        // 使用 util.inspect 來安全地打印可能包含循環引用的錯誤對象
+        console.error('Unexpected error during test:', util.inspect(err, { depth: 5 }));
         process.exit(1);
       }
       break;

@@ -1,7 +1,7 @@
 {
   "version": "2.3.0",
   "created": "2025-08-03T11:15:22.729180",
-  "updated": "2025-08-17T16:30:00.000000",
+  "updated": "2025-08-18T00:35:00.000000",
   "project_status": "Integrating core services",
   "completion_date": "pending real validation",
   "tools": [
@@ -242,6 +242,30 @@
         "llm_integration": true,
         "llm_integration_script": "mcp-scripts/llm_query_executor.py"
       }
+    },
+    {
+      "id": "agent_bmad_pm",
+      "name": "BMAD_PM Agent",
+      "description": "A Product Manager agent for BMAD, generates PRDs and plans.",
+      "path": "C:/dev/bmad-api-service/src/agents/pm_agent.js",
+      "entrypoint": "processTask",
+      "runtime": "nodejs",
+      "category": "agent",
+      "project": "bmad_integration",
+      "agent_type": "planning",
+      "tags": ["planning", "product", "prd"]
+    },
+    {
+      "id": "agent_bmad_ba",
+      "name": "BMAD_BA Agent",
+      "description": "A Business Analyst agent for BMAD, analyzes requirements.",
+      "path": "C:/dev/bmad-api-service/src/agents/ba_agent.js",
+      "entrypoint": "processTask",
+      "runtime": "nodejs",
+      "category": "agent",
+      "project": "bmad_integration",
+      "agent_type": "analysis",
+      "tags": ["analysis", "requirements", "business"]
     }
   ],
   "projects": {
@@ -278,7 +302,7 @@
         "tools": ["tool_21", "tool_22"]
     },
     "bmad_integration": {
-        "tools": ["tool_23"]
+        "tools": ["tool_23", "agent_bmad_pm", "agent_bmad_ba"]
     }
   },
   "categories": [
@@ -294,9 +318,10 @@
     "mcp_server",
     "api_service",
     "search",
-    "multi_agent_framework"
+    "multi_agent_framework",
+    "agent"
   ],
   "project_summary": {
-    "total_tools_created": 24
+    "total_tools_created": 26
   }
 }

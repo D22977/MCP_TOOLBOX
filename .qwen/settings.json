@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "debug": true,
+    "logLevel": "info"
+  },
+  "plugins": [
+    {
+      "name": "bmad-mcp-plugin",
+      "path": "./bmad-mcp-plugin",
+      "enabled": true
+    }
+  ],
+  "agents": [
+    {
+      "id": "bmad-api-service",
+      "name": "BMAD API Service",
+      "description": "A RESTful API wrapper for the BMAD-METHOD framework",
+      "path": "./bmad-api-service",
+      "entrypoint": "server.js",
+      "runtime": "nodejs",
+      "port": 3000,
+      "status_endpoint": "/status",
+      "enabled": true
+    }
+  ]
+}

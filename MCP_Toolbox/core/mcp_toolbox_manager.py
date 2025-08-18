@@ -22,13 +22,14 @@ class MCPToolboxManager:
         self.systems_registry = {}
         self.usage_log = []
         self.enforcement_mode = True  # 強制使用 MCP 工具
+        self.version = "1.0.0"  # 添加版本屬性
         
         # 初始化工具箱
         self.initialize_toolbox()
         
-        print(f"🔧 MCP 工具箱管理器已啟動")
-        print(f"📁 工具箱路徑: {self.toolbox_root}")
-        print(f"⚡ 強制模式: {'啟用' if self.enforcement_mode else '停用'}")
+        print(f"[MCP] MCP 工具箱管理器已啟動")
+        print(f"[MCP] 工具箱路徑: {self.toolbox_root}")
+        print(f"[MCP] 強制模式: {'啟用' if self.enforcement_mode else '停用'}")
     
     def initialize_toolbox(self):
         """初始化工具箱，註冊所有可用工具"""

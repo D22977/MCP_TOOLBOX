@@ -121,6 +121,8 @@ ensureBmadProject().catch(console.error);
 // --- API Endpoints ---
 
 // API endpoint to dispatch an agent
+const { runBmadAgent } = require('./controllers/agentController');
+
 app.post('/agents/dispatch', async (req, res) => {
   const { agentName, task, useLLM = false } = req.body;
 
@@ -167,27 +169,26 @@ app.post('/agents/dispatch', async (req, res) => {
       }
       
     } else {
-      // --- Standard (non-LLM) Agent Dispatch ---
+      // --- Standard (non-LLM) Agent Dispatch using the new controller ---
       console.log(`Dispatching agent '${agentName}' for task: ${task}`);
       
-      // For demonstration, we'll simulate dispatching an agent
-      // In a real implementation, you would need to interact with BMAD's internal modules
-      // or use a more specific command if available
-      result = {
-        agent: agentName,
-        task: task,
-        status: 'dispatched',
-        timestamp: new Date().toISOString()
-      };
-      
-      // Simulate some processing time
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      try {
+        // Call the controller function to run the BMAD agent
+        result = await runBmadAgent(agentName, task);
+        // Ensure the result has a status field for consistency
+        result.status = result.status || 'completed';
+      } catch (agentError) {
+        console.error('Error running BMAD agent:', agentError);
+        return res.status(500).json({ error: 'Failed to run BMAD agent', details: agentError.message });
+      }
     }
     
     res.json(result);
   } catch (error) {
     console.error('Error dispatching agent:', error);
-    res.status(500).json({ error: 'Failed to dispatch agent' });
+    // More robust error handling to avoid circular JSON error
+    const errorMessage = error.message || 'Unknown error occurred';
+    res.status(500).json({ error: 'Failed to dispatch agent', details: errorMessage });
   }
 });
 
