@@ -1,12 +1,15 @@
 {
-  "name": "qwen-cli-issue-resolution",
+  "name": "mcp-toolbox",
   "version": "1.0.0",
-  "description": "Resolution for Qwen CLI taskkill issue",
+  "description": "A comprehensive toolbox of MCP (Model Context Protocol) tools for AI agent development",
   "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["qwen", "cli", "taskkill", "nodejs", "mcp"],
+  "keywords": ["mcp", "ai", "agent", "toolbox", "tools"],
   "author": "MCP Toolbox Team",
   "license": "MIT"
 }
