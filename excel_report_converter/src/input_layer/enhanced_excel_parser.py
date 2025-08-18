@@ -17,8 +17,12 @@ import re
 
 # --- Database Setup --- #
 
-# The single source of truth for the database path
-DB_PATH = r'C:\dev\excel_report_converter\excel_reports.db'
+# Use centralized constants
+from src.config.constants import (
+    DB_PATH,
+    EXCEL_REPORT_CONVERTER_ROOT,
+    FILE_CONVERT_DIR,
+)
 
 def setup_database():
     """Ensures the necessary tables exist in the database for data ingestion."""
@@ -90,9 +94,8 @@ def setup_database():
 class EnhancedExcelParser:
     """增強版 Excel 檔案解析器 - 支援完整資料讀取與儲存"""
     
-    def __init__(self, db_path=DB_PATH):
+    def __init__(self, db_path: str = DB_PATH):
         self.db_path = db_path
-        # The rest of the __init__ method remains the same as the original file
         # 欄位轉換規則
         self.field_transformation_rules = {
             'weekly': {'填報人員': '工地負責人'},
@@ -509,8 +512,7 @@ def main():
     parser = EnhancedExcelParser()
 
     # 3. Define source directory
-    project_root = r'C:\dev\excel_report_converter'
-    source_dir = os.path.join(project_root, 'file_convert')
+    source_dir = FILE_CONVERT_DIR
     if not os.path.exists(source_dir):
         print(f"❌ Source directory not found: {source_dir}")
         return
@@ -538,7 +540,7 @@ def main():
 if __name__ == "__main__":
     # This allows the script to be run directly from the command line
     # Add project root to sys.path to allow running from anywhere
-    project_root = r'C:\dev\excel_report_converter'
-    if project_root not in sys.path:
-        sys.path.insert(0, project_root)
+    proj_root = str(EXCEL_REPORT_CONVERTER_ROOT)
+    if proj_root not in sys.path:
+        sys.path.insert(0, proj_root)
     main()

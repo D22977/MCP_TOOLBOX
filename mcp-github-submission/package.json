@@ -1,0 +1,13 @@
+{
+  "name": "mcp-github-submission",
+  "version": "1.0.0",
+  "description": "Preparation for submitting MCP Toolbox to GitHub",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "echo \"Preparing MCP Toolbox for GitHub submission\"",
+    "submit": "echo \"Submitting MCP Toolbox to GitHub\""
+  },
+  "keywords": ["mcp", "github", "submission"],
+  "author": "MCP Toolbox Team",
+  "license": "MIT"
+}

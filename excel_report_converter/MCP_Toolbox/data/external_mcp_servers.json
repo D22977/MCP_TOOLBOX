@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "updated": "2025-08-18T00:00:00Z",
+  "note": "External MCP servers available to integrate with MCP Toolbox. Toggle enabled to include/exclude.",
+  "servers": [
+    {
+      "id": "win-cli-mcp-server",
+      "name": "Windows CLI MCP Server",
+      "repo_url": "https://github.com/simon-ami/win-cli-mcp-server",
+      "description": "MCP server exposing Windows CLI commands over MCP.",
+      "enabled": false,
+      "run": {
+        "type": "node",
+        "command": "npm install && npm run start",
+        "working_dir": "",
+        "env": {}
+      },
+      "connect": {
+        "transport": "stdio",
+        "host": null,
+        "port": null
+      }
+    },
+    {
+      "id": "mcp-run-python",
+      "name": "Pydantic-AI MCP Run Python",
+      "repo_url": "https://github.com/pydantic/pydantic-ai/tree/main/mcp-run-python",
+      "description": "MCP server that executes Python securely via Pydantic-AI.",
+      "enabled": false,
+      "run": {
+        "type": "python",
+        "command": "python -m mcp_run_python",
+        "working_dir": "",
+        "env": {}
+      },
+      "connect": {
+        "transport": "stdio",
+        "host": null,
+        "port": null
+      }
+    },
+    {
+      "id": "desktop-commander-mcp",
+      "name": "DesktopCommander MCP",
+      "repo_url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+      "description": "Desktop automation MCP server (UI interactions, OS automation).",
+      "enabled": false,
+      "run": {
+        "type": "node",
+        "command": "npm install && npm run start",
+        "working_dir": "",
+        "env": {}
+      },
+      "connect": {
+        "transport": "stdio",
+        "host": null,
+        "port": null
+      }
+    },
+    {
+      "id": "mcp-shell-server",
+      "name": "MCP Shell Server",
+      "repo_url": "https://github.com/tumf/mcp-shell-server",
+      "description": "Expose shell commands via MCP protocol (Unix-like).",
+      "enabled": false,
+      "run": {
+        "type": "node",
+        "command": "npm install && npm run start",
+        "working_dir": "",
+        "env": {}
+      },
+      "connect": {
+        "transport": "stdio",
+        "host": null,
+        "port": null
+      }
+    }
+  ]
+}

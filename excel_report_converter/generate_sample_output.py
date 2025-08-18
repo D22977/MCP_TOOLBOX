@@ -8,13 +8,15 @@ import os
 sys.path.append('src/intelligent_converter')
 
 from mcp_wrapper import sqlite_server_mcp, working_excel_mcp, data_analyzer_mcp
+from src.config.constants import VALIDATION_RESULTS_DIR
+
 
 def generate_sample_output():
     """生成範例輸出檔案"""
     print("🚀 生成範例輸出檔案...")
     
     database_path = "excel_reports.db"
-    output_path = "output/validation_results"
+    output_path = VALIDATION_RESULTS_DIR
     template_path = "output/generated"
     
     # 確保輸出目錄存在
@@ -163,7 +165,7 @@ def generate_sample_report(output_path: str):
 
 ## 📋 檔案位置
 
-所有輸出檔案位於: `C:\\dev\\excel_report_converter\\output\\validation_results\\`
+所有輸出檔案位於: `{output_path}`
 
 ### 檔案說明
 1. **快照範本檔案**: 使用監造快照單一範本.xlsx生成
@@ -189,6 +191,7 @@ python complete_validation_system.py
     
     print(f"  ✅ 範例報告已生成: {report_file}")
 
+
 def main():
     """主函數"""
     print("🎯 生成範例輸出檔案")
@@ -197,7 +200,7 @@ def main():
     generate_sample_output()
     
     print(f"\n🎉 範例檔案生成完成！")
-    print(f"📁 檔案位置: C:\\dev\\excel_report_converter\\output\\validation_results\\")
+    print(f"📁 檔案位置: {VALIDATION_RESULTS_DIR}")
     print(f"🚀 要生成完整驗證，請執行: python complete_validation_system.py")
 
 if __name__ == "__main__":

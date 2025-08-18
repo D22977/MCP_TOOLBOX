@@ -1,0 +1,15 @@
+{
+  "name": "mcp-toolbox",
+  "version": "1.0.0",
+  "description": "A comprehensive toolbox of MCP (Model Context Protocol) tools for AI agent development",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["mcp", "ai", "agent", "toolbox", "tools"],
+  "author": "MCP Toolbox Team",
+  "license": "MIT"
+}
