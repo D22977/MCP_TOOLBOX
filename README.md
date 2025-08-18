@@ -26,3 +26,7 @@ pip install -r requirements.txt
 ## 使用
 
 詳細使用方法請參見 `examples/` 目錄中的示例。
+
+## 說明
+
+存放各種MCP的TOOLBOX，提供連接層讓各種多智體或者AI系統快速連接使用工具並且存放在本地的資料庫
