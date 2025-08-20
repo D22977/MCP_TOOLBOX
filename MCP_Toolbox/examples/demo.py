@@ -39,8 +39,8 @@ def main():
         store_result = db_tool.store_data("users", {"name": "張三", "age": 30})
         print(f"   儲存結果: {store_result}")
     
-    # 3. 記憶系統示例
-    print("\n3. 記憶系統示例:")
+    # 3. 記憶系統示例 (舊版)
+    print("\n3. 記憶系統示例 (舊版):")
     memory_tool = toolbox.get_tool("memory_system")
     if memory_tool:
         memory_tool.store_memory("project_name", "MCP 工具箱")
@@ -62,6 +62,36 @@ def main():
         print(f"   應用模板: {document}")
         save_result = template_tool.save_template(document, "output_report.docx")
         print(f"   保存結果: {save_result}")
+        
+    # 5. MCP 記憶系統示例 (新版)
+    print("\n5. MCP 記憶系統示例 (新版):")
+    mcp_memory_tool = toolbox.get_tool("mcp_memory_system")
+    if mcp_memory_tool:
+        # 儲存記憶
+        mcp_memory_tool.store_memory("project", "name", "MCP 工具箱", {"author": "開發團隊"}, 8)
+        mcp_memory_tool.store_memory("project", "version", "2.0.0", {"release_date": "2025-08-19"}, 9)
+        mcp_memory_tool.store_memory("user", "preference", "dark_mode", {"ui": "主題"}, 3)
+        
+        # 檢索記憶
+        project_name = mcp_memory_tool.retrieve_memory("project", "name")
+        print(f"   專案名稱: {project_name}")
+        
+        version_info = mcp_memory_tool.retrieve_memory("project", "version")
+        print(f"   版本資訊: {version_info}")
+        
+        # 搜尋記憶
+        search_results = mcp_memory_tool.search_memories("project")
+        print(f"   搜尋 'project' 的結果: {len(search_results)} 條")
+        for item in search_results:
+            print(f"     - {item['category']}/{item['key']}: {item['value']}")
+            
+        # 列出記憶
+        all_memories = mcp_memory_tool.list_memories()
+        print(f"   所有記憶條目: {len(all_memories)} 條")
+        
+        # 刪除記憶
+        mcp_memory_tool.delete_memory("user", "preference")
+        print(f"   已刪除 user/preference 記憶")
     
     print("\n=== MCP 工具箱演示完成 ===")
 

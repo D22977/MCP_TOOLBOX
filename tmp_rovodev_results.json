@@ -20,6 +20,46 @@
       "stderr": "Traceback (most recent call last):\n  File \"C:\\dev\\excel_report_converter\\analysis_tools\\compare_construction_supervision_snapshots.py\", line 13, in <module>\n    from src.config.constants import DB_PATH\nModuleNotFoundError: No module named 'src'\n",
       "started_at": "2025-08-17T01:12:45.220675Z",
       "ended_at": "2025-08-17T01:12:45.380391Z"
+    },
+    {
+      "id": "crash_auto_timeout",
+      "cmd": "node tools/run-python-safe.mjs -c \"import time; time.sleep(999)\"",
+      "cwd": "C:\\dev",
+      "returncode": 4294963238,
+      "stdout": "{\"status\":\"error\",\"exitCode\":-4058,\"signal\":null,\"timeoutMs\":15000,\"durationMs\":9,\"stdout\":\"\",\"stderr\":\"\"}",
+      "stderr": "",
+      "started_at": "2025-08-19T16:03:00.978225Z",
+      "ended_at": "2025-08-19T16:03:01.065669Z"
+    },
+    {
+      "id": "crash_auto_stderr",
+      "cmd": "node tools/run-python-safe.mjs -c \"import sys; sys.stderr.write('ERR!\\n')\"",
+      "cwd": "C:\\dev",
+      "returncode": 4294963238,
+      "stdout": "{\"status\":\"error\",\"exitCode\":-4058,\"signal\":null,\"timeoutMs\":15000,\"durationMs\":8,\"stdout\":\"\",\"stderr\":\"\"}",
+      "stderr": "",
+      "started_at": "2025-08-19T16:03:01.065702Z",
+      "ended_at": "2025-08-19T16:03:01.151280Z"
+    },
+    {
+      "id": "crash_auto_nonzero",
+      "cmd": "node tools/run-python-safe.mjs -c \"import sys; sys.exit(3)\"",
+      "cwd": "C:\\dev",
+      "returncode": 4294963238,
+      "stdout": "{\"status\":\"error\",\"exitCode\":-4058,\"signal\":null,\"timeoutMs\":15000,\"durationMs\":8,\"stdout\":\"\",\"stderr\":\"\"}",
+      "stderr": "",
+      "started_at": "2025-08-19T16:03:01.151314Z",
+      "ended_at": "2025-08-19T16:03:01.237649Z"
+    },
+    {
+      "id": "crash_auto_summary",
+      "cmd": "node tools/run-python-safe.mjs copilot_debug/memory/summarize_results.py crash_auto_timeout crash_auto_stderr crash_auto_nonzero",
+      "cwd": "C:\\dev",
+      "returncode": 4294963238,
+      "stdout": "{\"status\":\"error\",\"exitCode\":-4058,\"signal\":null,\"timeoutMs\":15000,\"durationMs\":8,\"stdout\":\"\",\"stderr\":\"\"}",
+      "stderr": "",
+      "started_at": "2025-08-19T16:03:01.237679Z",
+      "ended_at": "2025-08-19T16:03:01.323315Z"
     }
   ]
 }

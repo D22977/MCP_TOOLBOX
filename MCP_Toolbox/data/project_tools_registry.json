@@ -1,0 +1,68 @@
+{
+  "tools": [
+    {
+      "id": "tool_0",
+      "name": "Excel 處理器",
+      "description": "處理 Excel 文件的解析和操作",
+      "path": "MCP_Toolbox/tools/excel_processor.py",
+      "runtime": "python",
+      "category": "data_processing",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_1",
+      "name": "資料庫管理器",
+      "description": "處理 SQLite 資料庫操作",
+      "path": "MCP_Toolbox/tools/database_manager.py",
+      "runtime": "python",
+      "category": "data_storage",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_2",
+      "name": "記憶系統",
+      "description": "處理 AI agent 的記憶管理 (新版)",
+      "path": "MCP_Toolbox/tools/mcp_memory_system.py",
+      "runtime": "python",
+      "category": "memory",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_3",
+      "name": "模板引擎",
+      "description": "處理文檔模板的生成和應用",
+      "path": "MCP_Toolbox/tools/template_engine.py",
+      "runtime": "python",
+      "category": "document_generation",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_4",
+      "name": "Calendar MCP Service",
+      "description": "An MCP server for calendar-related functions.",
+      "path": "MCP_Toolbox/tools/calendar_mcp/calendar_mcp_server.py",
+      "runtime": "python",
+      "category": "service",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_5",
+      "name": "BMAD API Service",
+      "description": "A RESTful API wrapper for the BMAD-METHOD framework",
+      "path": "bmad-api-service/server.js",
+      "runtime": "nodejs",
+      "category": "service",
+      "project": "BMAD-METHOD",
+      "url": "http://localhost:3000"
+    },
+    {
+      "id": "tool_6",
+      "name": "Ollama LLM 集成",
+      "description": "提供與 Ollama LLM 服務的集成接口",
+      "path": "MCP_Toolbox/tools/ollama_mcp.py",
+      "runtime": "python",
+      "category": "llm",
+      "project": "MCP_Toolbox"
+    }
+  ]
+}
