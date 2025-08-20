@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MCP 網路代理 (MCPProxy)
+修復版 MCPProxy
 為 MCP Toolbox 提供統一、安全的網路請求接口。
 """
 
@@ -38,12 +38,19 @@ class MCPProxy:
         self.proxy_url = self.config.get("proxy")
         
         # 初始化 httpx 客戶端
+        # 修復：正確使用 httpx 的參數
         # httpx 支持異步和同步，這裡以同步為例
-        self.client = httpx.Client(
-            timeout=self.timeout,
-            proxies=self.proxy_url,
-            headers=self.default_headers
-        )
+        # httpx 的 proxies 參數需要一個字典，或者在 mounts 中設置
+        # 為了簡化，我們直接傳入 proxies 字符串（如果有的話）
+        httpx_kwargs = {
+            "timeout": self.timeout,
+            "headers": self.default_headers
+        }
+        # 如果有 proxy_url，則設置
+        if self.proxy_url:
+            httpx_kwargs["proxies"] = self.proxy_url
+            
+        self.client = httpx.Client(**httpx_kwargs)
         
         print("[MCPProxy] 初始化完成")
 

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Ollama MCP 工具 (標準接口實現)
+更新版 Ollama MCP 工具 (標準接口實現)
 提供與 Ollama LLM 服務的集成接口。
+專注於同步操作以適配標準工具接口。
 """
 
-import asyncio
 import json
 import os
 import httpx
 from typing import Dict, Any, List, Optional
 from core.mcp_standard_tool import MCPStandardTool
-from core.network.mcp_proxy import MCPProxy # 嘗試使用 MCPProxy
+from core.network.mcp_proxy import MCPProxy # 使用修復版的 MCPProxy
 
 class OllamaMCP(MCPStandardTool):
     """Ollama MCP 工具類，實現標準工具接口"""
@@ -21,37 +21,55 @@ class OllamaMCP(MCPStandardTool):
         self.base_url = self.config.get("base_url") or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         self.model = self.config.get("model") or os.getenv("OLLAMA_MODEL", "llama3")
         
-        # 優先使用 MCPProxy，如果不可用則回退到 httpx.Client
+        # 優先使用 MCPProxy
         try:
-            self.client = MCPProxy({"timeout": 60.0}) # 設置較長的超時時間
-            # 為 Ollama 設置 API 金鑰 (如果有的話)
-            # ollama_api_key = os.getenv("OLLAMA_API_KEY")
-            # if ollama_api_key:
-            #     self.client.set_api_key("ollama", ollama_api_key)
+            # 配置 MCPProxy
+            proxy_config = {
+                "timeout": self.config.get("timeout", 120.0), # Ollama 請求可能較慢
+                "retries": self.config.get("retries", 3)
+            }
+            self.client = MCPProxy(proxy_config)
             self.use_mcp_proxy = True
             print(f"[TOOL] {self.name} 使用 MCPProxy")
         except Exception as e:
             print(f"[TOOL] {self.name} 無法初始化 MCPProxy，回退到 httpx.Client: {e}")
-            self.client = httpx.Client(timeout=60.0)
+            self.client = httpx.Client(timeout=self.config.get("timeout", 120.0))
             self.use_mcp_proxy = False
             
         print(f"[TOOL] {self.name} 已創建")
 
     def initialize(self) -> bool:
         """
-        初始化工具，這裡不需要特殊初始化，連接是懶加載的。
+        初始化工具。
         """
         if self.initialized:
             print(f"[TOOL] {self.name} 已經初始化")
             return True
             
-        self.initialized = True
-        print(f"[TOOL] {self.name} 初始化成功")
-        return True
+        # 檢查 Ollama 服務是否可達
+        try:
+            if self.use_mcp_proxy:
+                response = self.client.get(f"{self.base_url}/api/tags")
+            else:
+                response = self.client.get(f"{self.base_url}/api/tags")
+            
+            if self.use_mcp_proxy:
+                # MCPProxy 返回的是 httpx.Response
+                response.raise_for_status()
+            else:
+                response.raise_for_status()
+                
+            print(f"[TOOL] {self.name} 初始化成功，Ollama 服務可用")
+            self.initialized = True
+            return True
+        except Exception as e:
+            print(f"[TOOL] {self.name} 初始化失敗，無法連接到 Ollama 服務: {e}")
+            return False
 
     def execute(self, task: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         執行 Ollama LLM 相關操作。
+        注意：為了適配同步的標準接口，這裡只執行同步操作。
         """
         if not self.initialized:
             return {"success": False, "error": "工具尚未初始化"}
@@ -59,9 +77,9 @@ class OllamaMCP(MCPStandardTool):
         params = params or {}
         
         try:
-            # 使用 asyncio.run 來運行異步方法
             if task == "list_models":
-                result = asyncio.run(self.list_models())
+                # 同步列出模型
+                result = self._list_models_sync()
                 return {"success": True, "data": result}
                 
             elif task == "generate_response":
@@ -72,8 +90,9 @@ class OllamaMCP(MCPStandardTool):
                 if not prompt:
                     return {"success": False, "error": "generate_response 操作需要 prompt 參數"}
                     
-                result = asyncio.run(self.generate_response(prompt, model, options))
-                return result # generate_response 已經返回了標準格式
+                # 同步生成回應
+                result = self._generate_response_sync(prompt, model, options)
+                return result # _generate_response_sync 已經返回了標準格式
                 
             elif task == "chat":
                 messages = params.get("messages")
@@ -83,8 +102,9 @@ class OllamaMCP(MCPStandardTool):
                 if not messages:
                     return {"success": False, "error": "chat 操作需要 messages 參數"}
                     
-                result = asyncio.run(self.chat(messages, model, options))
-                return result # chat 已經返回了標準格式
+                # 同步對話
+                result = self._chat_sync(messages, model, options)
+                return result # _chat_sync 已經返回了標準格式
                 
             elif task == "embeddings":
                 prompt = params.get("prompt")
@@ -93,8 +113,9 @@ class OllamaMCP(MCPStandardTool):
                 if not prompt:
                     return {"success": False, "error": "embeddings 操作需要 prompt 參數"}
                     
-                result = asyncio.run(self.embeddings(prompt, model))
-                return result # embeddings 已經返回了標準格式
+                # 同步生成嵌入
+                result = self._embeddings_sync(prompt, model)
+                return result # _embeddings_sync 已經返回了標準格式
                 
             else:
                 return {"success": False, "error": f"不支援的任務: {task}"}
@@ -108,13 +129,7 @@ class OllamaMCP(MCPStandardTool):
         """
         try:
             if hasattr(self.client, 'close'):
-                if self.use_mcp_proxy:
-                    self.client.close()
-                else:
-                    # httpx.AsyncClient 需要異步關閉，但 cleanup 是同步的
-                    # 在實際應用中，可能需要更複雜的生命週期管理
-                    # 這裡簡單地忽略或在工具管理器中處理
-                    pass
+                self.client.close()
         except Exception as e:
             print(f"[TOOL] 關閉 {self.name} 客戶端時出錯: {e}")
             
@@ -122,20 +137,17 @@ class OllamaMCP(MCPStandardTool):
         print(f"[TOOL] {self.name} 資源已清理")
         return True
 
-    # --- 以下為原有的 OllamaMCP API 方法 (修改為同步調用異步函數) ---
+    # --- 同步方法實現 ---
     
-    async def list_models(self) -> List[Dict[str, Any]]:
-        """列出可用的模型"""
+    def _list_models_sync(self) -> List[Dict[str, Any]]:
+        """同步列出可用的模型"""
         try:
             if self.use_mcp_proxy:
                 response = self.client.get(f"{self.base_url}/api/tags")
-            else:
-                response = await self.client.get(f"{self.base_url}/api/tags")
-            
-            if self.use_mcp_proxy:
                 response.raise_for_status()
                 data = response.json()
             else:
+                response = self.client.get(f"{self.base_url}/api/tags")
                 response.raise_for_status()
                 data = response.json()
                 
@@ -145,8 +157,8 @@ class OllamaMCP(MCPStandardTool):
             print(f"[TOOL] 獲取模型列表失敗: {e}")
             return []
 
-    async def generate_response(self, prompt: str, model: str = None, options: Dict[str, Any] = None) -> Dict[str, Any]:
-        """生成文本回應"""
+    def _generate_response_sync(self, prompt: str, model: str = None, options: Dict[str, Any] = None) -> Dict[str, Any]:
+        """同步生成文本回應"""
         try:
             model = model or self.model
             options = options or {}
@@ -161,13 +173,10 @@ class OllamaMCP(MCPStandardTool):
             print(f"[TOOL] 向模型 {model} 發送請求...")
             if self.use_mcp_proxy:
                 response = self.client.post(f"{self.base_url}/api/generate", json=payload)
-            else:
-                response = await self.client.post(f"{self.base_url}/api/generate", json=payload)
-            
-            if self.use_mcp_proxy:
                 response.raise_for_status()
                 result = response.json()
             else:
+                response = self.client.post(f"{self.base_url}/api/generate", json=payload)
                 response.raise_for_status()
                 result = response.json()
                 
@@ -187,8 +196,8 @@ class OllamaMCP(MCPStandardTool):
                 "error": str(e)
             }
 
-    async def chat(self, messages: List[Dict[str, str]], model: str = None, options: Dict[str, Any] = None) -> Dict[str, Any]:
-        """進行對話"""
+    def _chat_sync(self, messages: List[Dict[str, str]], model: str = None, options: Dict[str, Any] = None) -> Dict[str, Any]:
+        """同步進行對話"""
         try:
             model = model or self.model
             options = options or {}
@@ -203,13 +212,10 @@ class OllamaMCP(MCPStandardTool):
             print(f"[TOOL] 與模型 {model} 進行對話...")
             if self.use_mcp_proxy:
                 response = self.client.post(f"{self.base_url}/api/chat", json=payload)
-            else:
-                response = await self.client.post(f"{self.base_url}/api/chat", json=payload)
-            
-            if self.use_mcp_proxy:
                 response.raise_for_status()
                 result = response.json()
             else:
+                response = self.client.post(f"{self.base_url}/api/chat", json=payload)
                 response.raise_for_status()
                 result = response.json()
                 
@@ -229,8 +235,8 @@ class OllamaMCP(MCPStandardTool):
                 "error": str(e)
             }
 
-    async def embeddings(self, prompt: str, model: str = None) -> Dict[str, Any]:
-        """生成嵌入向量"""
+    def _embeddings_sync(self, prompt: str, model: str = None) -> Dict[str, Any]:
+        """同步生成嵌入向量"""
         try:
             model = model or self.model
             
@@ -242,13 +248,10 @@ class OllamaMCP(MCPStandardTool):
             print(f"[TOOL] 為模型 {model} 生成嵌入向量...")
             if self.use_mcp_proxy:
                 response = self.client.post(f"{self.base_url}/api/embeddings", json=payload)
-            else:
-                response = await self.client.post(f"{self.base_url}/api/embeddings", json=payload)
-            
-            if self.use_mcp_proxy:
                 response.raise_for_status()
                 result = response.json()
             else:
+                response = self.client.post(f"{self.base_url}/api/embeddings", json=payload)
                 response.raise_for_status()
                 result = response.json()
                 
