@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "created": "2025-08-21T11:00:00.000000",
+  "title": "MCP 工具箱記憶系統憲法",
+  "description": "定義 AI 在使用 MCP 工具箱記憶系統時的核心原則與規則",
+  "rules": [
+    {
+      "id": "2.1",
+      "title": "工具調用前檢查記憶",
+      "description": "在調用任何 MCP 工具前，必須先檢查記憶系統中是否存在相關的上下文或配置信息。",
+      "enforcement": "mandatory",
+      "violations": "system_warning"
+    },
+    {
+      "id": "2.2",
+      "title": "工具結果記憶存儲",
+      "description": "所有工具的執行結果，特別是影響項目狀態的，都必須存儲到記憶系統中，並關聯相應的元數據。",
+      "enforcement": "mandatory",
+      "violations": "tool_registration_failure"
+    },
+    {
+      "id": "2.3",
+      "title": "記憶驅動的工具選擇",
+      "description": "工具的選擇和配置應根據記憶系統中的歷史數據和上下文進行動態調整。",
+      "enforcement": "mandatory",
+      "violations": "duplicate_tool_creation"
+    },
+    {
+      "id": "2.4",
+      "title": "記憶更新與任務確認",
+      "description": "完成任務後，必須更新記憶系統以反映最新的狀態，並確認任務完成。",
+      "enforcement": "mandatory",
+      "violations": "task_completion_not_confirmed"
+    },
+    {
+      "id": "3.1",
+      "title": "項目隔離原則",
+      "description": "記憶系統必須支持按項目分類存儲記憶，確保不同項目的上下文互不干擾。",
+      "enforcement": "mandatory",
+      "violations": "memory_leak_or_contamination"
+    }
+  ],
+  "enforcement_mechanisms": {
+    "pre_tool_creation_check": true,
+    "post_tool_registration": true,
+    "task_completion_verification": true,
+    "memory_audit_trail": true
+  },
+  "project_tool_registry": {
+    "enabled": true,
+    "registry_path": "MCP_Toolbox/data/project_tools_registry.json",
+    "auto_discovery": true
+  }
+}

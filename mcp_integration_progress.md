@@ -1,10 +1,10 @@
 # MCP 整合進度記錄 (更新版)
 
 ## 時間
-2025年8月20日
+2025年8月21日
 
 ## 進度摘要
-已完成對開發文件的恢復和核心模組的重構，初步實現了標準工具接口。記憶系統已更新並通過示範腳本驗證。已開始建立自動化測試框架。
+已完成對開發文件的恢復和核心模組的重構，初步實現了標準工具接口。記憶系統已更新並通過示範腳本驗證。已開始建立自動化測試框架。已恢復關於系統憲法的設定和項目啟動配置。
 
 ## 已完成項目
 
@@ -17,6 +17,7 @@
     - `MCP_Toolbox/docs/rfc_mcp_memory_system.md`
     - `MCP_Toolbox/docs/rfc_mcp_network_proxy.md`
     - `MCP_Toolbox/docs/rfc_mcp_service_discovery.md`
+    - `MCP_Toolbox/docs/PROJECT_STARTUP_AND_CONFIGURATION.md` (新增)
     - `docs/bmad_mcp_integration_architecture.md`
     - `docs/bmad_agent_development_guide.md`
     - `docs/bmad_mcp_plugin_user_guide.md`
@@ -55,6 +56,17 @@
     - `tests/test_integration/test_full_workflow.py`
     - `tests/test_toolbox/test_core_tools.py`
     - `run_integration_tests.py` (框架)
+
+### 5. 系統憲法與啟動配置恢復 (新增)
+- **行動**:
+    1.  **恢復記憶系統憲法**: 創建了 `MCP_Toolbox/config/memory_constitution.json`，定義了記憶系統的使用原則。
+    2.  **恢復工具箱配置**: 創建了 `MCP_Toolbox/config/toolbox_config.json`，包含工具箱的全局配置。
+    3.  **恢復項目啟動指南**: 創建了 `MCP_Toolbox/docs/PROJECT_STARTUP_AND_CONFIGURATION.md`，指導如何啟動和配置項目。
+    4.  **整理文件結構**: 將根目錄的 `docs/` 內容移動至 `MCP_Toolbox/docs/` 並清理空目錄。
+- **輸出文件**:
+    - `MCP_Toolbox/config/memory_constitution.json`
+    - `MCP_Toolbox/config/toolbox_config.json`
+    - `MCP_Toolbox/docs/PROJECT_STARTUP_AND_CONFIGURATION.md`
 
 ## 遇到的問題與解決方案
 

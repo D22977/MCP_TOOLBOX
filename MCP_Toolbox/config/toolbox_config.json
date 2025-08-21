@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "created": "2025-08-21T11:00:00.000000",
+  "last_updated": "2025-08-21T11:00:00.000000",
+  "project_name": "MCP_Toolbox",
+  "project_description": "一個用於支持基於 MCP 的應用程式開發的模組化工具平台",
+  "startup": {
+    "entry_point": "setup.py",
+    "required_python_version": ">=3.8",
+    "initialization_steps": [
+      "初始化工具箱管理器",
+      "註冊所有核心工具",
+      "建立記憶系統連接"
+    ]
+  },
+  "memory": {
+    "system": "MCPMemorySystem",
+    "db_path": "mcp_memory.db",
+    "default_importance": 5
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "format": "[%(levelname)s] %(name)s: %(message)s"
+  },
+  "network": {
+    "proxy": {
+      "enabled": true,
+      "class": "MCPProxy",
+      "default_timeout": 30
+    }
+  }
+}
