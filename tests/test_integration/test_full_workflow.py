@@ -6,17 +6,56 @@ BMAD API Service 與 MCP Toolbox 整合測試
 import sys
 import os
 import time
+import requests
+import json
 from pathlib import Path
 
-# 導入測試配置和工具
+# 嘗試從包中導入，如果失敗則添加路徑
 try:
+    # 假設此腳本作為模塊運行
     from tests import is_bmad_service_running, dispatch_bmad_agent, BMAD_API_BASE_URL
 except ImportError:
-    # 如果作為獨立腳本運行，嘗試相對導入
+    # 如果作為獨立腳本運行，手動添加路徑
     current_dir = Path(__file__).resolve().parent
-    project_root = current_dir.parent
+    project_root = current_dir.parent.parent
     sys.path.insert(0, str(project_root))
-    from tests import is_bmad_service_running, dispatch_bmad_agent, BMAD_API_BASE_URL
+    # 重新導入
+    try:
+        from tests import is_bmad_service_running, dispatch_bmad_agent, BMAD_API_BASE_URL
+    except ImportError:
+        # 如果還是失敗，定義本地函數
+        print("[WARNING] 無法從 tests 包導入，使用本地定義的函數。")
+        
+        BMAD_API_BASE_URL = "http://localhost:3000"
+
+        def is_bmad_service_running(url=f"{BMAD_API_BASE_URL}/status", timeout=5):
+            """
+            檢查 BMAD API Service 是否正在運行。
+            """
+            try:
+                response = requests.get(url, timeout=timeout)
+                return response.status_code == 200
+            except requests.exceptions.RequestException:
+                return False
+
+        def dispatch_bmad_agent(agent_name, task, use_llm=False, base_url=BMAD_API_BASE_URL):
+            """
+            向 BMAD API Service 發送 agent dispatch 請求。
+            """
+            url = f"{base_url}/agents/dispatch"
+            payload = {
+                "agentName": agent_name,
+                "task": task,
+                "useLLM": use_llm
+            }
+            
+            try:
+                response = requests.post(url, json=payload, timeout=30)
+                response.raise_for_status()
+                return response.json()
+            except requests.exceptions.RequestException as e:
+                print(f"[TEST] 調用 BMAD API 失敗: {e}")
+                return None
 
 def test_bmad_llm_integration():
     """

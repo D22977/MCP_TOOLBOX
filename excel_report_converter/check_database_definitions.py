@@ -31,11 +31,15 @@ def check_database_definitions():
         table_name = table['name']
         if any(keyword in table_name for keyword in ['template', 'conversion', 'variable', 'validation']):
             template_tables.append(table_name)
+            
             print(f"  ✅ {table_name}")
         else:
             print(f"  - {table_name}")
     
     print(f"\n🎯 範本相關表格數量: {len(template_tables)}")
+    
+
+
     
     # 檢查各表格的資料數量
     for table_name in template_tables:

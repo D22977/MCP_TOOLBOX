@@ -1,16 +1,3 @@
-# Qwen CLI Registry Configuration
-# 用於配置 Qwen CLI 的插件和代理
-
-executors:
-  python:
-    cmd: "node"
-    args: ["tools/run-python-safe.mjs", "${script}", "${args...}"]
-    env:
-      PY_TIMEOUT_MS: "15000"
-      PY_MAX_BYTES: "2097152"
-      PYTHONUTF8: "1"
-
-# 示例配置 - BMAD API Service
 agents:
   - id: bmad-api-service
     name: "BMAD API Service"
@@ -20,8 +7,3 @@ agents:
     runtime: "nodejs"
     port: 3000
     status_endpoint: "/status"
-
-# plugins:
-#   - name: bmad-mcp-plugin
-#     path: "./bmad-mcp-plugin"
-#     entry: "manage_service.js"

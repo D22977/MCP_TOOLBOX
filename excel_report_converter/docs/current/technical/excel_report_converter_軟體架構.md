@@ -68,7 +68,9 @@ excel_report_converter/
 ### 2. 範本引擎 (Template Engine)
 - **TemplateManager**: 管理和匹配範本
 - **FormatComparator**: 比較檔案格式差異
-- **DynamicInserter**: 動態插入和轉換資料
+- **DynamicInserter**: 動態插入和轉換資料。此組件為 `DataFiller` 的核心，負責處理動態資料的填入，其設計應包含兩種模式：
+  - **現有模式 (合併寫入)**: 將多筆來源資料合併為單一字串，寫入目標範本的單一儲存格 (如 A11)。(註：此為待修復的舊有邏輯)。
+  - **未來設計 (動態插行)**: 系統應能識別一對多的資料關係，在範本的指定位置**動態插入新的行**，並將每筆資料分別填入新行中的對應儲存格，以維持資料的結構完整性。
 
 ### 3. 資料庫層 (Database Layer)
 - **DatabaseManager**: 管理 SQLite 資料庫連接和操作
@@ -77,6 +79,17 @@ excel_report_converter/
 ### 4. MCP 整合
 - **excel_report_converter_mcp.py**: 主要 MCP 伺服器介面
 - **enhanced_mcp_excel_system.py**: 增強的 MCP Excel 處理系統
+
+## 核心轉換邏輯：營造轉監造(快照)
+
+> **使用者核心要求原文 (User's Core Requirement - Verbatim):**
+>
+> 1.  **快照要求**: 當前的要求是針對**快照 (snapshot)** 的要求，A10~J10 是單獨儲存格，且有 A10+(X) 行的需求。
+> 2.  **核心流程**: 核心內容是「營造轉監造報表」。當「營造(快照)」報表中含有 A10+(X) 行的內容需要轉換到「監造報表」時，其處理順序必須為：
+>     - **第一步**: 先獲取來源報表中 A10+(X) 的完整區塊資料。
+>     - **第二步**: 將這 X 行的資料，完整傳送到目標「監造報表」的 A10+(x) 對應位置。
+>     - **第三步**: 在上述區塊複製完成後，其他原本在 A11-(x) 的資料才能動態填入。
+
 
 ## 🔗 與 MCP_Toolbox 的整合
 
