@@ -1,12 +1,13 @@
 {
-  "name": "MCP 整合專案啟動腳本",
-  "version": "1.0.0",
-  "description": "整合 Cotext7 (工具箱檢查) 和 Load Memory 功能的專案啟動入口",
-  "main": "load_context_and_memory_enhanced.py",
+  "name": "MCP 整合專案",
+  "version": "2.0.0",
+  "description": "整合 Cotext7 (工具箱檢查)、Load Memory、AI 驅動的任務管理和 GIT 歷史整合",
+  "main": "project_progress_assistant.py",
   "scripts": {
     "start": "python load_context_and_memory_enhanced.py",
     "check-tools": "python -c \"from MCP_Toolbox.setup import register_all_tools; toolbox = register_all_tools(); print('Tools:', toolbox.list_tools())\"",
-    "list-memories": "python list_memories.py"
+    "list-memories": "python list_memories.py",
+    "progress-report": "python project_progress_assistant.py"
   },
   "dependencies": {
     "MCP_Toolbox": "file:MCP_Toolbox"
