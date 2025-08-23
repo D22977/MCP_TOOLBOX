@@ -12,6 +12,7 @@
   "dependencies": {
     "MCP_Toolbox": "file:MCP_Toolbox"
   },
+  "keywords": ["mcp", "ai", "agent", "toolbox", "tools"],
   "author": "MCP Toolbox Team",
   "license": "MIT"
 }
