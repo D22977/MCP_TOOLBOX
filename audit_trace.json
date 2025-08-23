@@ -1,7 +1,0 @@
-{"timestamp": "2025-08-22T10:00:00Z", "level": "INFO", "agent": "BMAD_PM", "task": "初始化項目", "message": "項目初始化完成"}
-{"timestamp": "2025-08-22T10:05:00Z", "level": "INFO", "agent": "BMAD_BA", "task": "需求收集", "message": "開始收集用戶需求"}
-{"timestamp": "2025-08-22T10:10:00Z", "level": "WARNING", "agent": "MCPMemorySystem", "task": "存儲記憶", "message": "存儲 'project/tasks/task_001' 時遇到衝突，已覆蓋"}
-{"timestamp": "2025-08-22T10:15:00Z", "level": "INFO", "agent": "BMAD_PM", "task": "任務分配", "message": "已將任務 'task_001' 分配給 DeveloperAgent"}
-{"timestamp": "2025-08-22T10:20:00Z", "level": "ERROR", "agent": "DeveloperAgent", "task": "執行任務 task_001", "message": "執行任務失敗: 未知的工具 'non_existent_tool'"}
-{"timestamp": "2025-08-22T10:25:00Z", "level": "INFO", "agent": "BMAD_PM", "task": "錯誤處理", "message": "已記錄 DeveloperAgent 的錯誤，並通知人工審核"}
-{"timestamp": "2025-08-22T10:30:00Z", "level": "INFO", "agent": "Human", "task": "人工審核", "message": "人工審核完成，確認任務 'task_001' 需要修正"}
