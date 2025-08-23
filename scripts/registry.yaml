@@ -1,0 +1,86 @@
+# Agent Registry 配置文件 (初版)
+
+# 此文件定義了系統中可用的 Agent 及其配置。
+# 格式靈感來自於 timovv/copilot-conductor 和您之前的討論。
+
+agents:
+  - name: "BMAD_PM"
+    description: "產品經理 Agent，負責高級規劃和任務生成。"
+    type: "bmad_api"
+    # BMAD API 的具體配置
+    config:
+      endpoint: "/agents/dispatch"
+      default_use_llm: true
+    # 可用的插件/工具 (對應到 MCP Toolbox 的工具)
+    plugins:
+      - "mcp_memory_system"
+      - "template_engine"
+    # 治理規則
+    governance:
+      audit: true
+      fallback: "human_review_on_error" # 出錯時的降級策略
+
+  - name: "BMAD_BA"
+    description: "業務分析師 Agent，負責需求分析和文檔生成。"
+    type: "bmad_api"
+    config:
+      endpoint: "/agents/dispatch"
+      default_use_llm: true
+    plugins:
+      - "mcp_memory_system"
+    governance:
+      audit: true
+      fallback: "log_error"
+
+  - name: "DeveloperAgent"
+    description: "開發者 Agent，負責程式碼實現和單元測試。"
+    type: "bmad_api"
+    config:
+      endpoint: "/agents/dispatch"
+      default_use_llm: false # 可以配置為不使用 LLM
+    plugins:
+      - "database_manager"
+      - "excel_processor"
+    governance:
+      audit: true
+      fallback: "log_error"
+
+# 插件/工具註冊表 (可以與 MCP_Toolbox/data/project_tools_registry.json 同步或引用)
+plugins:
+  - name: "mcp_memory_system"
+    description: "MCP 記憶系統，用於存儲和檢索上下文。"
+    type: "mcp_tool"
+    # MCP 工具的具體配置
+    config:
+      tool_id: "mcp_memory_system"
+      
+  - name: "template_engine"
+    description: "模板引擎，用於生成文檔。"
+    type: "mcp_tool"
+    config:
+      tool_id: "template_engine"
+      
+  - name: "database_manager"
+    description: "資料庫管理器。"
+    type: "mcp_tool"
+    config:
+      tool_id: "database_manager"
+      
+  - name: "excel_processor"
+    description: "Excel 處理器。"
+    type: "mcp_tool"
+    config:
+      tool_id: "excel_processor"
+
+# 治理規範 (可以擴展為 governance.md)
+governance:
+  default_audit: true # 默認啟用審計
+  default_fallback: "log_error" # 默認降級策略
+  rules:
+    - name: "human_review_on_error"
+      description: "當 Agent 執行出錯時，記錄錯誤並通知人工審核。"
+      action: "log_and_notify_human"
+      
+    - name: "log_error"
+      description: "僅記錄錯誤。"
+      action: "log"
