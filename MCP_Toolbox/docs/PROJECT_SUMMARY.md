@@ -60,10 +60,12 @@
 
 ## 4. 與 Qwen CLI / Gemini CLI 的協作
 
+### 4. 與 Qwen CLI / Gemini CLI 的協作
+
 *   **作為 MCP 服務發現者**: Qwen CLI / Gemini CLI 可以配置為連接到未來開發的 MCP Toolbox `Tool Search API`，以此發現包括 `bmad-api-service` 在內的所有可用工具。
 *   **作為任務協調者**: 用戶可以告訴 Qwen CLI / Gemini CLI "用 BMAD 的 PM Agent 生成一份 PRD"。CLI 可以通過 MCP Tool Discovery 找到 BMAD 服務的地址和端點，然後直接向 `http://localhost:3000/agents/dispatch` 發送 HTTP 請求。
 *   **作為智能前端**: Qwen CLI / Gemini CLI 負責高級的自然語言理解和用戶交互，而 BMAD + MCP Toolbox 則負責結構化、可程式化的 Agent 執行和強大的工具調用。
-
+*   **作為本地 CLI 工具**: 本地的 `mcp-cli.py` 提供了直接與 MCP Toolbox 和 BMAD API Service 交互的命令行界面，方便開發和調試。它可以查詢狀態、管理任務，是整合生態系統的重要組成部分。
 ## 5. 專案狀態與後續步驟
 
 *   **當前狀態**:

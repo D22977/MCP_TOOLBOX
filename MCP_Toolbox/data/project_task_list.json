@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-08-23T15:00:00.000000",
+  "tasks": [
+    {
+      "id": "task_001",
+      "title": "分析專案需求與架構",
+      "description": "深入理解 MCP 工具箱專案需求，分析現有架構",
+      "status": "completed",
+      "assignee": "system",
+      "created_at": "2025-08-20T09:00:00",
+      "completed_at": "2025-08-20T17:00:00",
+      "story_points": 5
+    },
+    {
+      "id": "task_002",
+      "title": "設計 Project Initializer 模組",
+      "description": "設計用於程式化執行 PROJECT_STARTUP_PROTOCOL.md 的模組",
+      "status": "in_progress",
+      "assignee": "Developer_Agent",
+      "created_at": "2025-08-21T09:00:00",
+      "story_points": 8
+    },
+    {
+      "id": "task_003",
+      "title": "開發 Tool Search API 服務",
+      "description": "基於 FastAPI 開發工具發現與調用的 HTTP API 服務",
+      "status": "todo",
+      "assignee": "Backend_Agent",
+      "created_at": "2025-08-21T09:00:00",
+      "story_points": 13
+    },
+    {
+      "id": "task_004",
+      "title": "整合記憶系統審計功能",
+      "description": "修改 MCPStandardTool，使其 log_action 方法能將日誌寫入 MCPMemorySystem",
+      "status": "todo",
+      "assignee": "System_Agent",
+      "created_at": "2025-08-21T09:00:00",
+      "story_points": 5
+    },
+    {
+      "id": "task_005",
+      "title": "實現任務管理與狀態追蹤機制",
+      "description": "創建基於 MCPMemorySystem 的 TaskManager 模組",
+      "status": "todo",
+      "assignee": "DevOps_Agent",
+      "created_at": "2025-08-21T09:00:00",
+      "story_points": 8
+    }
+  ]
+}

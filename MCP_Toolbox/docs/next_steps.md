@@ -43,3 +43,11 @@ Ensure the BMAD API Service is running correctly and can be interacted with:
 - Run a test dispatch (if configured): Use the `bmad-mcp-plugin` test command or a direct curl request.
 
 Completing these steps will confirm the stability of the environment and allow for smooth continuation of the integration work.
+
+### 7. 完善 MCP CLI 功能
+
+*   **操作**: 
+    *   擴充 `mcp-cli.py` 的功能，增加調用已註冊工具的命令 (例如 `mcp-cli.py call-tool <tool_id> --params ...`)。
+    *   在 `mcp-cli.py` 中增加與 Qwen CLI / Gemini CLI 交互的命令或腳本，實現從本地 CLI 到 AI CLI 的橋接。
+    *   為 `mcp-cli.py` 添加更豐富的輸出格式 (如 JSON, YAML)。
+*   **預期**: 擁有一個功能完整的本地命令行工具，可以作為與 MCP 生態系統交互的主要入口之一。
