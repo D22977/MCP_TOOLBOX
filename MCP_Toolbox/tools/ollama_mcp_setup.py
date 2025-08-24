@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Ollama MCP 子模組設置腳本 (標準工具實現)
-幫助用戶安裝和配置 Ollama 服務
+幫助用戶安裝和配置 Ollama 服務。
+此版本已轉換為標準的 MCP 工具，並保留了 CLI 功能。
 """
 
 import os
@@ -46,6 +47,7 @@ class OllamaMCPSetup(MCPStandardTool):
         參數:
             task (str): 要執行的任務 (此工具忽略此參數)。
             params (dict, optional): 執行參數。
+                - 'action' (str): 執行動作 ('install', 'start', 'pull_default_model', 'full_setup')。默認為 'full_setup'。
                 
         返回:
             dict: 包含操作結果的字典。
@@ -54,50 +56,133 @@ class OllamaMCPSetup(MCPStandardTool):
             return {"success": False, "error": "工具尚未初始化"}
             
         try:
-            print("[TOOL] 🔧 Ollama MCP 子模組設置助手")
-            print("[TOOL] ========================================")
+            # 從參數獲取動作，默認為 'full_setup'
+            action = (params or {}).get('action', 'full_setup')
             
-            # 1. 檢查是否已安裝 Ollama
-            if self._check_ollama_installed():
-                print("\n[TOOL] ✅ Ollama 已正確安裝!")
+            print(f"[TOOL] === Ollama MCP 子模組設置 ({action}) ===")
+            
+            if action == 'install':
+                return self._install_ollama()
+            elif action == 'start':
+                return self._start_ollama_service()
+            elif action == 'pull_default_model':
+                return self._pull_default_model()
+            elif action == 'full_setup':
+                return self._full_setup()
             else:
-                print("\n[TOOL] 📥 正在安裝 Ollama...")
-                system = platform.system().lower()
-                
-                if system == "windows":
-                    self._install_ollama_windows()
-                    return {"success": True, "message": "請完成手動安裝後重新運行此工具"}
-                elif system == "darwin":  # macOS
-                    if not self._install_ollama_macos():
-                        return {"success": False, "error": "Ollama 安裝失敗"}
-                elif system == "linux":
-                    if not self._install_ollama_linux():
-                        return {"success": False, "error": "Ollama 安裝失敗"}
-                else:
-                    return {"success": False, "error": f"不支持的操作系統: {system}"}
-                
-                # 重新檢查安裝
-                if not self._check_ollama_installed():
-                    return {"success": False, "error": "Ollama 安裝失敗，請手動安裝後重試"}
-            
-            # 2. 啟動 Ollama 服務
-            print("\n[TOOL] 🚀 啟動 Ollama 服務...")
-            if not self._start_ollama_service():
-                return {"success": False, "error": "Ollama 服務啟動失敗"}
-            
-            # 3. 拉取默認模型
-            print("\n[TOOL] 📥 拉取默認模型...")
-            if not self._pull_default_model():
-                return {"success": False, "error": "模型拉取失敗"}
-            
-            # 4. 完成設置
-            print("\n[TOOL] 🎉 Ollama MCP 子模組設置完成!")
-            return {"success": True, "message": "Ollama MCP 子模組設置完成!"}
+                return {"success": False, "error": f"不支援的動作: {action}"}
                 
         except Exception as e:
             error_msg = f"設置 Ollama MCP 子模組時發生錯誤: {e}"
             print(f"[TOOL] {error_msg}")
             return {"success": False, "error": error_msg}
+
+    def _install_ollama(self):
+        """安裝 Ollama"""
+        print("[TOOL] 🔧 檢查是否已安裝 Ollama...")
+        if self._check_ollama_installed():
+            return {"success": True, "message": "✅ Ollama 已正確安裝"}
+        
+        print("[TOOL] 📥 正在安裝 Ollama...")
+        system = platform.system().lower()
+        
+        if system == "windows":
+            self._install_ollama_windows()
+            return {"success": True, "message": "💡 請完成手動安裝後重新運行此腳本"}
+        elif system == "darwin":  # macOS
+            if not self._install_ollama_macos():
+                return {"success": False, "error": "Ollama 安裝失敗"}
+        elif system == "linux":
+            if not self._install_ollama_linux():
+                return {"success": False, "error": "Ollama 安裝失敗"}
+        else:
+            return {"success": False, "error": f"不支援的操作系統: {system}"}
+        
+        # 重新檢查安裝
+        if not self._check_ollama_installed():
+            return {"success": False, "error": "Ollama 安裝失敗，請手動安裝後重試"}
+        
+        return {"success": True, "message": "✅ Ollama 安裝成功"}
+
+    def _start_ollama_service(self):
+        """啟動 Ollama 服務"""
+        print("[TOOL] 🚀 啟動 Ollama 服務...")
+        try:
+            # 在後台啟動 Ollama 服務
+            subprocess.Popen(["ollama", "serve"], 
+                            stdout=subprocess.DEVNULL, 
+                            stderr=subprocess.DEVNULL)
+            print("[TOOL] ✅ Ollama 服務啟動命令已發送")
+            
+            # 等待服務啟動
+            print("[TOOL] ⏳ 等待服務啟動 (最多30秒)...")
+            time.sleep(5)
+            
+            # 檢查服務是否運行
+            for i in range(5):
+                try:
+                    result = subprocess.run(["ollama", "list"], 
+                                          capture_output=True, text=True, timeout=5)
+                    if result.returncode == 0:
+                        print("[TOOL] ✅ Ollama 服務已啟動並運行")
+                        return {"success": True, "message": "✅ Ollama 服務已啟動並運行"}
+                except:
+                    pass
+                time.sleep(2)
+            
+            print("[TOOL] ⚠️ Ollama 服務可能仍在啟動中，請稍後再試")
+            return {"success": True, "message": "⚠️ Ollama 服務可能仍在啟動中，請稍後再試"}
+        except Exception as e:
+            error_msg = f"啟動 Ollama 服務時發生錯誤: {e}"
+            print(f"[TOOL] {error_msg}")
+            return {"success": False, "error": error_msg}
+
+    def _pull_default_model(self):
+        """拉取默認模型"""
+        model = os.getenv("OLLAMA_MODEL", "llama3")
+        print(f"[TOOL] 📥 拉取默認模型: {model}")
+        
+        try:
+            print(f"[TOOL] ⏳ 正在拉取 {model} 模型，這可能需要一些時間...")
+            result = subprocess.run(["ollama", "pull", model], 
+                                  capture_output=True, text=True, timeout=300)
+            if result.returncode == 0:
+                print(f"[TOOL] ✅ {model} 模型拉取成功!")
+                return {"success": True, "message": f"✅ {model} 模型拉取成功!"}
+            else:
+                error_msg = f"模型拉取失敗: {result.stderr}"
+                print(f"[TOOL] {error_msg}")
+                return {"success": False, "error": error_msg}
+        except subprocess.TimeoutExpired:
+            print("[TOOL] ⚠️ 模型拉取超時，但可能仍在後台進行")
+            return {"success": True, "message": "⚠️ 模型拉取超時，但可能仍在後台進行"}
+        except Exception as e:
+            error_msg = f"模型拉取過程中發生錯誤: {e}"
+            print(f"[TOOL] {error_msg}")
+            return {"success": False, "error": error_msg}
+
+    def _full_setup(self):
+        """執行完整設置流程"""
+        # 1. 安裝 Ollama
+        install_result = self._install_ollama()
+        if not install_result["success"]:
+            return install_result
+        
+        # 2. 啟動 Ollama 服務
+        start_result = self._start_ollama_service()
+        if not start_result["success"]:
+            return start_result
+        
+        # 3. 拉取默認模型
+        pull_result = self._pull_default_model()
+        if not pull_result["success"]:
+            return pull_result
+        
+        # 4. 完成設置
+        return {
+            "success": True,
+            "message": "🎉 Ollama MCP 子模組設置完成!"
+        }
 
     def _check_ollama_installed(self):
         """檢查是否已安裝 Ollama"""
@@ -121,7 +206,7 @@ class OllamaMCPSetup(MCPStandardTool):
         print("[TOOL]    1. 訪問 https://ollama.com/download/OllamaSetup.exe")
         print("[TOOL]    2. 下載安裝程序")
         print("[TOOL]    3. 運行安裝程序並按照提示完成安裝")
-        print("[TOOL]    4. 重新啟動終端後再次運行此工具")
+        print("[TOOL]    4. 重新啟動終端後再次運行此腳本")
 
     def _install_ollama_macos(self):
         """在 macOS 上安裝 Ollama"""
@@ -138,7 +223,8 @@ class OllamaMCPSetup(MCPStandardTool):
                 print("[TOOL] ✅ Ollama 安裝成功!")
                 return True
             else:
-                print(f"[TOOL] ❌ Homebrew 安裝失敗: {result.stderr}")
+                error_msg = f"Homebrew 安裝失敗: {result.stderr}"
+                print(f"[TOOL] {error_msg}")
                 return False
         except (subprocess.CalledProcessError, FileNotFoundError):
             print("[TOOL] 💡 未檢測到 Homebrew，請手動安裝 Ollama:")
@@ -155,71 +241,19 @@ class OllamaMCPSetup(MCPStandardTool):
         try:
             # 使用 curl 下載並運行安裝腳本
             result = subprocess.run(
-                "curl -fsSL https://ollama.com/install.sh | sh",
+                ["curl", "-fsSL", "https://ollama.com/install.sh", "|", "sh"],
                 capture_output=True, text=True, shell=True
             )
             if result.returncode == 0:
                 print("[TOOL] ✅ Ollama 安裝成功!")
                 return True
             else:
-                print(f"[TOOL] ❌ 安裝腳本執行失敗: {result.stderr}")
+                error_msg = f"安裝腳本執行失敗: {result.stderr}"
+                print(f"[TOOL] {error_msg}")
                 return False
         except Exception as e:
-            print(f"[TOOL] ❌ 安裝過程中發生錯誤: {e}")
-            return False
-
-    def _start_ollama_service(self):
-        """啟動 Ollama 服務"""
-        print("[TOOL] 🚀 啟動 Ollama 服務...")
-        try:
-            # 在後台啟動 Ollama 服務
-            subprocess.Popen(["ollama", "serve"], 
-                            stdout=subprocess.DEVNULL, 
-                            stderr=subprocess.DEVNULL)
-            print("[TOOL] ✅ Ollama 服務啟動命令已發送")
-            
-            # 等待服務啟動
-            print("[TOOL] ⏳ 等待服務啟動 (最多30秒)...")
-            time.sleep(5)
-            
-            # 檢查服務是否運行
-            for i in range(5):
-                try:
-                    result = subprocess.run(["ollama", "list"], 
-                                          capture_output=True, text=True, timeout=5)
-                    if result.returncode == 0:
-                        print("[TOOL] ✅ Ollama 服務已啟動並運行")
-                        return True
-                except:
-                    pass
-                time.sleep(2)
-            
-            print("[TOOL] ⚠️ Ollama 服務可能仍在啟動中，請稍後再試")
-            return True
-        except Exception as e:
-            print(f"[TOOL] ❌ 啟動 Ollama 服務時發生錯誤: {e}")
-            return False
-
-    def _pull_default_model(self):
-        """拉取默認模型"""
-        model = os.getenv("OLLAMA_MODEL", "llama3")
-        print(f"[TOOL] 📥 拉取默認模型: {model}")
-        
-        try:
-            print(f"[TOOL] ⏳ 正在拉取 {model} 模型，這可能需要一些時間...")
-            result = subprocess.run(["ollama", "pull", model], 
-                                  capture_output=True, text=True, timeout=300)
-            if result.returncode == 0:
-                print(f"[TOOL] ✅ {model} 模型拉取成功!")
-                return True
-            else:
-                print(f"[TOOL] ❌ 模型拉取失敗: {result.stderr}")
-                return False
-        except subprocess.TimeoutExpired:
-            print("[TOOL] ⚠️ 模型拉取超時，但可能仍在後台進行")
-            return True
-        except Exception as e:
-            print(f"[TOOL] ❌ 模型拉取過程中發生錯誤: {e}")
+            error_msg = f"安裝過程中發生錯誤: {e}"
+            print(f"[TOOL] {error_msg}")
             return False
 
     def cleanup(self) -> bool:

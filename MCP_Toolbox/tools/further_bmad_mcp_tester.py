@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 進一步測試 BMAD-MCP 整合 (不含 LLM) (標準工具實現)
+
+此腳本已轉換為標準的 MCP 工具，用於進一步測試 BMAD-MCP 整合 (不含 LLM)。
 """
 
 import sys
@@ -10,13 +12,13 @@ import time
 from pathlib import Path
 
 # 添加 MCP_Toolbox 到 Python 路徑
-mcp_toolbox_path = Path(__file__).resolve().parent / "MCP_Toolbox"
+mcp_toolbox_path = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(mcp_toolbox_path))
 
 from core.mcp_standard_tool import MCPStandardTool
-from setup import register_all_tools
 from tools.mcp_memory_system import MCPMemorySystem
 from systems.task_manager import TaskManager
+from setup import register_all_tools
 
 class FurtherBMADMCPTester(MCPStandardTool):
     """Further BMAD-MCP Tester，實現 MCP 標準工具接口"""

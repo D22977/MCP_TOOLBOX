@@ -2,6 +2,7 @@
 """
 MCP 整合測試框架初始化腳本 (標準工具實現)
 啟動必要的服務並執行測試。
+此版本已轉換為標準的 MCP 工具，並保留了 CLI 功能。
 """
 
 import os
@@ -16,11 +17,14 @@ mcp_toolbox_path = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(mcp_toolbox_path))
 
 from core.mcp_standard_tool import MCPStandardTool
+from setup import register_all_tools
+from tools.mcp_memory_system import MCPMemorySystem
+from systems.task_manager import TaskManager
 
 class MCPIntegrationTestRunner(MCPStandardTool):
     """MCP Integration Test Runner，實現 MCP 標準工具接口"""
 
-    def __init__(self, name: str = "MCP Integration Test Runner", description: str = "運行 MCP 整合測試套件", config: dict = None):
+    def __init__(self, name: str = "MCP Integration Test Runner", description: str = "啟動必要的服務並執行測試", config: dict = None):
         """
         初始化工具。
         """
@@ -103,9 +107,11 @@ class MCPIntegrationTestRunner(MCPStandardTool):
                 return None
 
             # 使用 Popen 在後台啟動服務
+            # 注意：這會啟動一個子進程，腳本結束後它可能還在運行
+            # 在生產環境中，建議使用更健壯的進程管理工具
             process = subprocess.Popen(
                 ["node", "server.js"],
-                cwd=bmad_dir,
+                cwd=str(bmad_dir),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True
@@ -148,10 +154,10 @@ class MCPIntegrationTestRunner(MCPStandardTool):
         """運行單元測試套件"""
         print("\n[TOOL] 開始運行單元測試套件...")
         try:
-            # 這是一個示意性實現，實際情況會更複雜
-            # 例如，可以導入並運行特定的測試模組
-            print("[TOOL] 單元測試運行完成 (示意性)")
-            return True
+            # 執行單元測試
+            from tests.test_toolbox.test_core_tools import run_all_unit_tests
+            success = run_all_unit_tests()
+            return success
         except Exception as e:
             print(f"[TOOL] 運行單元測試失敗: {e}")
             import traceback
@@ -162,10 +168,11 @@ class MCPIntegrationTestRunner(MCPStandardTool):
         """運行整合測試套件"""
         print("\n[TOOL] 開始運行整合測試套件...")
         try:
-            # 這是一個示意性實現，實際情況會更複雜
-            # 例如，可以導入並運行特定的整合測試模組
-            print("[TOOL] 整合測試運行完成 (示意性)")
-            return True
+            # 執行整合測試
+            from tests.test_integration.test_full_workflow import test_bmad_llm_integration, test_bmad_memory_integration
+            success1 = test_bmad_llm_integration()
+            success2 = test_bmad_memory_integration()
+            return success1 and success2
         except Exception as e:
             print(f"[TOOL] 運行整合測試失敗: {e}")
             import traceback
