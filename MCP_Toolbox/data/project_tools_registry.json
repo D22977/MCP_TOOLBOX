@@ -63,6 +63,24 @@
       "runtime": "python",
       "category": "llm",
       "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_7",
+      "name": "LLM 健康檢查",
+      "description": "驗證配置的 LLM 服務 (Ollama, Gemini) 是否可用",
+      "path": "MCP_Toolbox/tools/llm_health_check.py",
+      "runtime": "python",
+      "category": "diagnostic",
+      "project": "MCP_Toolbox"
+    },
+    {
+      "id": "tool_8",
+      "name": "BMAD Service Manager",
+      "description": "管理 BMAD API Service 的生命週期",
+      "path": "MCP_Toolbox/tools/bmad_service_manager.py",
+      "runtime": "python",
+      "category": "service_management",
+      "project": "MCP_Toolbox"
     }
   ]
 }

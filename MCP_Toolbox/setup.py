@@ -20,6 +20,7 @@ from tools.database_manager import database_manager
 from tools.mcp_memory_system import mcp_memory_system
 from tools.template_engine import template_engine
 from tools.ollama_mcp import ollama_mcp
+from tools.bmad_service_manager import bmad_service_manager
 
 def register_all_tools():
     """註冊所有工具"""
@@ -31,6 +32,7 @@ def register_all_tools():
     toolbox_manager.register_tool("mcp_memory_system", mcp_memory_system)
     toolbox_manager.register_tool("template_engine", template_engine)
     toolbox_manager.register_tool("ollama_mcp", ollama_mcp)
+    toolbox_manager.register_tool("bmad_service_manager", bmad_service_manager)
     
     # 注意：舊的 memory_system 已被 mcp_memory_system 取代
     # 如果需要，可以額外註冊舊的實例以保持兼容性，但建議遷移到新的
@@ -40,4 +42,7 @@ def register_all_tools():
     return toolbox_manager
 
 if __name__ == "__main__":
+    # 當直接運行此腳本時，執行註冊流程
+    # 這符合 PROJECT_STARTUP_PROTOCOL.md 中的規定
     register_all_tools()
+    print("[SETUP] 工具箱初始化完成。")

@@ -74,6 +74,7 @@
     *   BMAD API Service 與 MCP Toolbox 的整合機制已打通 (透過 `llm_query_executor.py` 腳本)。
     *   BMAD API Service 已註冊為 MCP 工具。
     *   BMAD MCP Plugin 已開發完畢，可用於管理 BMAD 服務。
+    *   MCP Toolbox 現在包含一個用於管理 BMAD API Service 生命週期的標準工具 (`BMADServiceManager`)。
     *   所有組件均配有詳盡的 RFC、架構文件、C4 和 UML 圖表。
 
 *   **後續步驟建議**:
@@ -81,7 +82,7 @@
     2.  **豐富 BMAD Agent 邏輯**: 完善 `src/agents/` 目錄下的 Agent 實現，使其能執行更具體的任務，而不只是返回模擬結果。
     3.  **深化記憶整合**: 在 BMAD API Service 中集成 MCP Toolbox 的 `MCPMemorySystem`，實現 Agent 執行歷史的持久化和狀態恢復。
     4.  **開發 Tool Search API 服務**: 開發一個基於 `project_tools_registry.json` 的 HTTP API 服務，用於工具的搜尋和調用。
-    5.  **擴展工具生態**: 開發更多有用的工具並註冊到 `project_tools_registry.json`。
+    5.  **擴展工具生態**: 開發更多有用的工具並註冊到 `project_tools_registry.json`。例如，可以開發一個用於管理其他外部服務的通用服務管理工具。
     6.  **完善 Qwen CLI / Gemini CLI 整合**: 開發 Qwen CLI / Gemini CLI 與 BMAD API Service 的交互腳本或插件。
     7.  **持續優化與監控**: 對整個生態系統進行性能監控和優化。
 

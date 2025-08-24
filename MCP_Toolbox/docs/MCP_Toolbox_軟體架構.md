@@ -23,7 +23,8 @@ MCP_Toolbox/
 │   ├── excel_processor.py   # Excel 處理工具
 │   ├── mcp_memory_system.py # 記憶系統工具 (持久化)
 │   ├── template_engine.py   # 模板引擎工具
-│   └── ollama_mcp.py        # Ollama LLM 集成工具
+│   ├── ollama_mcp.py        # Ollama LLM 集成工具
+│   └── bmad_service_manager.py # BMAD API Service 管理工具
 ├── services/             # 系統服務 (如 Tool Search API)
 │   └── tool_search_api/     # 工具搜尋與調用服務
 ├── systems/              # 高階系統整合模組 (未來擴展)
@@ -58,6 +59,7 @@ MCP_Toolbox/
 *   **`tools/mcp_memory_system.py`**: 提供強大的記憶儲存和檢索功能，支援持久化、元數據、重要性標記和語義搜尋。
 *   **`tools/template_engine.py`**: 提供基本的文檔模板載入、應用和保存功能。
 *   **`tools/ollama_mcp.py`**: 提供與 Ollama LLM 服務的集成接口，包括文本生成、對話和嵌入向量功能。
+*   **`tools/bmad_service_manager.py`**: 提供對 BMAD API Service 的生命週期管理，包括啟動、停止和狀態檢查。
 
 ### 2.3 系統服務 (`services/`)
 
@@ -72,7 +74,7 @@ MCP_Toolbox/
 ### 2.5 工具註冊與初始化 (`setup.py`)
 
 *   **`setup.py`**: 負責將 `tools/` 目錄下的所有工具註冊到 `core/` 的 `MCPToolboxManager` 中。
-    *   `register_all_tools()`: 依次導入並註冊 `excel_processor`, `database_manager`, `mcp_memory_system`, `template_engine`, `ollama_mcp`。
+    *   `register_all_tools()`: 依次導入並註冊 `excel_processor`, `database_manager`, `mcp_memory_system`, `template_engine`, `ollama_mcp`, `bmad_service_manager`。
 
 ### 2.6 使用示例 (`examples/`)
 
