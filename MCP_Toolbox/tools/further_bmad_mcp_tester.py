@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 # 添加 MCP_Toolbox 到 Python 路徑
-mcp_toolbox_path = Path(__file__).resolve().parent.parent
+mcp_toolbox_path = Path(__file__).resolve().parent / "MCP_Toolbox"
 sys.path.insert(0, str(mcp_toolbox_path))
 
 from core.mcp_standard_tool import MCPStandardTool
@@ -61,7 +61,7 @@ class FurtherBMADMCPTester(MCPStandardTool):
             # 1. 檢查 BMAD API Service 狀態
             if not self._check_bmad_service_status():
                 return {"success": False, "error": "無法繼續測試，請確保 BMAD API Service 正在運行"}
-            
+
             # 等待服務穩定
             print("[TOOL] 等待服務穩定...")
             time.sleep(2)
