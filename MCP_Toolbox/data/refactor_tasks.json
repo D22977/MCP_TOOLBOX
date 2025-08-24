@@ -1,0 +1,94 @@
+{
+  "refactor_task_001": {
+    "task_id": "refactor_task_001",
+    "description": "重構 MCPMemorySystem 模組以消除循環導入",
+    "assigned_agent": "System_Architect",
+    "status": "pending",
+    "story_points": 13,
+    "priority": "high",
+    "metadata": {
+      "epic": "Module Refactoring",
+      "subtasks": [
+        "拆分 memory_core.py",
+        "創建 memory_interface.py",
+        "創建 memory_logger.py",
+        "更新 mcp_memory_system.py",
+        "更新依賴模組"
+      ]
+    },
+    "created_at": "2025-08-23T20:21:33.904223",
+    "updated_at": "2025-08-23T20:21:33.904258"
+  },
+  "refactor_task_002": {
+    "task_id": "refactor_task_002",
+    "description": "標準化 AgentHost 初始化參數",
+    "assigned_agent": "System_Architect",
+    "status": "pending",
+    "story_points": 8,
+    "priority": "high",
+    "metadata": {
+      "epic": "Module Refactoring",
+      "subtasks": [
+        "定義 AgentHostConfig 資料類別",
+        "更新 AgentHost.__init__ 方法",
+        "更新 llm_query_executor.py"
+      ]
+    },
+    "created_at": "2025-08-23T20:21:33.904864",
+    "updated_at": "2025-08-23T20:21:33.904870"
+  },
+  "refactor_task_003": {
+    "task_id": "refactor_task_003",
+    "description": "統一 OllamaMCP 模型處理邏輯",
+    "assigned_agent": "System_Architect",
+    "status": "pending",
+    "story_points": 5,
+    "priority": "medium",
+    "metadata": {
+      "epic": "Module Refactoring",
+      "subtasks": [
+        "創建 OllamaModelInfo 資料類別",
+        "實現 extract_model_tag 函數",
+        "更新 OllamaMCP 工具"
+      ]
+    },
+    "created_at": "2025-08-23T20:21:33.905483",
+    "updated_at": "2025-08-23T20:21:33.905488"
+  },
+  "refactor_task_004": {
+    "task_id": "refactor_task_004",
+    "description": "建立 dependency_check.py 模組",
+    "assigned_agent": "System_Architect",
+    "status": "pending",
+    "story_points": 3,
+    "priority": "medium",
+    "metadata": {
+      "epic": "Module Refactoring",
+      "subtasks": [
+        "實現環境變數檢查",
+        "實現外部服務檢查",
+        "集成到 auto_integrate_and_test.py"
+      ]
+    },
+    "created_at": "2025-08-23T20:21:33.906028",
+    "updated_at": "2025-08-23T20:21:33.906032"
+  },
+  "refactor_task_005": {
+    "task_id": "refactor_task_005",
+    "description": "改進 auto_integrate_and_test.py 腳本的狀態判斷邏輯",
+    "assigned_agent": "System_Architect",
+    "status": "pending",
+    "story_points": 5,
+    "priority": "medium",
+    "metadata": {
+      "epic": "Module Refactoring",
+      "subtasks": [
+        "為每個步驟設置 step_passed 變數",
+        "在結尾加入總結判斷",
+        "加入 --verbose 和 --dry-run 模式"
+      ]
+    },
+    "created_at": "2025-08-23T20:21:33.906572",
+    "updated_at": "2025-08-23T20:21:33.906577"
+  }
+}

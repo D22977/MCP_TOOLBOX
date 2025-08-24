@@ -1,0 +1,329 @@
+BMAN 自主除錯與受控切換方案
+你已經安裝好 bman。下面是一個可落地的、宣告式＋批准握手的完整方案：用一份 BMAM.md 驅動 Qwen 啟動 BMAN 自我診斷/除錯，並在每次模式切換前經你批准；同時提供適配器、治理策略、腳本與測試矩陣，保證穩定且可審計。
+
+1. 目標與範圍
+- 核心目標: 以一份 .md 啟動 BMAN 模式，完成自我診斷、自我修復建議與受控切換，且所有敏感行為必須先取得你的批准。
+- 範圍邊界: 不假設 BMAN 具體 API；提供可替換的介面層（Adapter），方便映射到你現有的 bman 模組。
+- 運行環境: Windows + PowerShell；Node API（bmad-api-service, 3000）＋ Python（.venv, MCP_Toolbox）。
+
+2. 宣告式 BMAM.md（可直接使用）
+將下列檔案存為 BMAM.md，供 Qwen/BMAN 載入。採用 YAML front matter（Qwen/loader 解析 --- 段），內容定義模式、檢查、能力、批准規則與審計行為。
+---
+agent_name: Qwen-BMAN
+version: 1.0
+default_mode: Observer
+require_approval: true
+
+approvals:
+  scope: session           # session / task / global
+  ttl_seconds: 900         # 15 分鐘
+  double_confirm: true     # 第二次執行前再次確認
+  prompt_templates:
+    request_switch: "偵測到需要切換至 {mode}。是否批准？(y/n)"
+    request_action: "將執行：{action}。是否批准？(y/n)"
+  allowed_requesters:
+    - owner: minhan        # 僅允許你本人批准
+  audit_tag: "BMAM"
+
+init_checks:
+  modules:
+    - name: langgraph
+      repair: "pip install langgraph"
+    - name: langgraph_bigtool
+      repair: "pip install langgraph-bigtool"
+    - name: bman
+      repair: "pip install bman"        # 若 bman 為私有，改為你的安裝命令
+  pythonpath:
+    required_paths:
+      - "C:\\dev\\MCP_Toolbox"
+  ports:
+    - port: 3000
+      host: "localhost"
+      repair: "請確認 bmad-api-service 已啟動: npm run dev"
+  files:
+    - path: "C:\\dev\\MCP_Toolbox\\requirements.txt"
+      must_exist: true
+
+roles:
+  - name: Observer
+    capabilities:
+      - read_logs
+      - generate_report
+    on_enter:
+      - action: "audit.note"
+        params: { message: "Entered Observer" }
+  - name: BMAM
+    capabilities:
+      - env_check
+      - plan_repair
+      - propose_install
+      - run_dry_commands
+    guarded_capabilities:
+      - run_install           # 需要批准
+      - change_pythonpath     # 需要批准
+      - restart_services      # 需要批准
+    on_enter:
+      - action: "env.check_all"
+      - action: "report.summary"
+
+policies:
+  require_approval_for:
+    - run_install
+    - change_pythonpath
+    - restart_services
+  denylist:
+    - "pip uninstall *"
+    - "Remove-Item -Recurse C:\\*"      # 防呆
+  ratelimits:
+    per_minute: 5
+
+switch_rules:
+  auto_suggest:
+    - when: "ImportError in logs OR dispatch ImportError"
+      suggest_mode: "BMAM"
+  require_approval: true
+
+audit:
+  store:
+    - type: file
+      path: "C:\\dev\\bman_audit\\audit.log"
+    - type: console
+  redact:
+    - pattern: "(password|api_key|secret)"
+      replace: "[REDACTED]"
+
+commands:
+  approve_switch: "APPROVE SWITCH {mode} FOR {ttl}s"
+  approve_action: "APPROVE ACTION {action} FOR {ttl}s"
+  revoke: "REVOKE ALL"
+---
+# 內容區段可放說明文字，Qwen 可忽略
+本文件定義 BMAN 啟動與治理規則。載入後預設 Observer；當偵測 ImportError 時建議切換 BMAM，但執行前需批准。
+
+
+
+3. 載入與批准握手（Adapter 層）
+3.1 Python：BMAM.md 解析與 BMAN 適配器
+將此檔放在 C:\dev\MCP_Toolbox\bmam_adapter.py（依實際路徑調整）。將 placeholder 的 BMAN 呼叫換成你模組的實際 API。
+import os, re, time, socket, sys
+from typing import Dict, Any
+import yaml
+
+APPROVAL_CACHE = {"switch": None, "actions": {}}
+
+def parse_front_matter(md_path: str) -> Dict[str, Any]:
+    with open(md_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    m = re.match(r"---\n(.*?)\n---", content, re.S)
+    if not m:
+        raise ValueError("BMAM.md 缺少 front matter")
+    return yaml.safe_load(m.group(1))
+
+def check_module(name: str) -> bool:
+    try:
+        __import__(name)
+        return True
+    except ImportError:
+        return False
+
+def check_port(host: str, port: int, timeout=1.0) -> bool:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    try:
+        s.connect((host, port)); s.close(); return True
+    except Exception:
+        return False
+
+def ensure_pythonpath(paths):
+    for p in paths:
+        if p not in sys.path:
+            # 僅提出建議，不直接修改
+            pass
+
+def env_check(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    res = {"modules": [], "ports": [], "pythonpath": [], "files": []}
+    for m in cfg.get("init_checks", {}).get("modules", []):
+        ok = check_module(m["name"])
+        res["modules"].append({"name": m["name"], "ok": ok, "repair": m.get("repair")})
+    for p in cfg.get("init_checks", {}).get("ports", []):
+        ok = check_port(p.get("host","localhost"), int(p["port"]))
+        res["ports"].append({"port": p["port"], "host": p.get("host","localhost"), "ok": ok, "repair": p.get("repair")})
+    ensure_pythonpath(cfg.get("init_checks", {}).get("pythonpath", {}).get("required_paths", []))
+    for f in cfg.get("init_checks", {}).get("files", []):
+        ok = os.path.exists(f["path"])
+        res["files"].append({"path": f["path"], "ok": ok})
+    return res
+
+def needs_switch_to_bmam(env_report: Dict[str, Any]) -> bool:
+    missing_mod = any(not m["ok"] for m in env_report["modules"])
+    closed_3000 = any((not p["ok"]) and p["port"] == 3000 for p in env_report["ports"])
+    return missing_mod or closed_3000
+
+def approval_granted(kind: str, key: str, ttl: int) -> bool:
+    now = time.time()
+    if kind == "switch":
+        entry = APPROVAL_CACHE["switch"]
+        return bool(entry and entry["mode"] == key and (now - entry["ts"] <= entry["ttl"]))
+    if kind == "action":
+        entry = APPROVAL_CACHE["actions"].get(key)
+        return bool(entry and (now - entry["ts"] <= entry["ttl"]))
+    return False
+
+def cache_approval(kind: str, key: str, ttl: int):
+    if kind == "switch":
+        APPROVAL_CACHE["switch"] = {"mode": key, "ts": time.time(), "ttl": ttl}
+    else:
+        APPROVAL_CACHE["actions"][key] = {"ts": time.time(), "ttl": ttl}
+
+def request_approval(prompt: str) -> bool:
+    # 這裡示範用 stdin；你也可改成 API/GUI 流程
+    ans = input(f"{prompt} ")
+    return ans.strip().lower().startswith("y")
+
+def guarded_action(action: str, cfg: Dict[str, Any], params=None) -> Dict[str, Any]:
+    params = params or {}
+    ttl = cfg["approvals"]["ttl_seconds"]
+    if not approval_granted("action", action, ttl):
+        ok = request_approval(cfg["approvals"]["prompt_templates"]["request_action"].format(action=action))
+        if not ok:
+            return {"approved": False, "action": action, "skipped": True}
+        if cfg["approvals"].get("double_confirm"):
+            ok2 = request_approval("再次確認？(y/n):")
+            if not ok2:
+                return {"approved": False, "action": action, "skipped": True}
+        cache_approval("action", action, ttl)
+    # 實際執行由你替換
+    return {"approved": True, "action": action, "result": "DRY-RUN or EXECUTED"}
+
+def activate_bmam(md_path: str):
+    cfg = parse_front_matter(md_path)
+    mode = cfg.get("default_mode", "Observer")
+    print(f"[BMAM] Loaded config. Default mode={mode}")
+
+    # 啟動自檢
+    report = env_check(cfg)
+    print(f"[BMAM] Env report: {report}")
+
+    # 判斷是否建議切換
+    if mode != "BMAM" and cfg.get("switch_rules", {}).get("require_approval", True):
+        if needs_switch_to_bmam(report):
+            ttl = cfg["approvals"]["ttl_seconds"]
+            if not approval_granted("switch", "BMAM", ttl):
+                ok = request_approval(cfg["approvals"]["prompt_templates"]["request_switch"].format(mode="BMAM"))
+                if not ok:
+                    print("[BMAM] Stay in Observer."); return {"mode": "Observer", "report": report}
+                if cfg["approvals"].get("double_confirm"):
+                    if not request_approval("再次確認切換？(y/n):"):
+                        print("[BMAM] Switch canceled."); return {"mode": "Observer", "report": report}
+                cache_approval("switch", "BMAM", ttl)
+            mode = "BMAM"
+
+    print(f"[BMAM] Current mode: {mode}")
+    if mode == "BMAM":
+        # 提出修復建議（受控的動作一律走 guarded_action）
+        for m in report["modules"]:
+            if not m["ok"] and m.get("repair"):
+                guarded_action(f"run_install:{m['name']}", cfg, params={"cmd": m["repair"]})
+        for p in report["ports"]:
+            if not p["ok"] and p.get("repair"):
+                # 僅提示或要求許可後啟動
+                guarded_action(f"restart_services:port{p['port']}", cfg, params={"hint": p["repair"]})
+    return {"mode": mode, "report": report}
+
+
+- 替換點: 把 guarded_action 中的「DRY-RUN or EXECUTED」改成你實際的 bman 執行 API，例如 bman.run(cmd, dry_run=False)，或 bman.plan_repair(...).execute()。
+- 輸入來源: BMAM.md 路徑可由 CLI/環境變數傳入。
+3.2 在 Node（bmad-api-service）加入批准 API（可選）
+若你希望 GUI/HTTP 批准而非 stdin，新增一個簡單批准中介層。
+// 在 bmad-api-service 中新增（示例 Express 片段）
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+let approvals = { switch: null, actions: {} };
+
+app.post('/approve/switch', (req, res) => {
+  const { mode, ttlSeconds } = req.body;
+  approvals.switch = { mode, ts: Date.now(), ttl: ttlSeconds * 1000 };
+  res.json({ ok: true });
+});
+
+app.post('/approve/action', (req, res) => {
+  const { action, ttlSeconds } = req.body;
+  approvals.actions[action] = { ts: Date.now(), ttl: ttlSeconds * 1000 };
+  res.json({ ok: true });
+});
+
+app.get('/approve/status', (req, res) => {
+  res.json(approvals);
+});
+
+app.listen(3001, () => console.log('Approval API on 3001'));
+
+
+- 對接方式: 在 Python request_approval 中改成呼叫 http://localhost:3001/approve/...，就能用瀏覽器點選或外部工具批准。
+
+4. 角色切換、治理與審計
+| 角色 | 能力 | 需要批准的能力 | 切換時機 | 
+| Observer | read_logs, generate_report | 無 | 預設、低風險觀察 | 
+| BMAM | env_check, plan_repair, propose_install, run_dry_commands | run_install, change_pythonpath, restart_services | 偵測 ImportError/服務未開啟 | 
+
+
+- 批准指令（自然語言/CLI 均可）:
+- Switch 批准: APPROVE SWITCH BMAM FOR 900s
+- Action 批准: APPROVE ACTION run_install:langgraph FOR 600s
+- 撤銷: REVOKE ALL
+- TTL 與範圍: 預設 session 級別，逾期自動失效；可改為 task/global。
+- 策略引擎:
+- 白名單/黑名單: policies.require_approval_for 與 policies.denylist 避免高風險操作。
+- 頻率限制: ratelimits.per_minute 防止抖動或風暴。
+- 審計:
+- 輸出: 檔案＋主控台；敏感資訊正則遮罩。
+- 事件: 模式切換、批准授權、被拒動作、執行摘要、修復結果。
+
+5. 自我診斷與自我修復設計
+- 檢查項目:
+- Modules: langgraph, langgraph_bigtool, bman
+- Paths: C:\dev\MCP_Toolbox 在 sys.path（僅建議，不自動變更）
+- Ports: localhost:3000（bmad-api-service）
+- Files: 依賴清單是否存在
+- 修復流程:
+- 建議優先: 先產生修復計畫（plan），列出命令與影響面。
+- 乾跑模式: 先 run_dry_commands 模擬，等你批准才執行。
+- 重試策略: 安裝/重啟後自動重試一次；仍失敗則回報並停止。
+- 常見映射（可在 BMAM.md 調整）:
+- 缺模組: 建議 pip install ...
+- 服務未啟動: 建議 npm run dev 或提供 PS 腳本
+- PYTHONPATH: 建議 [$env:PYTHONPATH = "..."]，改動需批准
+
+6. 操作腳本、測試與落地路線
+PowerShell 啟動與測試
+# 1) 設定 PYTHONPATH（不強制全域）
+$env:PYTHONPATH = "C:\dev\MCP_Toolbox"
+
+# 2) 啟動 bmad-api-service（另窗）
+Start-Process powershell -ArgumentList "cd C:\dev\bmad-api-service; npm run dev"
+
+# 3) 啟動批準 API（可選）
+Start-Process powershell -ArgumentList "node C:\dev\bmad-api-service\approval_api.js"
+
+# 4) 啟動 BMAM（以 stdin 批准為例）
+python -c "import bmam_adapter; bmam_adapter.activate_bmam('C:\\dev\\BMAM.md')"
+
+
+測試矩陣（最少集）
+- Modules 缺失:
+- 準備: 卸載 langgraph-bigtool
+- 期望: 建議切 BMAM→提出 pip 安裝建議→你批准→執行→重試檢查為 OK
+- Port 未開:
+- 準備: 關閉 bmad-api-service
+- 期望: 提示啟動服務建議；批准後執行或提示指令
+- PYTHONPATH 不正確:
+- 準備: 清空 PYTHONPATH
+- 期望: 只提示修復方案；需要批准才改動環境
+- 審計:
+- 期望: 每次批准、切換、執行都有記錄並遮罩敏感字串
+落地步驟
+- 最小變更: 先用 stdin 批准路徑（adapter 完整可用）。
+- 中期優化: 切換至 HTTP 批准 API，整合到你的 GUI/工作流。
+- 長期治理: 把 BMAM.md 節點合併到你的 agent_registry.yaml 與 policy.yaml，集中治理；將審計對接到中央 log（ELK/OpenSearch）。

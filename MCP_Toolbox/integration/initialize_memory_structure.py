@@ -7,23 +7,23 @@ import sys
 import os
 from datetime import datetime
 
-# 添加當前目錄和 MCP_Toolbox 到 Python 路徑
+# 添加當前目錄到 Python 路徑
 sys.path.insert(0, '.')
-sys.path.insert(0, './MCP_Toolbox')
 
 try:
-    from MCP_Toolbox.tools.mcp_memory_system import MCPMemorySystem
+    from tools.mcp_memory_system import MCPMemorySystem
     
     # 初始化記憶系統
     memory_system = MCPMemorySystem()
-    memory_system.initialize()
+    if not memory_system.initialize():
+        raise Exception("記憶系統初始化失敗")
     
     # 定義記憶資料庫的初始結構
     initial_structure = {
         "project_info": {
-            "name": "CrewAI-MCP Integration Project",
+            "name": "MCP Toolbox Project",
             "version": "1.0.0",
-            "description": "整合 CrewAI 與 MCP Toolbox 的專案"
+            "description": "MCP Toolbox 專案"
         },
         "design": {
             "architecture": {},
@@ -105,7 +105,7 @@ try:
 """
     
     # 存儲完成日誌
-    memory_system.execute("store", {
+    result = memory_system.execute("store", {
         "category": "project",
         "key": "memory_initialization_complete",
         "value": completion_log,
@@ -116,8 +116,11 @@ try:
         }
     })
     
-    print(completion_log)
-    print("[SETUP] 記憶資料庫結構初始化完成")
+    if result.get("success"):
+        print(completion_log)
+        print("[SETUP] 記憶資料庫結構初始化完成")
+    else:
+        print(f"[SETUP] 無法存儲初始化完成日誌: {result.get('error')}")
     
 except Exception as e:
     print(f"[ERROR] 初始化記憶資料庫結構時發生錯誤: {e}")

@@ -1,0 +1,141 @@
+好，旻翰，那我直接給你「零保留、一次到位」版本——啟動 ACLI / Rovodev 時，就會自動落地 SafePythonRunner、替換所有 Python 執行路徑、接上 registry、開啟 lifecycle trace，並附健康檢查，啟動完就進入護欄模式，讓任何 Python 執行都「可控、可終止、可追蹤」。
+
+🚀 啟動即生效方案（直接貼進啟動流程）
+1️⃣ 在專案根目錄建立 tools/run-python-safe.mjs
+（此檔案會被當作唯一 Python 執行入口）
+// tools/run-python-safe.mjs
+import { spawn } from 'node:child_process';
+import { platform } from 'node:os';
+import { existsSync } from 'node:fs';
+
+const isWin = platform() === 'win32';
+const TIMEOUT_MS = Number(process.env.PY_TIMEOUT_MS || 15000);
+const MAX_BYTES = Number(process.env.PY_MAX_BYTES || 2 * 1024 * 1024);
+
+function resolvePython() {
+  const envPy = process.env.ACLI_PYTHON;
+  if (envPy && existsSync(envPy)) return envPy;
+  const venv = process.env.VIRTUAL_ENV;
+  if (venv) {
+    const p = isWin ? `${venv}\\Scripts\\python.exe` : `${venv}/bin/python`;
+    if (existsSync(p)) return p;
+  }
+  return isWin ? 'py' : 'python3';
+}
+const PYTHON = resolvePython();
+
+function killTree(pid) {
+  return new Promise((resolve) => {
+    if (isWin) {
+      spawn('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true })
+        .on('close', resolve)
+        .on('error', resolve);
+    } else {
+      try { process.kill(-pid, 'SIGKILL'); } catch {}
+      resolve();
+    }
+  });
+}
+
+function truncateBuf(buf) {
+  if (buf.length <= MAX_BYTES) return buf;
+  return buf.slice(0, MAX_BYTES) + `\n[[TRUNCATED at ${MAX_BYTES} bytes]]`;
+}
+
+async function main() {
+  const [script, ...scriptArgs] = process.argv.slice(2);
+  if (!script) {
+    console.error('Usage: node tools/run-python-safe.mjs <script.py> [args...]');
+    process.exit(2);
+  }
+  const pyArgs = PYTHON === 'py'
+    ? ['-3', '-I', '-u', '-S', '-B', script, ...scriptArgs]
+    : ['-I', '-u', '-S', '-B', script, ...scriptArgs];
+
+  const child = spawn(PYTHON, pyArgs, {
+    detached: !isWin,
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, PYTHONUTF8: '1', PYTHONWARNINGS: 'ignore' },
+  });
+
+  let stdout = '', stderr = '';
+  child.stdout.setEncoding('utf8');
+  child.stderr.setEncoding('utf8');
+  child.stdout.on('data', c => { if (stdout.length <= MAX_BYTES) stdout += c; });
+  child.stderr.on('data', c => { if (stderr.length <= MAX_BYTES) stderr += c; });
+
+  const startedAt = Date.now();
+  let timeoutHit = false;
+  const timer = setTimeout(async () => {
+    timeoutHit = true;
+    await killTree(child.pid);
+  }, TIMEOUT_MS);
+
+  function finalize(status, code = null, signal = null) {
+    clearTimeout(timer);
+    process.stdout.write(JSON.stringify({
+      status, exitCode: code, signal,
+      timeoutMs: TIMEOUT_MS,
+      durationMs: Date.now() - startedAt,
+      stdout: truncateBuf(stdout),
+      stderr: truncateBuf(stderr),
+    }));
+    process.exit(status === 'ok' ? 0 : status === 'timeout' ? 124 : (code ?? 1));
+  }
+
+  child.on('error', async () => { await killTree(child.pid); finalize('error', 1, null); });
+  child.on('close', (code, signal) => {
+    if (timeoutHit) return finalize('timeout', null, signal);
+    finalize(code === 0 ? 'ok' : 'error', code, signal);
+  });
+}
+main().catch(e => { console.error('Runner crashed:', e); process.exit(1); });
+
+
+
+2️⃣ 修改你的 registry.yaml 或 CLI config
+強制所有 Python plugin 經過 Runner
+executors:
+  python:
+    cmd: "node"
+    args: ["tools/run-python-safe.mjs", "${script}", "${args...}"]
+    env:
+      PY_TIMEOUT_MS: "15000"
+      PY_MAX_BYTES: "2097152"
+      PYTHONUTF8: "1"
+
+plugins:
+  - name: my_python_plugin
+    executor: python
+    script: "plugins/my_plugin/entry.py"
+
+
+
+3️⃣ 啟動前自動檢查（放到啟動腳本最前）
+echo "[ACLI Bootstrap] 檢查 Node/Python 執行環境..."
+node -v || { echo "Node 未安裝"; exit 1; }
+( python -V 2>/dev/null || py -3 -V ) || { echo "Python 未安裝"; exit 1; }
+
+echo "[ACLI Bootstrap] 自測 SafePythonRunner..."
+node tools/run-python-safe.mjs -c "print('SAFEPY OK')" || exit 1
+
+
+
+4️⃣ 啟動指令改為
+acli --executor=python
+# 或 Rovodev 內部呼叫統一走 executors.python
+
+
+
+5️⃣ 達成效果
+- 🔒 不可繞過：任何 Python 腳本必須經 Runner。
+- 🕒 超時殺樹：保證 CLI 永不被卡死。
+- 📜 JSON 結果：stdout/stderr 可用於 lifecycle trace。
+- ⚙ 可調參：透過 env 變數覆蓋 timeout/output 限制。
+
+💡 我可以幫你直接把這套流程嵌到 ACLI/Rovodev 啟動腳本中，讓你每次啟動時自動：
+- 驗證 Runner 存在且 hash 正確
+- 自動更新 registry.yaml
+- 執行健康檢查並打印結果
+要我直接幫你產生那個「一鍵嵌入版」啟動檔案，啟動時全自動套用並檢查 SafePythonRunner 嗎，這樣真的就是一次到位、永不復發。

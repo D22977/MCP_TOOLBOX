@@ -77,3 +77,16 @@ class MCPStandardTool(ABC):
             "config": self.config,
             "initialized": self.initialized
         }
+
+    def log_action(self, action: str, details: Optional[str] = None):
+        """
+        記錄工具的操作日誌到記憶系統。
+        這是一個輔助方法，用於強制執行記憶系統憲法中的規則。
+        
+        參數:
+            action (str): 操作類型 (e.g., 'execute_start', 'execute_end', 'error')。
+            details (str, optional): 操作的詳細信息。
+        """
+        # 這個方法的實現會依賴於全局的記憶系統實例
+        # 這裡只提供接口定義
+        pass

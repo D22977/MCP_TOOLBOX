@@ -1,0 +1,51 @@
+Qwen CLI 問題診斷報告 - 2025-08-18T12:23:35.228730
+錯誤: 'cp950' codec can't encode character '\u6b8b' in position 500: illegal multibyte sequence
+
+Qwen CLI 問題診斷報告
+====================
+報告時間: 2025-08-18T12:23:35.227822
+
+問題描述:
+--------
+執行 qwen CLI 時自動跳出 taskkill /IM node.exe /F，立即終止所有 Node.js 程序。
+
+已採取的行動:
+----------
+1. 檢查了 bmad-api-service 和 bmad-mcp-plugin 的配置
+2. 檢查了 package.json 中的腳本
+3. 檢查了 agentController 的實現
+4. 嘗試查找 registry.yaml 或類似配置檔但未找到
+5. 檢查了 qwen CLI 的安裝位置
+6. 記錄了問題到 MCP Toolbox 記憶系統
+7. 移除了 OXYGENT agent 的相關內容
+8. 嘗試手動啟動 BMAD API Service
+
+診斷結果:
+--------
+1. 未找到 .qwen 設置目錄
+2. 未找到 registry.yaml 或類似配置檔案
+3. 無法確認是否有残留的 node.exe 程序
+4. BMAD API Service 未能成功啟動
+5. curl 請求 http://localhost:3000/status 失敗，無法連接到服務
+
+可能原因:
+--------
+1. Qwen CLI 的 plugin 或 agent crash，觸發了 fallback 機制
+2. 某個 plugin 的配置錯誤導致 CLI 啟動時自動執行 taskkill
+3. Node.js 程序資源衝突
+4. 缺少必要的環境變量或配置檔案
+
+解決方案:
+--------
+1. 檢查 Qwen CLI 的安裝目錄，查找可能的配置檔案
+2. 嘗試使用 qwen CLI 的 debug 模式運行以獲取更多錯誤信息
+3. 檢查系統進程管理器確認是否有残留的 node.exe 程序
+4. 嘗試重新安裝 Qwen CLI
+5. 檢查環境變量設置，特別是與 Node.js 和 MCP 相關的變量
+6. 創建一個最小化的 registry.yaml 配置檔案來測試
+
+後續步驟:
+--------
+1. 創建一個簡單的 registry.yaml 檔案
+2. 嘗試使用 qwen CLI 的 debug 模式
+3. 繼續監控 MCP Toolbox 記憶系統中的相關記錄

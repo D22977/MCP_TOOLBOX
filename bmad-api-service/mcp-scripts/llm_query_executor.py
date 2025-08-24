@@ -1,51 +1,35 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
-Integration Script for BMAD API Service to interact with MCP Toolbox LLM capabilities.
-
-This script acts as a bridge between the Node.js BMAD API Service and the Python-based
-MCP Toolbox LLM functionalities. It receives a query via command-line arguments,
-executes it using the MCP Toolbox's AgentHost (which uses Google Gemini), and prints
-the result to stdout.
-
-This version demonstrates using the new MCPProxy for network requests, although
-AgentHost itself might not directly use it yet. The proxy is shown here as an example
-of how future integrations and tools within MCP_Toolbox should make outbound calls.
-
-Usage:
-    python llm_query_executor.py "<your query string>"
-
-Requirements:
-    - MCP_API_KEY_GOOGLE_GEMINI environment variable must be set (for MCPProxy demo).
-    - GOOGLE_API_KEY environment variable must be set (for AgentHost).
-    - MCP_Toolbox must be in the Python path (e.g., by setting PYTHONPATH).
+更新版 llm_query_executor.py
+與 MCP_Toolbox 中新實現的 AgentHost 進行整合。
 """
 
 import sys
 import os
+import json
 
 # --- Configuration and Imports ---
 # Ensure MCP_Toolbox is in the Python path.
 # This is handled by the Node.js caller setting PYTHONPATH.
 
-# Import the AgentHost from the tool_search_api service.
-# We need to adjust the import path to be relative to the MCP_Toolbox directory
+# Add the MCP_Toolbox directory to sys.path
+mcp_toolbox_parent = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+mcp_toolbox_path = os.path.join(mcp_toolbox_parent, 'MCP_Toolbox')
+if mcp_toolbox_path not in sys.path:
+    sys.path.insert(0, mcp_toolbox_path)
+
+# Import AgentHost from the services/tool_search_api directory
 try:
-    # Add the MCP_Toolbox directory to sys.path
-    mcp_toolbox_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'MCP_Toolbox'))
-    if mcp_toolbox_path not in sys.path:
-        sys.path.insert(0, mcp_toolbox_path)
-    
-    # Now we can import from services.tool_search_api
     from services.tool_search_api.agent_host import AgentHost
+    print("AgentHost imported from services.tool_search_api.agent_host", file=sys.stderr)
 except ImportError as e:
     print(f"Error importing AgentHost: {e}", file=sys.stderr)
-    print("Please ensure MCP_Toolbox is correctly added to the Python path (PYTHONPATH).", file=sys.stderr)
+    print("Please ensure MCP_Toolbox structure is correct and AgentHost is implemented.", file=sys.stderr)
     sys.exit(1)
 
 # Import the new MCPProxy for demonstration
 try:
-    from MCP_Toolbox.core.network.mcp_proxy import MCPProxy, MCPProxyError
+    from core.network.mcp_proxy import MCPProxy, MCPProxyError
 except ImportError as e:
     print(f"Warning: Could not import MCPProxy: {e}. Network calls will use standard 'requests'.", file=sys.stderr)
     MCPProxy = None
@@ -106,7 +90,7 @@ def main():
         # Construct the full path to the registry file
         full_registry_path = os.path.join(mcp_toolbox_path, registry_path)
         print(f"Using registry path: {full_registry_path}", file=sys.stderr)
-        host = AgentHost(registry_path=full_registry_path)
+        host = AgentHost(config={"tools_registry_path": full_registry_path})
         print("AgentHost initialized successfully.", file=sys.stderr)
     except ValueError as ve:
         print(f"Configuration Error: {ve}", file=sys.stderr)
@@ -118,12 +102,13 @@ def main():
     # --- 5. Execute Query ---
     try:
         print(f"Executing query: '{query}'...", file=sys.stderr)
-        result = host.search(query)
+        result = host.process_query(query)
         print("Query executed successfully.", file=sys.stderr)
         
         # --- 6. Output Result ---
         # The final result is printed to stdout, which Node.js will capture.
-        print(result)
+        # Ensure the result is JSON serializable
+        print(json.dumps(result, ensure_ascii=False))
         
     except Exception as e:
         print(f"Error during query execution: {e}", file=sys.stderr)

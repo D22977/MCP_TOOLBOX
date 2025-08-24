@@ -1,0 +1,145 @@
+📊 資料庫範本定義系統 - 完整內容
+================================================================================
+📋 1. 範本定義 (template_definitions)
+--------------------------------------------------
+🔧 MCP調用: sqlite-server.execute_query() #1
+   參數: {'query': 'SELECT * FROM template_definitions ORDER BY templa...', 'database': 'excel_reports.db', 'params': None}
+🔸 NORMAL 範本:
+   儲存格範圍: A10:J12
+   合併類型: merged
+   內容類型: dynamic
+   說明: A10:J12合併儲存格，彙總插入
+
+🔸 NORMAL 範本:
+   儲存格範圍: A13
+   合併類型: single
+   內容類型: title
+   說明: A13固定標題列
+
+🔸 SNAPSHOT 範本:
+   儲存格範圍: A10:J10
+   合併類型: single
+   內容類型: dynamic
+   說明: A10單獨儲存格，可動態複製插入到A+(x)
+
+🔸 SNAPSHOT 範本:
+   儲存格範圍: A11:J13
+   合併類型: merged
+   內容類型: dynamic
+   說明: A11:J13合併儲存格，會因A10+插入而下位移
+
+🔸 SNAPSHOT 範本:
+   儲存格範圍: A14+(x)
+   合併類型: single
+   內容類型: title
+   說明: A14+(x)固定標題列
+
+📊 2. 可變動儲存格 (variable_cells)
+--------------------------------------------------
+🔧 MCP調用: sqlite-server.execute_query() #2
+   參數: {'query': 'SELECT * FROM variable_cells ORDER BY priority...', 'database': 'excel_reports.db', 'params': None}
+🔸 A1 (basic):
+   欄位名稱: report_title
+   來源模式: 建築物施工日誌
+   目標模式: 公共工程監造報表
+   轉換規則: fixed_conversion
+   優先級: 1
+
+🔸 A2 (basic):
+   欄位名稱: project_name
+   來源模式: construction_data[A2]
+   目標模式: construction_data[A2]
+   轉換規則: direct_copy
+   優先級: 2
+
+🔸 B4 (basic):
+   欄位名稱: project_name_alt
+   來源模式: construction_data[B4]
+   目標模式: construction_data[B4]
+   轉換規則: direct_copy
+   優先級: 3
+
+🔸 G3 (basic):
+   欄位名稱: report_date
+   來源模式: construction_data[G3]
+   目標模式: construction_data[G3]
+   轉換規則: direct_copy
+   優先級: 4
+
+🔸 A10 (dynamic):
+   欄位名稱: construction_items
+   來源模式: A10+資料
+   目標模式: A10逐個插入
+   轉換規則: dynamic_insertion
+   優先級: 5
+
+🔸 A11 (dynamic):
+   欄位名稱: construction_content
+   來源模式: A10+彙總
+   目標模式: A11:J13合併區
+   轉換規則: aggregate_insertion
+   優先級: 6
+
+🔄 3. 轉換映射 (conversion_mappings)
+--------------------------------------------------
+🔧 MCP調用: sqlite-server.execute_query() #3
+   參數: {'query': 'SELECT * FROM conversion_mappings ORDER BY priorit...', 'database': 'excel_reports.db', 'params': None}
+🔸 title_conversion (direct):
+   來源欄位: A1:建築物施工日誌
+   目標欄位: A1:公共工程監造報表
+   轉換規則: fixed_title_replacement
+   範例來源: 建築物施工日誌
+   範例目標: 公共工程監造報表
+   優先級: 1
+
+🔸 project_name (direct):
+   來源欄位: A2:工程名稱
+   目標欄位: A2:工程名稱
+   轉換規則: direct_copy
+   範例來源: 海軍馬祖基地指揮部住辦大樓新建工程
+   範例目標: 海軍馬祖基地指揮部住辦大樓新建工程
+   優先級: 2
+
+🔸 construction_to_supervision (transform):
+   來源欄位: A10+:施工內容
+   目標欄位: A11:監督施工
+   轉換規則: semantic_conversion
+   範例來源: 模板組立、混凝土澆置
+   範例目標: 監督依照設計圖說及核定施工圖說施工
+   優先級: 3
+
+🔸 snapshot_dynamic_insertion (aggregate):
+   來源欄位: A10~A無限
+   目標欄位: A10逐個插入+A11下位移
+   轉換規則: dynamic_insertion_with_displacement
+   範例來源: 34項A10+資料
+   範例目標: 逐個插入A10並下位移A11:J13
+   優先級: 4
+
+📈 4. 統計摘要
+--------------------------------------------------
+🔧 MCP調用: sqlite-server.execute_query() #4
+   參數: {'query': '\n    SELECT template_type, COUNT(*) as count \n    ...', 'database': 'excel_reports.db', 'params': None}
+範本類型統計:
+  normal: 2 個定義
+  snapshot: 3 個定義
+🔧 MCP調用: sqlite-server.execute_query() #5
+   參數: {'query': '\n    SELECT cell_type, COUNT(*) as count \n    FROM...', 'database': 'excel_reports.db', 'params': None}
+
+儲存格類型統計:
+  basic: 4 個儲存格
+  dynamic: 2 個儲存格
+🔧 MCP調用: sqlite-server.execute_query() #6
+   參數: {'query': '\n    SELECT conversion_type, COUNT(*) as count \n  ...', 'database': 'excel_reports.db', 'params': None}
+
+轉換類型統計:
+  aggregate: 1 個映射
+  direct: 2 個映射
+  transform: 1 個映射
+
+================================================================================
+🎯 下一個AI使用指南:
+1. 讀取範本定義: SELECT * FROM template_definitions WHERE template_type = ?
+2. 讀取可變動儲存格: SELECT * FROM variable_cells ORDER BY priority
+3. 讀取轉換映射: SELECT * FROM conversion_mappings WHERE conversion_type = ?
+4. 所有邏輯都基於資料庫，不需要硬編碼！

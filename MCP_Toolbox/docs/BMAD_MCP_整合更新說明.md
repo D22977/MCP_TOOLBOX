@@ -14,6 +14,7 @@
 ### 2.2 LLM 整合方式
 
 *   **狀態**: 調整說明。
+
 *   **說明**: `PROJECT_SUMMARY.md` 中提到的 `services/tool_search_api/agent_host.py` 並不存在於當前的 `MCP_Toolbox` 中。**實際情況**: 在 BMAD API Service 與 MCP Toolbox 的整合中，LLM 能力是通過 `bmad-api-service/mcp-scripts/llm_query_executor.py` Python 腳本實現的。該腳本作為一個橋樑，負責：
     1.  設置必要的環境變數（如 `PYTHONPATH`, `GOOGLE_API_KEY`）。
     2.  導入 MCP Toolbox 的核心模組和工具（特別是未來可能的 `AgentHost` 或直接使用工具）。
@@ -36,7 +37,6 @@
 *   **說明**: 創建了 `MCP_Toolbox/data/project_tools_registry.json` 文件，用於註冊和管理所有可用的工具，包括本地 Python 腳本和外部服務（如 BMAD API Service）。
 
 ### 2.6 C4 和 UML 圖表更新
-
 *   **狀態**: 已完成。
 *   **說明**: 已根據實際的代碼實現更新了 BMAD API Service 的 C4 和 UML 圖表，特別是關於與 MCP Toolbox 交互的部分。詳細的圖表位於 `bmad-api-service/docs/c4/` 和 `bmad-api-service/docs/uml/` 目錄中。
 

@@ -56,3 +56,42 @@
 
 ---
 **最後更新**: 2025-08-20
+
+
+## 🚀 2025年8月23日更新：資料庫架構 V3 重構完成
+
+**狀態**: `enhanced_excel_parser.py` 已完成核心重構，準備好建立 V3 資料庫架構並導入資料。
+
+---
+
+### ✅ 已完成的工作
+
+1.  **`enhanced_excel_parser.py` 重構**:
+    *   已修改 `setup_database()` 函數，現在它將建立以下三個新的資料表：
+        *   `reports`: 儲存每個解析檔案的元數據（檔名、報表類別、週期、是否為快照、報表日期）。
+        *   `normal_cell_data`: 儲存所有非快照報表的儲存格詳細資料。
+        *   `snapshot_cell_data`: 儲存所有快照報表的儲存格詳細資料，並新增 `is_dynamic_block_member` 欄位，用於標記 A10+(X) 動態區塊的儲存格。
+    *   已修改 `save_complete_format_data()` 函數，使其能夠：
+        *   識別報表屬性（營造/監造、日/週/月、快照）。
+        *   將報表元數據插入 `reports` 表。
+        *   根據報表是否為快照，將儲存格資料精確地插入 `normal_cell_data` 或 `snapshot_cell_data`。
+        *   在插入 `snapshot_cell_data` 時，會根據儲存格的行號（簡化邏輯：行號 >= 10）設定 `is_dynamic_block_member` 欄位。
+    *   已新增 `_identify_report_attributes()` 輔助函數，用於根據檔名和總行數（簡化邏輯）判斷報表屬性。
+
+### ⚠️ 待辦事項 / 下一個 AI 的任務
+
+1.  **執行 `enhanced_excel_parser.py`**:
+    *   **目標**: 運行 `excel_report_converter/src/input_layer/enhanced_excel_parser.py` 來解析 `FILE_CONVERT_DIR`（在 `src/config/constants.py` 中定義）下的原始 Excel 檔案，並將資料導入新的 V3 資料庫結構。
+    *   **命令範例**: `python -X utf8 excel_report_converter/src/input_layer/enhanced_excel_parser.py`
+    *   **注意事項**: 確保 `FILE_CONVERT_DIR` 指向包含原始 Excel 報表的正確目錄。
+
+2.  **更新 `complete_validation_system.py`**:
+    *   **目標**: 修改 `excel_report_converter/tools/misc/complete_validation_system.py`，使其從新的 `normal_cell_data` 和 `snapshot_cell_data` 表格中讀取資料，而不是舊的 `complete_cell_data`。
+    *   **關鍵修改點**: `_read_source_data()` 函數需要更新其 SQL 查詢和邏輯，以適應新的表格結構和 `is_dynamic_block_member` 欄位。
+
+3.  **更新 `tests/test_100_percent_accuracy.py`**:
+    *   **目標**: 修改測試腳本，使其能夠針對新的 V3 資料庫結構進行驗證。
+    *   **關鍵修改點**: 確保測試能夠正確地從 `normal_cell_data` 和 `snapshot_cell_data` 中讀取數據進行比對。
+
+4.  **繼續「循環驗證」**:
+    *   在上述更新完成後，繼續執行 `complete_validation_system.py` 和 `tests/test_100_percent_accuracy.py`，分析驗證報告，並持續修正程式碼，直到達到 100% 的準確率。

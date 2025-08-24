@@ -4,7 +4,8 @@
 """
 
 import sys
-sys.path.append('src/intelligent_converter')
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'intelligent_converter'))
 
 from mcp_wrapper import sqlite_server_mcp
 
