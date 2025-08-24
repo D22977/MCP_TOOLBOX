@@ -99,7 +99,12 @@ class QwenConfigCreator(MCPStandardTool):
             
             return {
                 "success": True,
-                "message": ".qwen 目錄和基本配置文件創建完成!"
+                "message": ".qwen 目錄和基本配置文件創建完成!",
+                "data": {
+                    "qwen_dir": str(qwen_dir),
+                    "settings_file": str(settings_file),
+                    "log_file": str(log_file)
+                }
             }
                 
         except Exception as e:

@@ -6,7 +6,6 @@
 import os
 import shutil
 import stat
-import sys
 from pathlib import Path
 
 # 添加 MCP_Toolbox 到 Python 路徑
